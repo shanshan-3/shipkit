@@ -2,36 +2,36 @@
 
 # ShipKit
 
-**A simple 4-stage workflow kit for AI coding agents: Plan, Design, Build, and Verify.**
+**A simple 4-step workflow that helps AI coding tools plan, design, build, and double-check your project before you launch.**
 
-Works globally with **Antigravity**, **OpenCode**, **Claude Code**, **Codex CLI**, and **Gemini CLI**.
+Works with **Antigravity**, **OpenCode**, **Claude Code**, **Codex CLI**, and **Gemini CLI**.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-black.svg)](WORKFLOW.md)
 
-[Quick Start](#quick-start) · [How It Works](#how-it-works) · [Commands](#commands) · [Scenarios & Example Prompts](#scenarios--example-prompts) · [Modes & Tracks](#modes--tracks) · [Install Details](#install-details)
+[Quick Start](#quick-start) · [How It Works](#how-it-works) · [Commands](#commands) · [Scenarios & Example Prompts](#scenarios--example-prompts) · [Options & Helpers](#options--helpers) · [Install Details](#install-details)
 
 </div>
 
 ---
 
-## Why ShipKit?
+## What is ShipKit?
 
-When you prompt an AI coding tool directly, it tends to jump straight into writing code, guess your requirements, skip mobile layouts and empty/error states, and grade its own work.
+Normally, if you ask an AI coding assistant to "build an app," it jumps straight into writing code. It guesses what you want, forgets how the app should look on a phone, skips error messages, and grades its own work.
 
-ShipKit fixes that by giving your AI agent a clear, repeatable process based on the 4-stage workflow at [shanshan.dev/workflow/](https://www.shanshan.dev/workflow/):
+ShipKit slows the AI down just enough to do things in the right order, based on the 4-step process at [shanshan.dev/workflow/](https://www.shanshan.dev/workflow/):
 
-1. **Ask before writing.** In Spec and Design, the AI interviews you one question at a time instead of guessing.
-2. **Pause at gates.** It will not write code before you approve the spec, and it will not ship while bugs remain.
-3. **Built-in loops.** Need to clean up the UI mid-build? Run `/kit:polish`. Verification found a bug? Loop back to `/kit:build` and fix it.
-4. **Fresh eyes for QA.** Separate verifier subagents check the finished code and UI without ever editing it.
-5. **Works with your existing skills.** If you already have skills installed (TDD, Playwright, OWASP, Expo, Figma, anti-slop UI, etc.), ShipKit loads them automatically at the right stage. If you don't, every stage still works on its own.
+1. **It asks questions first.** Before writing any plan or design, the AI asks you one simple question at a time and suggests a default answer.
+2. **It waits for your okay.** It will not write code until you approve the plan, and it will not publish while problems are still open.
+3. **It expects polish and fixes.** If the screen looks rough while building, you can pause and polish it. If testing finds a bug, it loops back to fix it cleanly.
+4. **It uses a fresh reviewer.** A separate AI helper checks the finished work like a second pair of eyes and writes a report without changing your code.
+5. **It works with or without extra skills.** If you already have other AI skills installed (testing, security, mobile, Figma, design), ShipKit uses them automatically. If not, ShipKit works completely on its own.
 
 ---
 
 ## Quick Start
 
-### 1. Install globally (once per machine)
+### Step 1: Install ShipKit once on your computer
 
 **Windows (PowerShell):**
 ```powershell
@@ -49,18 +49,18 @@ python3 scripts/build.py
 python3 scripts/install.py --target all
 ```
 
-*(Requires Python 3.11+ only — no `npm` or third-party packages needed.)*
+*(Only requires Python 3.11 or newer — no extra packages to install.)*
 
-### 2. Start in any project
+### Step 2: Use it inside any project folder
 
-Open your coding agent inside a project folder and run:
+Open your AI coding tool in your project folder and type:
 
 ```text
-/kit:setup      # Answer 5 quick questions (mode, tracks, chat style)
-/kit:run        # Run the whole workflow, pausing at interviews and approvals
+/kit:setup      # Answer 5 quick questions about your project
+/kit:run        # Walk through all 4 steps, pausing for your approval at each one
 ```
 
-Or run one step at a time whenever you want — for example `/kit:research` to investigate an API first, or `/kit:spec` to plan a new feature.
+You can also run a single step anytime — like `/kit:research` to look up facts first, or `/kit:spec` to plan a new feature.
 
 ---
 
@@ -76,224 +76,232 @@ flowchart LR
     S4 -- "fix & refine" --> S3
 ```
 
-### The 4 Stages
+### The 4 Steps
 
-| Stage | Command | What happens | Stops for approval when... |
+| Step | Command | What the AI does | Pauses for your okay when... |
 |---|---|---|---|
-| **01 Spec Planning** | `/kit:spec` | Interviews you, clarifies goal, users, scope, non-goals, and splits work into small tickets. | You approve `spec.md` and the ticket list. |
-| **02 Design** | `/kit:design` | Shapes layout, colors, typography, mobile/desktop breakpoints (`360px` / `768px` / `1280px`), and loading/empty/error states. | You approve `design-system.md` and `ux-spec.md`. |
-| **03 Build & Iterate** | `/kit:build` | Builds one small ticket at a time with tests, real UI states, and clean diffs. | Typecheck, lint, tests, and local build all pass. |
-| **04 Verify & Ship** | `/kit:verify`<br>`/kit:ship` | Fresh verifier agents test acceptance checks, desktop/mobile UI, speed, accessibility, and security. Once blockers hit `0`, `/kit:ship` syncs docs and prepares your release. | Zero blockers remain and you approve publishing. |
+| **1. Plan** | `/kit:spec` | Asks questions about your goal, users, what to include, and what to leave out, then breaks the work into small tasks. | You approve the written plan and task list. |
+| **2. Design** | `/kit:design` | Plans the layout, colors, text sizes, how screens adapt from phone to laptop, and what users see when a screen is loading, empty, or hits an error. | You approve the design guide and screen plan. |
+| **3. Build** | `/kit:build` | Builds one small task at a time, writes checks to prove it works, and keeps changes short and easy to review. | All checks pass and the app runs cleanly on your computer. |
+| **4. Check & Launch** | `/kit:verify`<br>`/kit:ship` | A fresh AI reviewer checks the finished app on phone and desktop sizes for bugs, speed, readability, and security. Once nothing is blocking launch, `/kit:ship` updates your docs and prepares the release. | Zero major issues remain and you approve publishing. |
 
-### The 2 Feedback Loops
+### The 2 Built-in Loops
 
-- **`polish UI` (`/kit:polish`):** Jump from Build back to Design to tighten spacing, typography, copy, animations, or mobile layout without adding new features.
-- **`fix & refine`:** If `/kit:verify` finds any blockers, ShipKit routes back to `/kit:build` with exact file/line evidence, fixes them, and re-verifies before shipping.
+- **Polish the look (`/kit:polish`):** Pause during building to improve spacing, wording, animations, or mobile layout — without adding new features.
+- **Fix and re-check:** If `/kit:verify` finds any problems, ShipKit sends the exact list back to `/kit:build`, fixes them, and checks again before launch.
 
 ---
 
 ## Commands
 
-### Main workflow
+### Main steps
 
-| Command | Skill name | What it does |
+| Command | Skill name | Plain-English meaning |
 |---|---|---|
-| `/kit:setup` | `kit-setup` | Sets up `.shipkit/state.json` and `docs/DECISIONS.md` in a project |
-| `/kit:run` | `kit-run` | Runs Stages 01–04 in order, pausing at every interview and gate |
-| `/kit:research` | `kit-research` | Sends background researcher agent(s) to check official docs, APIs, competitors, or UX patterns |
-| `/kit:spec` | `kit-spec` | **Stage 01:** Interview → `spec.md`, `architecture.md`, `tickets.md` |
-| `/kit:design` | `kit-design` | **Stage 02:** Interview → `design-system.md`, `ux-spec.md` |
-| `/kit:build` | `kit-build` | **Stage 03:** Implement one ticket slice (or fix QA blockers) with tests |
-| `/kit:polish` | `kit-polish` | **Loop:** Clean up UI spacing, states, copy, and motion without changing scope |
-| `/kit:verify` | `kit-verify` | **Stage 04a:** Fresh-context functional + UI/browser QA (report only) |
-| `/kit:ship` | `kit-ship` | **Stage 04b:** Sync docs, update `CHANGELOG.md` and `release-checklist.md`, prepare release |
+| `/kit:setup` | `kit-setup` | Sets up ShipKit in your project with 5 quick questions |
+| `/kit:run` | `kit-run` | Walks through all 4 steps in order, stopping for your input and approval |
+| `/kit:research` | `kit-research` | Sends a background helper to check official docs, competitors, or limits and cite every source |
+| `/kit:spec` | `kit-spec` | **Step 1:** Interview you and write the project plan and task list |
+| `/kit:design` | `kit-design` | **Step 2:** Interview you and plan colors, typography, mobile/desktop layout, and screen states |
+| `/kit:build` | `kit-build` | **Step 3:** Build one task at a time (or fix issues found during testing) |
+| `/kit:polish` | `kit-polish` | **Loop:** Clean up how the app looks and feels without changing what it does |
+| `/kit:verify` | `kit-verify` | **Step 4a:** Have fresh AI reviewers inspect code, security, speed, and phone/desktop screens |
+| `/kit:ship` | `kit-ship` | **Step 4b:** Update release notes, run the launch checklist, and ask before going live |
 
-### Everyday helpers
+### Helpful shortcuts anytime
 
-| Command | Skill name | What it does |
+| Command | Skill name | Plain-English meaning |
 |---|---|---|
-| `/kit:status` | `kit-status` | Shows where you are: current stage, gates, active tracks, and open blockers |
-| `/kit:next` | `kit-next` | Tells you the exact missing item needed to pass the current gate |
-| `/kit:amend` | `kit-amend` | Logs a scope or design change *before* coding and updates affected docs |
-| `/kit:sync` | `kit-sync` | Brings your docs back in line with code after fast iteration |
+| `/kit:status` | `kit-status` | Shows where your project stands, which approvals passed, and any open issues |
+| `/kit:next` | `kit-next` | Tells you the exact next thing needed to move forward |
+| `/kit:amend` | `kit-amend` | Records a change of mind *before* coding so your plan never falls behind |
+| `/kit:sync` | `kit-sync` | Updates your project notes to match changes you already made in code |
 
-*(In tools without slash commands, just ask the agent to use the skill name, e.g. `"Use kit-spec for this feature"`.)*
+*(If your AI tool does not use `/` commands, just say the skill name in plain English — for example, `"Use kit-spec to plan this feature"`.)*
 
 ---
 
 ## Scenarios & Example Prompts
 
-Copy and adapt these prompts for the situation you are in.
+Copy any of these prompts and swap in your own idea.
 
-### Scenario 1: New fullstack web or mobile app (`full` mode)
+### Scenario 1: Building a new web or mobile app (`full` mode)
 
-You have an app idea with real users, a database, and multiple screens. You want research, a solid spec, a clean mobile/desktop design, small tested builds, and independent QA before launching.
+You have a full app idea with accounts, saved data, and multiple screens. You want research, a clear plan, clean phone/desktop design, small steps, and a thorough check before launching.
 
 ```text
-# 1. Initialize once (pick: full, web + backend, local tracker, focus/adhd/caveman)
+# 1. Set up the project (choose: full mode, your stack, and your favorite chat style)
 /kit:setup
 
-# 2. Optional: check APIs, limits, or competitors in the background first
-/kit:research Compare Supabase RLS patterns and rate-limiting options for shareable links.
+# 2. Optional: look up options, limits, or competitors before planning
+/kit:research Compare database security and link-sharing limits for our bookmark app.
 
-# 3. Stage 01 — Plan before coding (live interview -> spec.md, architecture.md, tickets.md)
-/kit:spec Build a bookmark and code-snippet manager with shareable collections.
+# 3. Step 1 — Plan before coding
+/kit:spec Build a bookmark and code-snippet manager where users can share collections.
 
-# 4. Stage 02 — Shape layout, tokens, 360/768/1280px views, and loading/empty/error states
+# 4. Step 2 — Plan the look, phone/desktop layout, and loading/empty/error screens
 /kit:design
 
-# 5. Stage 03 — Build one ticket at a time (start a fresh chat per ticket to save tokens)
+# 5. Step 3 — Build one task at a time (starting a fresh chat per task saves tokens)
 /kit:build T-01
 /kit:build T-02
 
-# 6. Loop — Polish spacing, states, copy, or mobile layout mid-build
-/kit:polish Refine the collection cards, mobile navbar, and empty states.
+# 6. Polish the interface once you can see it on screen
+/kit:polish Clean up the collection cards, mobile menu, and empty states.
 
-# 7. Stage 04a — Fresh-context verification (functional, security, bloat, desktop/mobile UI)
+# 7. Step 4a — Have fresh AI reviewers test the app and write a report
 /kit:verify
 
-# 8. If /kit:verify reports blockers, fix them and verify again:
+# 8. If the report lists any blockers, fix them and check again:
 /kit:build Fix the blockers listed in docs/04-verify/qa-report.md and design-qa.md.
 /kit:verify
 
-# 9. Stage 04b — Sync docs, update CHANGELOG.md, review release checklist, publish
+# 9. Step 4b — Update docs, review the launch checklist, and publish
 /kit:ship v1.0.0
 ```
 
 ---
 
-### Scenario 2: Quick landing page or portfolio (`lite` mode)
+### Scenario 2: Building a simple portfolio or landing page (`lite` mode)
 
-You want a clean 1–5 page site without heavy architecture docs.
+You want a clean 1–5 page website without extra technical paperwork.
 
 ```text
-# 1. Pick lite mode, web track, focus or caveman chat style
+# 1. Choose lite mode and the web option
 /kit:setup
 
-# 2. Run the whole lifecycle in one guided flow (still pauses at every interview & gate)
-/kit:run Build a personal portfolio site with projects, an about section, and a contact form.
+# 2. Run the whole flow in one guided session (it still asks questions and waits for approval)
+/kit:run Build a personal portfolio website with projects, an about page, and a contact form.
 ```
 
 ---
 
-### Scenario 3: Adding a feature to an existing repo (and changing scope mid-way)
+### Scenario 3: Adding a feature to an app you already have
 
-You already have a working codebase and want to add a feature cleanly without breaking existing code or letting docs go stale.
+You already have a working project and want to add something new — and then tweak your mind halfway through — without making a mess.
 
 ```text
-# 1. Plan the feature (reads existing code first so it won't ask what the repo already answers)
-/kit:spec Add dark mode with system-preference detection and a header toggle.
+# 1. Plan the new feature (the AI reads your existing code first so it won't ask obvious questions)
+/kit:spec Add dark mode that matches the user's device and includes a toggle in the header.
 
-# 2. Build the ticket slice
+# 2. Build the task
 /kit:build T-01
 
-# 3. Changed your mind mid-build? Log the change BEFORE coding it:
-/kit:amend Also persist the chosen theme per logged-in user in the profile table.
+# 3. Changed your mind mid-build? Record the update before coding it:
+/kit:amend Also save the user's theme choice to their account so it stays across devices.
 
-# 4. Verify diff against spec, security, and UI states, then ship
+# 4. Check everything and ship
 /kit:verify
 /kit:ship
 ```
 
 ---
 
-### Scenario 4: Coming back to a project in a fresh chat
+### Scenario 4: Coming back to your project tomorrow
 
-You closed your terminal yesterday (or cleared context between tickets) and want the AI to pick up cleanly without re-explaining everything.
+You closed your laptop or started a brand-new chat and want the AI to pick up right where you left off.
 
 ```text
-/kit:status     # Shows current stage, passed/pending gates, and any open blockers
-/kit:next       # Tells you the exact missing item and single next command to run
-/kit:sync       # Optional: updates docs if you made quick manual edits outside ShipKit
+/kit:status     # Quick summary of where the project stands
+/kit:next       # Exact next step to move forward
+/kit:sync       # Optional: update your notes if you made quick edits by hand
 ```
 
 ---
 
-## Modes & Tracks
+## Options & Helpers
 
-### Pick a mode during `/kit:setup`
+### Two sizes: `full` vs `lite`
 
-| Mode | Best for | What changes |
+| Mode | Best for | What it feels like |
 |---|---|---|
-| **`full`** *(default)* | Web apps, Expo/React Native apps, fullstack projects | Loads full stage guides, active stack tracks, `architecture.md`, and both functional + design verifiers. |
-| **`lite`** | Landing pages, portfolios, quick prototypes | Runs the entire workflow from [`WORKFLOW.md`](WORKFLOW.md) alone with shorter interviews and fewer files. |
+| **`full`** *(default)* | Full web apps, iPhone/Android apps, apps with logins or databases | Full planning, separate design and technical notes, and two independent AI reviewers. |
+| **`lite`** | Landing pages, portfolios, small experiments | Shorter interviews, fewer files, everything guided by [`WORKFLOW.md`](WORKFLOW.md). |
 
-### Chat styles & lean coding
+### Four chat styles (pick one during `/kit:setup`)
 
-- **Chat style (`chatStyle` in `.shipkit/state.json`):** Pick one per project — `focus` *(light built-in default)*, `adhd` *(loads `i-have-adhd` for action-first numbered steps)*, `caveman` *(loads `caveman` for ultra-low-token terse replies)*, or `standard`. Written files in `docs/` are always complete and formal.
-- **Lean code by default:** Stage 03 (`kit-build`) and Stage 04a (`kit-verify`) wire in `ponytail`, `ponytail-review`, and `ponytail-debt` (with a built-in YAGNI / stdlib-first fallback) to keep diffs small and surface `shortcut:` deferrals before shipping.
+ShipKit lets you choose how the AI talks to you in chat — while always keeping saved project documents complete and well-written:
 
-### Optional stack tracks
+- **`focus`** *(default)* — Short answers, one question at a time, clear progress updates.
+- **`adhd`** — Leads every reply with one concrete next step, numbered checklists, and realistic time estimates (uses `i-have-adhd` if installed).
+- **`caveman`** — Ultra-short, zero-filler replies that save tokens while keeping every fact accurate (uses `caveman` if installed).
+- **`standard`** — Normal, everyday writing.
 
-Turn on only what your project uses:
+### Optional focus areas ("tracks")
 
-- **`web`** ([`tracks/web.md`](tracks/web.md)) — Responsive breakpoints, Core Web Vitals, accessibility, SEO/AEO, browser checks.
-- **`mobile`** ([`tracks/mobile-expo.md`](tracks/mobile-expo.md)) — Expo / React Native HIG feel, Reanimated motion, gestures, safe areas.
-- **`figma`** ([`tracks/figma.md`](tracks/figma.md)) — Figma MCP design-to-code, Figma Variables, Code Connect.
-- **`backend`** ([`tracks/backend-db.md`](tracks/backend-db.md)) — API contracts, Postgres/Supabase migrations & RLS, OWASP security.
+Turn on only the parts that match what you are building:
 
-### Built-in subagents
+- **Web** ([`tracks/web.md`](tracks/web.md)) — Fast loading, readable and accessible layouts, search-friendly pages, real-browser testing.
+- **Mobile** ([`tracks/mobile-expo.md`](tracks/mobile-expo.md)) — Native iPhone/Android feel, smooth touch gestures, screen-edge safety.
+- **Figma** ([`tracks/figma.md`](tracks/figma.md)) — Keeps Figma designs and live code synced together.
+- **Backend & Data** ([`tracks/backend-db.md`](tracks/backend-db.md)) — Safe database changes, privacy rules, and security checks.
 
-ShipKit includes **7 role-specific subagents** in [`agents/`](agents/README.md):
+### Lean code by default
 
-- **`kit-researcher`** — Background researcher for primary docs, APIs, competitors, and unknowns.
-- **`kit-spec-writer`** — Writes specs, architecture docs, and tickets (no production code).
-- **`kit-design-engineer`** — Writes design systems/UX specs and runs `/kit:polish`.
-- **`kit-sprint-builder`** — Builds one ticket slice at a time with tests.
-- **`kit-independent-verifier`** — Checks acceptance criteria, code quality, security, and doc sync (**read-only**).
-- **`kit-design-verifier`** — Tests desktop/mobile screens, UI states, contrast, and speed (**read-only**).
-- **`kit-release-shipper`** — Syncs docs, updates changelog, and walks through the release checklist.
+During Build and Verify, ShipKit keeps code simple: it skips features nobody asked for, reuses what already exists instead of adding extra libraries, and flags any temporary shortcuts (`shortcut:`) before launch (using `ponytail` skills automatically if installed).
+
+### 7 built-in AI helpers (subagents)
+
+Each helper in [`agents/`](agents/README.md) has one clear job so they stay focused:
+
+- **Researcher** (`kit-researcher`) — Checks official docs, competitors, and open questions in the background.
+- **Spec Writer** (`kit-spec-writer`) — Writes the plan and task list without touching code.
+- **Design Engineer** (`kit-design-engineer`) — Plans colors, layouts, and screen states, and runs UI polish passes.
+- **Builder** (`kit-sprint-builder`) — Builds one task at a time with checks.
+- **Code Reviewer** (`kit-independent-verifier`) — Checks that finished code matches the plan, stays simple, and is secure (**read-only**).
+- **Design Reviewer** (`kit-design-verifier`) — Checks finished screens on phone, tablet, and desktop for glitches, contrast, and speed (**read-only**).
+- **Release Helper** (`kit-release-shipper`) — Updates docs and changelog, and walks through the launch checklist.
 
 ---
 
-## What Files ShipKit Creates in Your Project
+## Files ShipKit Creates in Your Project
 
-Folders are created only when a stage needs them:
+Folders appear only when you reach that step:
 
 ```text
 your-project/
 ├── .shipkit/
-│   └── state.json          # Tracks current stage, gates, mode, and active tracks
-├── progress.md             # Running log of completed tickets and checks
+│   └── state.json          # Remembers your current step, approvals, and settings
+├── progress.md             # Simple log of what has been built so far
 └── docs/
-    ├── DECISIONS.md        # Append-only log of choices so the AI never asks twice
-    ├── CHANGELOG.md
-    ├── 01-spec/            # research-brief.md, competitors.md, spec.md, architecture.md, tickets.md
-    ├── 02-design/          # design-system.md, ux-spec.md
-    ├── 03-build/           # sprint-logs/
-    └── 04-verify/          # qa-report.md, design-qa.md, release-checklist.md, screenshots/
+    ├── DECISIONS.md        # Running log of your choices so the AI never asks twice
+    ├── CHANGELOG.md        # User-friendly release notes
+    ├── 01-spec/            # Research notes, plan, technical notes, and task list
+    ├── 02-design/          # Colors, fonts, layout rules, and screen states
+    ├── 03-build/           # Build logs
+    └── 04-verify/          # Review reports, screenshots, and launch checklist
 ```
 
 ---
 
 ## Install Details
 
-`scripts/install.py` installs ShipKit globally without touching any of your other skills:
+The installer puts ShipKit in the shared folders your AI tools already read — without touching any of your other skills or project files:
 
-| Target | Where it installs | Used by |
+| Target | Installed to | Used by |
 |---|---|---|
-| `agents` | `~/.agents/skills/kit-*` | Antigravity, OpenCode, Codex CLI, any Agent Skills client |
-| `antigravity` | `~/.gemini/config/plugins/shipkit/` | Antigravity always-on rules + subagents (`--target all` avoids duplicate skills by reading them from `~/.agents/skills/`; `--target antigravity` installs a standalone copy with `skills/`) |
-| `claude` | `~/.claude/commands/kit/` & `~/.claude/agents/` | Claude Code (installed automatically when `~/.claude` exists) |
+| `agents` | `~/.agents/skills/kit-*` | Antigravity, OpenCode, Codex CLI, and other Agent Skills tools |
+| `antigravity` | `~/.gemini/config/plugins/shipkit/` | Antigravity always-on rules and helpers (`--target all` avoids duplicate skills by reading them from `~/.agents/skills/`; `--target antigravity` installs a standalone copy with skills included) |
+| `claude` | `~/.claude/commands/kit/` & `~/.claude/agents/` | Claude Code (added automatically if Claude Code is on your PC) |
 | `opencode` | `~/.config/opencode/skills/kit-*` | Optional (OpenCode already reads `~/.agents/skills/`) |
 
-Useful commands:
+Handy installer options:
 ```bash
-python scripts/install.py --dry-run            # Preview what will be installed
-python scripts/install.py --target antigravity # Install one target only
+python scripts/install.py --dry-run            # See what will be copied without changing anything
+python scripts/install.py --target antigravity # Install for one tool only
 python scripts/install.py --uninstall          # Cleanly remove only ShipKit files
 ```
 
-### Other install methods
+### Other ways to install
 - **Claude Code marketplace:** `claude plugin marketplace add shanshan-3/shipkit` → `claude plugin install kit@shipkit`
 - **Gemini CLI extension:** `gemini extensions install https://github.com/shanshan-3/shipkit`
 - **Agent Skills CLI:** `npx skills add shanshan-3/shipkit`
 
 ---
 
-## Editing ShipKit Itself
+## Customizing ShipKit
 
-Source files live in [`WORKFLOW.md`](WORKFLOW.md), [`stages/`](stages/README.md), [`tracks/`](tracks/README.md), [`agents/`](agents/README.md), [`guides/`](guides/SKILLS-MAP.md), and [`templates/`](templates/README.md). After editing any source file, rebuild, check, and reinstall:
+All editable files live in [`WORKFLOW.md`](WORKFLOW.md), [`stages/`](stages/README.md), [`tracks/`](tracks/README.md), [`agents/`](agents/README.md), [`guides/`](guides/SKILLS-MAP.md), and [`templates/`](templates/README.md). If you edit any of them, run these three commands to rebuild, check, and update your computer:
 
 ```bash
 python scripts/build.py
