@@ -90,11 +90,40 @@ def install_agents(dry_run: bool, recorded: list[str]) -> None:
         copy_dir(skill_dir, base / skill_dir.name, dry_run, recorded)
 
 
-def install_antigravity(dry_run: bool, recorded: list[str]) -> None:
-    print("Target: antigravity (~/.gemini/config/plugins/shipkit/)")
+def install_antigravity(
+    dry_run: bool, recorded: list[str], include_skills: bool = True
+) -> None:
+    mode = "full plugin" if include_skills else "rules + agents (skills via ~/.agents/skills/)"
+    print(f"Target: antigravity (~/.gemini/config/plugins/shipkit/ — {mode})")
     src = ROOT / "dist" / "antigravity-plugin"
     dest = HOME / ".gemini" / "config" / "plugins" / "shipkit"
-    copy_dir(src, dest, dry_run, recorded)
+    if include_skills:
+        copy_dir(src, dest, dry_run, recorded)
+        return
+
+    recorded.append(str(dest))
+    copy_file(src / "plugin.json", dest / "plugin.json", dry_run, recorded)
+    copy_dir(src / "rules", dest / "rules", dry_run, recorded)
+    copy_dir(src / "agents", dest / "agents", dry_run, recorded)
+
+    dup_skills = dest / "skills"
+    if dup_skills.exists():
+        print(f"  [rm]   {dup_skills} (deduplicated; loaded from ~/.agents/skills/)")
+        if not dry_run:
+            for item in sorted(
+                dup_skills.rglob("*"), key=lambda p: len(p.parts), reverse=True
+            ):
+                try:
+                    if item.is_dir():
+                        item.rmdir()
+                    else:
+                        item.unlink()
+                except OSError:
+                    pass
+            try:
+                dup_skills.rmdir()
+            except OSError:
+                pass
 
 
 def install_claude(dry_run: bool, recorded: list[str], explicit: bool) -> None:
@@ -186,7 +215,9 @@ def main() -> int:
     if args.target in ("all", "agents"):
         install_agents(args.dry_run, recorded)
     if args.target in ("all", "antigravity"):
-        install_antigravity(args.dry_run, recorded)
+        install_antigravity(
+            args.dry_run, recorded, include_skills=(args.target == "antigravity")
+        )
     if args.target in ("all", "claude"):
         install_claude(args.dry_run, recorded, explicit=(args.target == "claude"))
     if args.target in ("all", "opencode"):
