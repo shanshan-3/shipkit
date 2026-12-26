@@ -1,0 +1,12 @@
+{
+  "name": "shipkit",
+  "author": {
+    "name": "Christian Orzales",
+    "url": "https://www.shanshan.dev"
+  },
+  "homepage": "https://github.com/shanshan-3/shipkit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shanshan-3/shipkit.git"
+  }
+}

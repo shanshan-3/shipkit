@@ -1,0 +1,8 @@
+description = "ShipKit Stage 04a: Independent Verification & QA (fresh context, report only)"
+prompt = """
+Run the ShipKit `kit-verify` skill and follow it exactly.
+
+If skills are not available in this session, read `skills/kit-verify/SKILL.md` from the ShipKit extension directory and follow it.
+
+User input: {{args}}
+"""

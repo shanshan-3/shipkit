@@ -1,0 +1,8 @@
+description = "ShipKit: show current stage, gates, active tracks, and blockers"
+prompt = """
+Run the ShipKit `kit-status` skill and follow it exactly.
+
+If skills are not available in this session, read `skills/kit-status/SKILL.md` from the ShipKit extension directory and follow it.
+
+User input: {{args}}
+"""

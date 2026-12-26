@@ -1,0 +1,8 @@
+description = "ShipKit: run background primary-source, technical, competitor, or UX research"
+prompt = """
+Run the ShipKit `kit-research` skill and follow it exactly.
+
+If skills are not available in this session, read `skills/kit-research/SKILL.md` from the ShipKit extension directory and follow it.
+
+User input: {{args}}
+"""

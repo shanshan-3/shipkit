@@ -1,0 +1,8 @@
+description = "ShipKit Stage 01: Spec Planning (Plan before coding)"
+prompt = """
+Run the ShipKit `kit-spec` skill and follow it exactly.
+
+If skills are not available in this session, read `skills/kit-spec/SKILL.md` from the ShipKit extension directory and follow it.
+
+User input: {{args}}
+"""

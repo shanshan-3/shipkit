@@ -1,0 +1,8 @@
+description = "ShipKit: record a change before building it and update affected docs"
+prompt = """
+Run the ShipKit `kit-amend` skill and follow it exactly.
+
+If skills are not available in this session, read `skills/kit-amend/SKILL.md` from the ShipKit extension directory and follow it.
+
+User input: {{args}}
+"""

@@ -1,0 +1,18 @@
+{
+  "name": "shipkit",
+  "owner": {
+    "name": "Christian Orzales",
+    "url": "https://www.shanshan.dev"
+  },
+  "metadata": {
+    "description": "ShipKit: 4-stage gated AI engineering workflow kit with independent verification and multi-tool support.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "kit",
+      "source": "./",
+      "description": "ShipKit skills, commands, and subagents (Spec Planning -> Design -> Build & Iterate -> Verify & Ship)."
+    }
+  ]
+}

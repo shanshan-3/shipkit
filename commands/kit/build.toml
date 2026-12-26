@@ -1,0 +1,8 @@
+description = "ShipKit Stage 03: Build & Iterate (Small, tested slices)"
+prompt = """
+Run the ShipKit `kit-build` skill and follow it exactly.
+
+If skills are not available in this session, read `skills/kit-build/SKILL.md` from the ShipKit extension directory and follow it.
+
+User input: {{args}}
+"""

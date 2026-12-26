@@ -1,0 +1,8 @@
+description = "ShipKit: state exactly what the current gate still needs"
+prompt = """
+Run the ShipKit `kit-next` skill and follow it exactly.
+
+If skills are not available in this session, read `skills/kit-next/SKILL.md` from the ShipKit extension directory and follow it.
+
+User input: {{args}}
+"""

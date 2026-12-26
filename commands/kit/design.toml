@@ -1,0 +1,8 @@
+description = "ShipKit Stage 02: Design (Shape the layout & UI states)"
+prompt = """
+Run the ShipKit `kit-design` skill and follow it exactly.
+
+If skills are not available in this session, read `skills/kit-design/SKILL.md` from the ShipKit extension directory and follow it.
+
+User input: {{args}}
+"""

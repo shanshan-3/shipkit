@@ -1,0 +1,8 @@
+description = "ShipKit: one-time project setup (mode, tracks, tracker, chat style)"
+prompt = """
+Run the ShipKit `kit-setup` skill and follow it exactly.
+
+If skills are not available in this session, read `skills/kit-setup/SKILL.md` from the ShipKit extension directory and follow it.
+
+User input: {{args}}
+"""

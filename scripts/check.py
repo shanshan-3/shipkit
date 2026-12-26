@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Validate ShipKit repository integrity.
+
+Checks:
+  1. Generated artifacts (skills/, commands/, dist/antigravity-plugin/) are fresh.
+  2. All JSON manifests parse cleanly.
+  3. All SKILL.md and agent definition files have valid frontmatter (name, description).
+  4. All relative Markdown links resolve to existing files.
+  5. No machine-specific local home paths or secrets leak into repository files.
+
+Standard library only.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+MD_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
+BANNED_PATTERNS = [
+    (re.compile(r"C:\\Users\\", re.I), "Windows local user path"),
+    (re.compile(r"/Users/[A-Za-z0-9._-]+/"), "macOS local user path"),
+    (re.compile(r"ghp_[A-Za-z0-9]{20,}"), "GitHub personal access token"),
+    (re.compile(r"sk-[A-Za-z0-9]{20,}"), "API secret key"),
+]
+
+
+def check_freshness(errors: list[str]) -> None:
+    res = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "build.py"), "--check"],
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        errors.append(res.stderr.strip() or "build.py --check failed")
+
+
+def check_json_manifests(errors: list[str]) -> None:
+    manifests = [
+        ROOT / "templates" / "root" / "state.json",
+        ROOT / ".claude-plugin" / "plugin.json",
+        ROOT / ".claude-plugin" / "marketplace.json",
+        ROOT / "gemini-extension.json",
+        ROOT / "dist" / "antigravity-plugin" / "plugin.json",
+    ]
+    for path in manifests:
+        if not path.exists():
+            errors.append(f"Missing JSON manifest: {path.relative_to(ROOT)}")
+            continue
+        try:
+            json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"Invalid JSON in {path.relative_to(ROOT)}: {exc}")
+
+
+def check_frontmatter(errors: list[str]) -> None:
+    files = list((ROOT / "skills").glob("kit-*/SKILL.md")) + [
+        p for p in (ROOT / "agents").glob("*.md") if p.name != "README.md"
+    ]
+    if not files:
+        errors.append("No skill or agent markdown files found.")
+        return
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        m = FRONTMATTER.match(text)
+        if not m:
+            errors.append(f"Missing YAML frontmatter: {path.relative_to(ROOT)}")
+            continue
+        fm = m.group(1)
+        for key in ("name:", "description:"):
+            if key not in fm:
+                errors.append(
+                    f"Missing '{key}' in frontmatter: {path.relative_to(ROOT)}"
+                )
+
+
+def check_links(errors: list[str]) -> None:
+    for md in ROOT.rglob("*.md"):
+        if ".git" in md.parts:
+            continue
+        text = md.read_text(encoding="utf-8")
+        # Strip fenced code blocks so template placeholders aren't checked as links
+        stripped = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+        for target in MD_LINK.findall(stripped):
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            path_part, _, _ = target.partition("#")
+            if not path_part or "<" in path_part or ">" in path_part:
+                continue
+            resolved = (md.parent / path_part).resolve()
+            if not resolved.exists():
+                errors.append(
+                    f"Broken link in {md.relative_to(ROOT)}: {target}"
+                )
+
+
+def check_hygiene(errors: list[str]) -> None:
+    skip_dirs = {".git", "__pycache__"}
+    for path in ROOT.rglob("*"):
+        if path.is_dir() or any(part in skip_dirs for part in path.parts):
+            continue
+        if path.name == "check.py":
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        for regex, label in BANNED_PATTERNS:
+            if regex.search(text):
+                errors.append(f"Banned {label} found in {path.relative_to(ROOT)}")
+
+
+def main() -> int:
+    errors: list[str] = []
+    check_freshness(errors)
+    check_json_manifests(errors)
+    check_frontmatter(errors)
+    check_links(errors)
+    check_hygiene(errors)
+
+    if errors:
+        print(f"Validation failed with {len(errors)} error(s):", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    print("All ShipKit integrity checks passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

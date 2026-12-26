@@ -1,0 +1,8 @@
+description = "ShipKit Loop: polish UI (Build & Iterate -> Design refinement)"
+prompt = """
+Run the ShipKit `kit-polish` skill and follow it exactly.
+
+If skills are not available in this session, read `skills/kit-polish/SKILL.md` from the ShipKit extension directory and follow it.
+
+User input: {{args}}
+"""
