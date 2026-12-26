@@ -171,13 +171,32 @@ Pick the scenario closest to what you're doing and adapt the prompts.
 
 ---
 
-## Command Cheat Sheet
+## Commands
 
-If your tool doesn't support `/kit:*` slash commands, just name the skill directly (e.g., `"Use kit-spec for this feature"`).
+If your tool doesn't support `/kit:*` slash commands, just name the skill directly (for example, `"Use kit-spec for this feature"`).
 
-- **Start & guide:** `/kit:setup` (`kit-setup`) · `/kit:run` (`kit-run`) · `/kit:research` (`kit-research`)
-- **The 4 steps:** `/kit:spec` (`kit-spec`) · `/kit:design` (`kit-design`) · `/kit:build` (`kit-build`) · `/kit:verify` (`kit-verify`) · `/kit:ship` (`kit-ship`)
-- **Polish & upkeep:** `/kit:polish` (`kit-polish`) · `/kit:amend` (`kit-amend`) · `/kit:sync` (`kit-sync`) · `/kit:status` (`kit-status`) · `/kit:next` (`kit-next`)
+### Main steps
+
+| Command | Skill | Purpose |
+|---|---|---|
+| `/kit:setup` | `kit-setup` | Sets up ShipKit in your project with 5 quick questions |
+| `/kit:run` | `kit-run` | Walks through all 4 steps in order, stopping for your input and approval |
+| `/kit:research` | `kit-research` | Sends a background helper to check official docs, competitors, or limits with cited sources |
+| `/kit:spec` | `kit-spec` | **Step 01:** Interviews you and writes the plan, technical notes, and task list |
+| `/kit:design` | `kit-design` | **Step 02:** Plans colors, typography, phone/desktop layout, and loading/empty/error states |
+| `/kit:build` | `kit-build` | **Step 03:** Builds one task at a time (or fixes issues found during testing) |
+| `/kit:polish` | `kit-polish` | **Loop:** Cleans up spacing, states, copy, and animations without changing what the app does |
+| `/kit:verify` | `kit-verify` | **Step 04a:** Fresh AI reviewers inspect code, security, speed, and phone/desktop screens (report only) |
+| `/kit:ship` | `kit-ship` | **Step 04b:** Syncs docs, updates release notes and launch checklist, and asks before publishing |
+
+### Helpful shortcuts anytime
+
+| Command | Skill | Purpose |
+|---|---|---|
+| `/kit:status` | `kit-status` | Shows where your project stands, which approvals passed, and any open issues |
+| `/kit:next` | `kit-next` | Tells you the exact next thing needed to move forward |
+| `/kit:amend` | `kit-amend` | Records a change of mind *before* coding so your plan stays accurate |
+| `/kit:sync` | `kit-sync` | Updates your project notes to match changes you already made in code |
 
 ---
 
