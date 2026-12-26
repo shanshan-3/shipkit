@@ -2,108 +2,46 @@
 
 # ShipKit
 
-**A personal, multi-tool AI agent kit of skills, commands, subagents, and templates built around a 4-stage gated workflow.**
+**A simple 4-stage workflow kit for AI coding agents: Plan, Design, Build, and Verify.**
 
-Works globally across **Antigravity**, **OpenCode**, **Claude Code**, **Codex CLI**, **Gemini CLI**, and any agent supporting Agent Skills.
+Works globally with **Antigravity**, **OpenCode**, **Claude Code**, **Codex CLI**, and **Gemini CLI**.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-black.svg)](WORKFLOW.md)
 
-[Workflow](#the-workflow) · [Commands](#commands--skills) · [Subagents](#subagents) · [Install Globally](#install-globally) · [Project Layout](#project-layout)
+[Quick Start](#quick-start) · [How It Works](#how-it-works) · [Commands](#commands) · [Modes & Tracks](#modes--tracks) · [Install Details](#install-details)
 
 </div>
 
 ---
 
-## What is ShipKit?
+## Why ShipKit?
 
-ShipKit combines gated agent lifecycle discipline with the pragmatic **4-stage AI workflow** from [shanshan.dev/workflow/](https://www.shanshan.dev/workflow/):
+When you prompt an AI coding tool directly, it tends to jump straight into writing code, guess your requirements, skip mobile layouts and empty/error states, and grade its own work.
 
-- **Skills wired to every stage** — Automatically loads your installed skills (spec/grilling, anti-slop UI, Figma MCP, Expo/RN, TDD, OWASP security, Core Web Vitals, SEO/AEO) when present, with complete standalone instructions when not.
-- **Interview before writing** — Spec Planning and Design start with a live, one-decision-at-a-time interview. No documents written on guesses.
-- **Real stage gates** — No production code before Gate 01 passes; no shipping while independent verification reports blockers.
-- **Two explicit feedback loops** — **`polish UI`** (`Build & Iterate` → `Design`) and **`fix & refine`** (`Verify & Ship` → `Build & Iterate`).
-- **Independent verification** — Dedicated fresh-context `kit-independent-verifier` and `kit-design-verifier` subagents check built code and never edit it.
-- **Lite & Full modes** — Run lightweight sites in `lite` mode (`WORKFLOW.md` only) or full web/mobile/fullstack apps in `full` mode (all stages, tracks, and subagents).
+ShipKit fixes that by giving your AI agent a clear, repeatable process based on the 4-stage workflow at [shanshan.dev/workflow/](https://www.shanshan.dev/workflow/):
 
----
-
-## The Workflow
-
-```mermaid
-flowchart LR
-    S1["01 Spec Planning<br/>Plan before coding"] --> S2["02 Design<br/>Shape the layout"]
-    S2 --> S3["03 Build & Iterate<br/>Build & refine"]
-    S3 -- "polish UI" --> S2
-    S3 --> S4["04 Verify & Ship<br/>Test & publish"]
-    S4 -- "fix & refine" --> S3
-```
-
-| # | Stage | Command | Produces | Gate |
-|---|---|---|---|---|
-| 01 | [Spec Planning](stages/01-spec-planning.md) | `/kit:spec` | `spec.md`, `architecture.md`, `tickets.md`, `DECISIONS.md` | User approves goal, users, scope, non-goals, acceptance criteria |
-| 02 | [Design](stages/02-design.md) | `/kit:design` | `design-system.md`, `ux-spec.md` | User approves layout, 360/768/1280px responsiveness, loading/empty/error states, WCAG 2.2 AA |
-| 03 | [Build & Iterate](stages/03-build-and-iterate.md) | `/kit:build` | Tested code in small diffs, `progress.md`, sprint logs | Typecheck, lint, tests pass; app runs cleanly |
-| 04 | [Verify & Ship](stages/04-verify-and-ship.md) | `/kit:verify`, `/kit:ship` | `qa-report.md`, `design-qa.md`, `release-checklist.md`, `CHANGELOG.md` | Zero open blockers from independent verifiers; docs synced |
-
-### Active Tracks
-
-Turn tracks on per project in `.shipkit/state.json`:
-
-- **Web** ([`tracks/web.md`](tracks/web.md)) — Responsive web, Core Web Vitals, accessibility, SEO/AEO, real-browser QA.
-- **Mobile (Expo / RN)** ([`tracks/mobile-expo.md`](tracks/mobile-expo.md)) — Native HIG feel, Reanimated motion, gestures, safe areas, simulator QA.
-- **Figma** ([`tracks/figma.md`](tracks/figma.md)) — Bidirectional Figma MCP design-to-code, variable libraries, Code Connect.
-- **Backend & DB** ([`tracks/backend-db.md`](tracks/backend-db.md)) — API contracts, Postgres/Supabase migrations & RLS, OWASP security.
+1. **Ask before writing.** In Spec and Design, the AI interviews you one question at a time instead of guessing.
+2. **Pause at gates.** It will not write code before you approve the spec, and it will not ship while bugs remain.
+3. **Built-in loops.** Need to clean up the UI mid-build? Run `/kit:polish`. Verification found a bug? Loop back to `/kit:build` and fix it.
+4. **Fresh eyes for QA.** Separate verifier subagents check the finished code and UI without ever editing it.
+5. **Works with your existing skills.** If you already have skills installed (TDD, Playwright, OWASP, Expo, Figma, anti-slop UI, etc.), ShipKit loads them automatically at the right stage. If you don't, every stage still works on its own.
 
 ---
 
-## Commands & Skills
+## Quick Start
 
-| Command | Portable Skill | Purpose |
-|---|---|---|
-| `/kit:setup` | `kit-setup` | One-time project setup: mode (`full`/`lite`), project type, tracks, tracker (`local`/`github`), chat style (`focus`/`caveman`/`standard`) |
-| `/kit:run` | `kit-run` | Run stages 01 → 04 in order, pausing at interviews and gates |
-| `/kit:research` | `kit-research` | Background primary-source technical/API, competitor & UX discovery research (`kit-researcher`) |
-| `/kit:spec` | `kit-spec` | Stage 01: Spec Planning |
-| `/kit:design` | `kit-design` | Stage 02: Design |
-| `/kit:build` | `kit-build` | Stage 03: Build & Iterate |
-| `/kit:polish` | `kit-polish` | Feedback loop: `polish UI` (Stage 03 → Stage 02) |
-| `/kit:verify` | `kit-verify` | Stage 04a: Independent Verification & QA (fresh context, report only) |
-| `/kit:ship` | `kit-ship` | Stage 04b: Sync docs, release checklist, changelog, publish |
-| `/kit:amend` | `kit-amend` | Log a scope/design change before coding and update affected docs |
-| `/kit:sync` | `kit-sync` | Reconcile docs with what was built |
-| `/kit:status` | `kit-status` | Current stage, gates, tracks, and blockers |
-| `/kit:next` | `kit-next` | Exact next action required to pass the current gate |
+### 1. Install globally (once per machine)
 
----
-
-## Subagents
-
-Seven portable subagents in [`agents/`](agents/README.md):
-
-- **`kit-researcher`** — Fresh-context background researcher blending primary-source technical/API investigation with competitor & UX discovery (parallelizable, docs only).
-- **`kit-spec-writer`** — Stage 01 spec, architecture, and ticket writer (docs only).
-- **`kit-design-engineer`** — Stage 02 design system / UX spec & `polish UI` specialist.
-- **`kit-sprint-builder`** — Stage 03 focused vertical-slice builder with tests.
-- **`kit-independent-verifier`** — Stage 04a fresh-context functional, code-review & OWASP security verifier (**report only**).
-- **`kit-design-verifier`** — Stage 04a fresh-context desktop/mobile browser, a11y, Core Web Vitals & worst-case stress verifier (**report only**).
-- **`kit-release-shipper`** — Stage 04b doc sync, changelog, and release engineer.
-
----
-
-## Install Globally
-
-Clone this repository and run the global installer (Python 3 standard library only, zero external dependencies):
-
-### Windows (PowerShell)
+**Windows (PowerShell):**
 ```powershell
 git clone https://github.com/shanshan-3/shipkit.git
 cd shipkit
 python scripts/build.py
-.\install.ps1              # or: python scripts/install.py --target all
+.\install.ps1
 ```
 
-### macOS / Linux
+**macOS / Linux:**
 ```bash
 git clone https://github.com/shanshan-3/shipkit.git
 cd shipkit
@@ -111,62 +49,164 @@ python3 scripts/build.py
 python3 scripts/install.py --target all
 ```
 
-### What `scripts/install.py` installs
+*(Requires Python 3.11+ only — no `npm` or third-party packages needed.)*
 
-| Target | Installed Location | Tools Served |
-|---|---|---|
-| `agents` | `~/.agents/skills/kit-*` | Codex CLI, OpenCode, Antigravity, universal Agent Skills clients |
-| `antigravity` | `~/.gemini/config/plugins/shipkit/` | Antigravity CLI / IDE (`plugin.json` + `rules/AGENTS.md` + `agents/`; `--target all` loads skills from `~/.agents/skills/` to avoid duplicates, while `--target antigravity` installs the standalone bundle with `skills/`) |
-| `claude` | `~/.claude/commands/kit/` & `~/.claude/agents/kit-*.md` | Claude Code (auto-detected if `~/.claude` exists) |
-| `opencode` | `~/.config/opencode/skills/kit-*` | OpenCode (optional; OpenCode also reads `~/.agents/skills/`) |
+### 2. Start in any project
 
-Useful installer flags:
-```bash
-python scripts/install.py --dry-run            # preview without modifying files
-python scripts/install.py --target antigravity # install one specific target
-python scripts/install.py --uninstall          # cleanly remove only ShipKit files
+Open your coding agent inside a project folder and run:
+
+```text
+/kit:setup      # Answer 5 quick questions (mode, tracks, chat style)
+/kit:run        # Run the whole workflow, pausing at interviews and approvals
 ```
 
-### Other install paths
+Or run one step at a time whenever you want — for example `/kit:research` to investigate an API first, or `/kit:spec` to plan a new feature.
 
+---
+
+## How It Works
+
+```mermaid
+flowchart LR
+    R["Optional: Research<br/>/kit:research"] -.-> S1
+    S1["01 Spec Planning<br/>Plan before coding"] --> S2["02 Design<br/>Shape the layout"]
+    S2 --> S3["03 Build & Iterate<br/>Build & refine"]
+    S3 -- "polish UI (/kit:polish)" --> S2
+    S3 --> S4["04 Verify & Ship<br/>Test & publish"]
+    S4 -- "fix & refine" --> S3
+```
+
+### The 4 Stages
+
+| Stage | Command | What happens | Stops for approval when... |
+|---|---|---|---|
+| **01 Spec Planning** | `/kit:spec` | Interviews you, clarifies goal, users, scope, non-goals, and splits work into small tickets. | You approve `spec.md` and the ticket list. |
+| **02 Design** | `/kit:design` | Shapes layout, colors, typography, mobile/desktop breakpoints (`360px` / `768px` / `1280px`), and loading/empty/error states. | You approve `design-system.md` and `ux-spec.md`. |
+| **03 Build & Iterate** | `/kit:build` | Builds one small ticket at a time with tests, real UI states, and clean diffs. | Typecheck, lint, tests, and local build all pass. |
+| **04 Verify & Ship** | `/kit:verify`<br>`/kit:ship` | Fresh verifier agents test acceptance checks, desktop/mobile UI, speed, accessibility, and security. Once blockers hit `0`, `/kit:ship` syncs docs and prepares your release. | Zero blockers remain and you approve publishing. |
+
+### The 2 Feedback Loops
+
+- **`polish UI` (`/kit:polish`):** Jump from Build back to Design to tighten spacing, typography, copy, animations, or mobile layout without adding new features.
+- **`fix & refine`:** If `/kit:verify` finds any blockers, ShipKit routes back to `/kit:build` with exact file/line evidence, fixes them, and re-verifies before shipping.
+
+---
+
+## Commands
+
+### Main workflow
+
+| Command | Skill name | What it does |
+|---|---|---|
+| `/kit:setup` | `kit-setup` | Sets up `.shipkit/state.json` and `docs/DECISIONS.md` in a project |
+| `/kit:run` | `kit-run` | Runs Stages 01–04 in order, pausing at every interview and gate |
+| `/kit:research` | `kit-research` | Sends background researcher agent(s) to check official docs, APIs, competitors, or UX patterns |
+| `/kit:spec` | `kit-spec` | **Stage 01:** Interview → `spec.md`, `architecture.md`, `tickets.md` |
+| `/kit:design` | `kit-design` | **Stage 02:** Interview → `design-system.md`, `ux-spec.md` |
+| `/kit:build` | `kit-build` | **Stage 03:** Implement one ticket slice (or fix QA blockers) with tests |
+| `/kit:polish` | `kit-polish` | **Loop:** Clean up UI spacing, states, copy, and motion without changing scope |
+| `/kit:verify` | `kit-verify` | **Stage 04a:** Fresh-context functional + UI/browser QA (report only) |
+| `/kit:ship` | `kit-ship` | **Stage 04b:** Sync docs, update `CHANGELOG.md` and `release-checklist.md`, prepare release |
+
+### Everyday helpers
+
+| Command | Skill name | What it does |
+|---|---|---|
+| `/kit:status` | `kit-status` | Shows where you are: current stage, gates, active tracks, and open blockers |
+| `/kit:next` | `kit-next` | Tells you the exact missing item needed to pass the current gate |
+| `/kit:amend` | `kit-amend` | Logs a scope or design change *before* coding and updates affected docs |
+| `/kit:sync` | `kit-sync` | Brings your docs back in line with code after fast iteration |
+
+*(In tools without slash commands, just ask the agent to use the skill name, e.g. `"Use kit-spec for this feature"`.)*
+
+---
+
+## Modes & Tracks
+
+### Pick a mode during `/kit:setup`
+
+| Mode | Best for | What changes |
+|---|---|---|
+| **`full`** *(default)* | Web apps, Expo/React Native apps, fullstack projects | Loads full stage guides, active stack tracks, `architecture.md`, and both functional + design verifiers. |
+| **`lite`** | Landing pages, portfolios, quick prototypes | Runs the entire workflow from [`WORKFLOW.md`](WORKFLOW.md) alone with shorter interviews and fewer files. |
+
+### Optional stack tracks
+
+Turn on only what your project uses:
+
+- **`web`** ([`tracks/web.md`](tracks/web.md)) — Responsive breakpoints, Core Web Vitals, accessibility, SEO/AEO, browser checks.
+- **`mobile`** ([`tracks/mobile-expo.md`](tracks/mobile-expo.md)) — Expo / React Native HIG feel, Reanimated motion, gestures, safe areas.
+- **`figma`** ([`tracks/figma.md`](tracks/figma.md)) — Figma MCP design-to-code, Figma Variables, Code Connect.
+- **`backend`** ([`tracks/backend-db.md`](tracks/backend-db.md)) — API contracts, Postgres/Supabase migrations & RLS, OWASP security.
+
+### Built-in subagents
+
+ShipKit includes **7 role-specific subagents** in [`agents/`](agents/README.md):
+
+- **`kit-researcher`** — Background researcher for primary docs, APIs, competitors, and unknowns.
+- **`kit-spec-writer`** — Writes specs, architecture docs, and tickets (no production code).
+- **`kit-design-engineer`** — Writes design systems/UX specs and runs `/kit:polish`.
+- **`kit-sprint-builder`** — Builds one ticket slice at a time with tests.
+- **`kit-independent-verifier`** — Checks acceptance criteria, code quality, security, and doc sync (**read-only**).
+- **`kit-design-verifier`** — Tests desktop/mobile screens, UI states, contrast, and speed (**read-only**).
+- **`kit-release-shipper`** — Syncs docs, updates changelog, and walks through the release checklist.
+
+---
+
+## What Files ShipKit Creates in Your Project
+
+Folders are created only when a stage needs them:
+
+```text
+your-project/
+├── .shipkit/
+│   └── state.json          # Tracks current stage, gates, mode, and active tracks
+├── progress.md             # Running log of completed tickets and checks
+└── docs/
+    ├── DECISIONS.md        # Append-only log of choices so the AI never asks twice
+    ├── CHANGELOG.md
+    ├── 01-spec/            # research-brief.md, competitors.md, spec.md, architecture.md, tickets.md
+    ├── 02-design/          # design-system.md, ux-spec.md
+    ├── 03-build/           # sprint-logs/
+    └── 04-verify/          # qa-report.md, design-qa.md, release-checklist.md, screenshots/
+```
+
+---
+
+## Install Details
+
+`scripts/install.py` installs ShipKit globally without touching any of your other skills:
+
+| Target | Where it installs | Used by |
+|---|---|---|
+| `agents` | `~/.agents/skills/kit-*` | Antigravity, OpenCode, Codex CLI, any Agent Skills client |
+| `antigravity` | `~/.gemini/config/plugins/shipkit/` | Antigravity always-on rules + subagents (`--target all` avoids duplicate skills by reading them from `~/.agents/skills/`; `--target antigravity` installs a standalone copy with `skills/`) |
+| `claude` | `~/.claude/commands/kit/` & `~/.claude/agents/` | Claude Code (installed automatically when `~/.claude` exists) |
+| `opencode` | `~/.config/opencode/skills/kit-*` | Optional (OpenCode already reads `~/.agents/skills/`) |
+
+Useful commands:
+```bash
+python scripts/install.py --dry-run            # Preview what will be installed
+python scripts/install.py --target antigravity # Install one target only
+python scripts/install.py --uninstall          # Cleanly remove only ShipKit files
+```
+
+### Other install methods
 - **Claude Code marketplace:** `claude plugin marketplace add shanshan-3/shipkit` → `claude plugin install kit@shipkit`
 - **Gemini CLI extension:** `gemini extensions install https://github.com/shanshan-3/shipkit`
 - **Agent Skills CLI:** `npx skills add shanshan-3/shipkit`
 
 ---
 
-## Project Layout
+## Editing ShipKit Itself
 
-Inside any project initialized with `/kit:setup`:
+Source files live in [`WORKFLOW.md`](WORKFLOW.md), [`stages/`](stages/README.md), [`tracks/`](tracks/README.md), [`agents/`](agents/README.md), [`guides/`](guides/SKILLS-MAP.md), and [`templates/`](templates/README.md). After editing any source file, rebuild, check, and reinstall:
 
-```text
-your-project/
-├── .shipkit/
-│   └── state.json
-├── progress.md
-└── docs/
-    ├── DECISIONS.md
-    ├── CHANGELOG.md
-    ├── 01-spec/        spec.md, architecture.md, tickets.md
-    ├── 02-design/      design-system.md, ux-spec.md
-    ├── 03-build/       sprint-logs/
-    └── 04-verify/      qa-report.md, design-qa.md, release-checklist.md, screenshots/
+```bash
+python scripts/build.py
+python scripts/check.py
+python scripts/install.py --target all
 ```
-
----
-
-## Repository Structure
-
-| Path | Contents |
-|---|---|
-| [`WORKFLOW.md`](WORKFLOW.md) | Complete workflow in one file (Lite Mode) |
-| [`stages/`](stages/README.md) | Detailed procedures and gates for Stages 01–04 |
-| [`tracks/`](tracks/README.md) | Web, Mobile (Expo/RN), Figma, and Backend & DB tracks |
-| [`agents/`](agents/README.md) | Seven portable subagents |
-| [`guides/`](guides/SKILLS-MAP.md) | Skills map, communication styles, and model guidance |
-| [`templates/`](templates/README.md) | Ready-to-use templates mirroring project `docs/` |
-| [`scripts/`](scripts/build.py) | `build.py`, `check.py`, and `install.py` (Python stdlib only) |
-| `skills/`, `commands/`, `dist/` | Generated multi-tool artifacts |
 
 ---
 
