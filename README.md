@@ -9,7 +9,7 @@ Works globally with **Antigravity**, **OpenCode**, **Claude Code**, **Codex CLI*
 [![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-black.svg)](WORKFLOW.md)
 
-[Quick Start](#quick-start) · [How It Works](#how-it-works) · [Commands](#commands) · [Modes & Tracks](#modes--tracks) · [Install Details](#install-details)
+[Quick Start](#quick-start) · [How It Works](#how-it-works) · [Commands](#commands) · [Scenarios & Example Prompts](#scenarios--example-prompts) · [Modes & Tracks](#modes--tracks) · [Install Details](#install-details)
 
 </div>
 
@@ -121,6 +121,94 @@ flowchart LR
 
 ---
 
+## Scenarios & Example Prompts
+
+Copy and adapt these prompts for the situation you are in.
+
+### Scenario 1: New fullstack web or mobile app (`full` mode)
+
+You have an app idea with real users, a database, and multiple screens. You want research, a solid spec, a clean mobile/desktop design, small tested builds, and independent QA before launching.
+
+```text
+# 1. Initialize once (pick: full, web + backend, local tracker, focus/adhd/caveman)
+/kit:setup
+
+# 2. Optional: check APIs, limits, or competitors in the background first
+/kit:research Compare Supabase RLS patterns and rate-limiting options for shareable links.
+
+# 3. Stage 01 — Plan before coding (live interview -> spec.md, architecture.md, tickets.md)
+/kit:spec Build a bookmark and code-snippet manager with shareable collections.
+
+# 4. Stage 02 — Shape layout, tokens, 360/768/1280px views, and loading/empty/error states
+/kit:design
+
+# 5. Stage 03 — Build one ticket at a time (start a fresh chat per ticket to save tokens)
+/kit:build T-01
+/kit:build T-02
+
+# 6. Loop — Polish spacing, states, copy, or mobile layout mid-build
+/kit:polish Refine the collection cards, mobile navbar, and empty states.
+
+# 7. Stage 04a — Fresh-context verification (functional, security, bloat, desktop/mobile UI)
+/kit:verify
+
+# 8. If /kit:verify reports blockers, fix them and verify again:
+/kit:build Fix the blockers listed in docs/04-verify/qa-report.md and design-qa.md.
+/kit:verify
+
+# 9. Stage 04b — Sync docs, update CHANGELOG.md, review release checklist, publish
+/kit:ship v1.0.0
+```
+
+---
+
+### Scenario 2: Quick landing page or portfolio (`lite` mode)
+
+You want a clean 1–5 page site without heavy architecture docs.
+
+```text
+# 1. Pick lite mode, web track, focus or caveman chat style
+/kit:setup
+
+# 2. Run the whole lifecycle in one guided flow (still pauses at every interview & gate)
+/kit:run Build a personal portfolio site with projects, an about section, and a contact form.
+```
+
+---
+
+### Scenario 3: Adding a feature to an existing repo (and changing scope mid-way)
+
+You already have a working codebase and want to add a feature cleanly without breaking existing code or letting docs go stale.
+
+```text
+# 1. Plan the feature (reads existing code first so it won't ask what the repo already answers)
+/kit:spec Add dark mode with system-preference detection and a header toggle.
+
+# 2. Build the ticket slice
+/kit:build T-01
+
+# 3. Changed your mind mid-build? Log the change BEFORE coding it:
+/kit:amend Also persist the chosen theme per logged-in user in the profile table.
+
+# 4. Verify diff against spec, security, and UI states, then ship
+/kit:verify
+/kit:ship
+```
+
+---
+
+### Scenario 4: Coming back to a project in a fresh chat
+
+You closed your terminal yesterday (or cleared context between tickets) and want the AI to pick up cleanly without re-explaining everything.
+
+```text
+/kit:status     # Shows current stage, passed/pending gates, and any open blockers
+/kit:next       # Tells you the exact missing item and single next command to run
+/kit:sync       # Optional: updates docs if you made quick manual edits outside ShipKit
+```
+
+---
+
 ## Modes & Tracks
 
 ### Pick a mode during `/kit:setup`
@@ -129,6 +217,11 @@ flowchart LR
 |---|---|---|
 | **`full`** *(default)* | Web apps, Expo/React Native apps, fullstack projects | Loads full stage guides, active stack tracks, `architecture.md`, and both functional + design verifiers. |
 | **`lite`** | Landing pages, portfolios, quick prototypes | Runs the entire workflow from [`WORKFLOW.md`](WORKFLOW.md) alone with shorter interviews and fewer files. |
+
+### Chat styles & lean coding
+
+- **Chat style (`chatStyle` in `.shipkit/state.json`):** Pick one per project — `focus` *(light built-in default)*, `adhd` *(loads `i-have-adhd` for action-first numbered steps)*, `caveman` *(loads `caveman` for ultra-low-token terse replies)*, or `standard`. Written files in `docs/` are always complete and formal.
+- **Lean code by default:** Stage 03 (`kit-build`) and Stage 04a (`kit-verify`) wire in `ponytail`, `ponytail-review`, and `ponytail-debt` (with a built-in YAGNI / stdlib-first fallback) to keep diffs small and surface `shortcut:` deferrals before shipping.
 
 ### Optional stack tracks
 
