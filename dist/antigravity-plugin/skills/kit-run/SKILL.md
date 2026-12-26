@@ -1,6 +1,6 @@
 ---
 name: kit-run
-description: "Run the complete ShipKit 4-stage lifecycle (01 Spec Planning -> 02 Design -> 03 Build & Iterate -> 04 Verify & Ship) in order, automatically pausing at every live interview and stage gate. Use when running /kit:run or taking an idea end-to-end with ShipKit."
+description: "Run the complete ShipKit 4-stage lifecycle (01 Spec Planning → 02 Design → 03 Build & Iterate → 04 Verify & Ship) in order, automatically pausing at every live interview and stage gate. Use when running /kit:run or taking an idea end-to-end with ShipKit."
 ---
 
 # ShipKit: Run Full Lifecycle
@@ -16,11 +16,12 @@ description: "Run the complete ShipKit 4-stage lifecycle (01 Spec Planning -> 02
 1. If `.shipkit/state.json` does not exist yet, run `kit-setup` first.
 2. Read `currentStage` and `gates` from `.shipkit/state.json`.
 3. Execute stages sequentially from `currentStage` through Stage 04:
-   - **Stage 01 (`kit-spec`):** Discovery + live interview -> write `spec.md`, `architecture.md` (full), `tickets.md` -> pause for **Gate 01** approval.
-   - **Stage 02 (`kit-design`):** Live design interview -> write `design-system.md`, `ux-spec.md` -> pause for **Gate 02** approval.
-   - **Stage 03 (`kit-build`):** Build ticket-by-ticket with tests; invoke `kit-polish` (`polish UI`) whenever UI needs refinement -> pass **Gate 03**.
+   - **Optional Research (`kit-research`):** If key API, competitor, or feasibility unknowns exist before Stage 01, dispatch background `kit-researcher` subagent(s) first.
+   - **Stage 01 (`kit-spec`):** Discovery + live interview → write `spec.md`, `architecture.md` (full), `tickets.md` → pause for **Gate 01** approval.
+   - **Stage 02 (`kit-design`):** Live design interview → write `design-system.md`, `ux-spec.md` → pause for **Gate 02** approval.
+   - **Stage 03 (`kit-build`):** Build ticket-by-ticket with tests; invoke `kit-polish` (`polish UI`) whenever UI needs refinement → pass **Gate 03**.
    - **Stage 04a (`kit-verify`):** Dispatch fresh-context `kit-independent-verifier` (and `kit-design-verifier` for UI). If blockers > 0, loop back to Stage 03 (`fix & refine`) and re-verify.
-   - **Stage 04b (`kit-ship`):** Sync docs, update `CHANGELOG.md` and `release-checklist.md`, pause for explicit publish approval -> pass **Gate 04**.
+   - **Stage 04b (`kit-ship`):** Sync docs, update `CHANGELOG.md` and `release-checklist.md`, pause for explicit publish approval → pass **Gate 04**.
 4. Never skip a live interview or auto-approve a gate without explicit user confirmation.
 
 ## Bundled references

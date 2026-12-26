@@ -1,4 +1,4 @@
-description = "ShipKit: run stages 01 -> 04 in order, pausing at interviews and gates"
+description = "ShipKit: run stages 01 → 04 in order, pausing at interviews and gates"
 prompt = """
 Run the ShipKit `kit-run` skill and follow it exactly.
 

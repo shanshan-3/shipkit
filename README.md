@@ -116,7 +116,7 @@ python3 scripts/install.py --target all
 | Target | Installed Location | Tools Served |
 |---|---|---|
 | `agents` | `~/.agents/skills/kit-*` | Codex CLI, OpenCode, Antigravity, universal Agent Skills clients |
-| `antigravity` | `~/.gemini/config/plugins/shipkit/` | Antigravity CLI / IDE (native plugin: `plugin.json` + `rules/AGENTS.md` + `skills/` + `agents/`) |
+| `antigravity` | `~/.gemini/config/plugins/shipkit/` | Antigravity CLI / IDE (`plugin.json` + `rules/AGENTS.md` + `agents/`; `--target all` loads skills from `~/.agents/skills/` to avoid duplicates, while `--target antigravity` installs the standalone bundle with `skills/`) |
 | `claude` | `~/.claude/commands/kit/` & `~/.claude/agents/kit-*.md` | Claude Code (auto-detected if `~/.claude` exists) |
 | `opencode` | `~/.config/opencode/skills/kit-*` | OpenCode (optional; OpenCode also reads `~/.agents/skills/`) |
 

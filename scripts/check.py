@@ -17,6 +17,7 @@ import json
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,10 +60,28 @@ def check_json_manifests(errors: list[str]) -> None:
             errors.append(f"Invalid JSON in {path.relative_to(ROOT)}: {exc}")
 
 
+def check_toml_commands(errors: list[str]) -> None:
+    toml_files = sorted((ROOT / "commands" / "kit").glob("*.toml"))
+    if not toml_files:
+        errors.append("No Gemini CLI command TOML files found in commands/kit/.")
+        return
+    for path in toml_files:
+        try:
+            data = tomllib.loads(path.read_text(encoding="utf-8"))
+        except tomllib.TOMLDecodeError as exc:
+            errors.append(f"Invalid TOML in {path.relative_to(ROOT)}: {exc}")
+            continue
+        for key in ("description", "prompt"):
+            if key not in data:
+                errors.append(f"Missing '{key}' in {path.relative_to(ROOT)}")
+
+
 def check_frontmatter(errors: list[str]) -> None:
-    files = list((ROOT / "skills").glob("kit-*/SKILL.md")) + [
-        p for p in (ROOT / "agents").glob("*.md") if p.name != "README.md"
+    skill_files = sorted((ROOT / "skills").glob("kit-*/SKILL.md"))
+    agent_files = [
+        p for p in sorted((ROOT / "agents").glob("*.md")) if p.name != "README.md"
     ]
+    files = skill_files + agent_files
     if not files:
         errors.append("No skill or agent markdown files found.")
         return
@@ -78,6 +97,23 @@ def check_frontmatter(errors: list[str]) -> None:
                 errors.append(
                     f"Missing '{key}' in frontmatter: {path.relative_to(ROOT)}"
                 )
+        if path in skill_files:
+            desc_match = re.search(r'^description:\s*"(.*)"$', fm, re.M)
+            if desc_match:
+                desc = desc_match.group(1)
+                if "<" in desc or ">" in desc:
+                    errors.append(
+                        f"Angle brackets in SKILL.md description: {path.relative_to(ROOT)}"
+                    )
+                if len(desc) > 1024:
+                    errors.append(
+                        f"SKILL.md description exceeds 1024 chars: {path.relative_to(ROOT)}"
+                    )
+            for ref in re.findall(r"`(references/[^`]+)`", text):
+                if not (path.parent / ref).exists():
+                    errors.append(
+                        f"Missing bundled reference '{ref}' in {path.relative_to(ROOT)}"
+                    )
 
 
 def check_links(errors: list[str]) -> None:
@@ -120,6 +156,7 @@ def main() -> int:
     errors: list[str] = []
     check_freshness(errors)
     check_json_manifests(errors)
+    check_toml_commands(errors)
     check_frontmatter(errors)
     check_links(errors)
     check_hygiene(errors)

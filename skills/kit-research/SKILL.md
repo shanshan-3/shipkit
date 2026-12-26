@@ -1,6 +1,6 @@
 ---
 name: kit-research
-description: "Run ShipKit research using fresh-context background kit-researcher subagent(s): blends primary-source technical/API investigation with product, competitor, and UX feasibility discovery. Every claim carries a dated primary source and confidence rating; gaps are listed under Unknowns. Writes docs/01-spec/research-brief.md, competitors.md, or docs/01-spec/research/<slug>.md. Use for /kit:research or before Stage 01 Spec Planning."
+description: "Run ShipKit research using fresh-context background kit-researcher subagent(s): blends primary-source technical/API investigation with product, competitor, and UX feasibility discovery. Every claim carries a dated primary source and confidence rating; gaps are listed under Unknowns. Writes docs/01-spec/research-brief.md, competitors.md, or docs/01-spec/research/topic.md. Use for /kit:research or before Stage 01 Spec Planning."
 ---
 
 # ShipKit: Primary-Source & Discovery Research

@@ -102,28 +102,16 @@ def install_antigravity(
         return
 
     recorded.append(str(dest))
-    copy_file(src / "plugin.json", dest / "plugin.json", dry_run, recorded)
-    copy_dir(src / "rules", dest / "rules", dry_run, recorded)
-    copy_dir(src / "agents", dest / "agents", dry_run, recorded)
+    ignored: list[str] = []
+    copy_file(src / "plugin.json", dest / "plugin.json", dry_run, ignored)
+    copy_dir(src / "rules", dest / "rules", dry_run, ignored)
+    copy_dir(src / "agents", dest / "agents", dry_run, ignored)
 
     dup_skills = dest / "skills"
     if dup_skills.exists():
         print(f"  [rm]   {dup_skills} (deduplicated; loaded from ~/.agents/skills/)")
         if not dry_run:
-            for item in sorted(
-                dup_skills.rglob("*"), key=lambda p: len(p.parts), reverse=True
-            ):
-                try:
-                    if item.is_dir():
-                        item.rmdir()
-                    else:
-                        item.unlink()
-                except OSError:
-                    pass
-            try:
-                dup_skills.rmdir()
-            except OSError:
-                pass
+            safe_remove_dir(dup_skills)
 
 
 def install_claude(dry_run: bool, recorded: list[str], explicit: bool) -> None:
@@ -159,12 +147,40 @@ def install_opencode(dry_run: bool, recorded: list[str], explicit: bool) -> None
         copy_dir(skill_dir, base / skill_dir.name, dry_run, recorded)
 
 
+def safe_remove_dir(path: Path) -> None:
+    """Remove directory contents deepest-first, tolerating transient Windows watcher locks."""
+    for item in sorted(path.rglob("*"), key=lambda p: len(p.parts), reverse=True):
+        try:
+            if item.is_dir():
+                item.rmdir()
+            else:
+                item.unlink()
+        except OSError:
+            pass
+    try:
+        path.rmdir()
+    except OSError:
+        pass
+
+
+def prune_empty_dir(path: Path) -> None:
+    try:
+        if path.exists() and path.is_dir() and not any(path.iterdir()):
+            path.rmdir()
+    except OSError:
+        pass
+
+
 def uninstall(dry_run: bool) -> int:
     if not MANIFEST_PATH.exists():
         print("No ShipKit install manifest found. Nothing to remove.")
         return 0
     data = load_manifest()
-    paths = data.get("installed_paths", [])
+    paths = sorted(
+        set(data.get("installed_paths", [])),
+        key=lambda raw: len(Path(raw).parts),
+        reverse=True,
+    )
     print(f"{'[DRY RUN] ' if dry_run else ''}Removing {len(paths)} ShipKit path(s):")
     for raw in paths:
         p = Path(raw)
@@ -173,11 +189,16 @@ def uninstall(dry_run: bool) -> int:
         print(f"  [rm] {p}")
         if not dry_run:
             if p.is_dir():
-                shutil.rmtree(p)
+                safe_remove_dir(p)
             else:
-                p.unlink()
-    if not dry_run and MANIFEST_PATH.exists():
-        MANIFEST_PATH.unlink()
+                try:
+                    p.unlink()
+                except OSError:
+                    pass
+    if not dry_run:
+        prune_empty_dir(HOME / ".claude" / "commands" / "kit")
+        if MANIFEST_PATH.exists():
+            MANIFEST_PATH.unlink()
     print("Uninstall complete.")
     return 0
 
@@ -206,8 +227,11 @@ def main() -> int:
         return uninstall(args.dry_run)
 
     ensure_built()
-    manifest = load_manifest()
-    recorded: list[str] = list(manifest.get("installed_paths", []))
+    if args.target == "all":
+        recorded: list[str] = []
+    else:
+        manifest = load_manifest()
+        recorded = list(manifest.get("installed_paths", []))
 
     if args.dry_run:
         print("[DRY RUN] No files will be modified.\n")

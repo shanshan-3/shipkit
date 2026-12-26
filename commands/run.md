@@ -1,5 +1,5 @@
 ---
-description: "ShipKit: run stages 01 -> 04 in order, pausing at interviews and gates"
+description: "ShipKit: run stages 01 → 04 in order, pausing at interviews and gates"
 argument-hint: "[idea or starting stage]"
 ---
 
