@@ -17,7 +17,7 @@ Stage 04 has two sub-commands:
 
 | Purpose | Skills |
 |---|---|
-| Independent code & bug review | `code-review`, `diagnosing-bugs`, `triage` |
+| Independent code, bloat & bug review | `code-review`, `ponytail-review`, `ponytail-debt`, `ponytail-audit`, `diagnosing-bugs`, `triage` |
 | Browser & UI stress testing | `webapp-testing`, `break-ui` (report-only) |
 | Speed & frontend optimization | `core-web-vitals`, `performance`, `frontend-optimization` |
 | Accessibility & copy polish | `antislop-human`, `humanizer` |
@@ -36,6 +36,7 @@ Stage 04 has two sub-commands:
 Check and record evidence for every item in `docs/04-verify/qa-report.md`:
 - Every acceptance check in `docs/01-spec/spec.md` and `tickets.md` (PASS/FAIL with command output or file:line).
 - `code-review` across the diff (standards + spec alignment).
+- Anti-bloat & debt check (`ponytail-review` + `ponytail-debt`): flag dead code, reinvented stdlib, speculative abstractions, and list any `shortcut:` comments introduced in the diff.
 - Security check (`owasp-security` / `security-best-practices`): auth/authorization, input validation, no exposed secrets, safe dependency changes.
 - Doc drift check: compare actual code against `spec.md`, `architecture.md`, and `README.md`.
 

@@ -8,12 +8,12 @@ description: "Run ShipKit Stage 04a (Independent Verification): dispatch fresh-c
 ## Before you start
 
 1. Read `.shipkit/state.json` and `docs/DECISIONS.md` (if present). State the current stage in one line.
-2. Follow `chatStyle` from `.shipkit/state.json` (`focus` by default: short answers, one decision per question with a recommended option). Written docs in `docs/` are always complete and formal.
+2. Follow `chatStyle` from `.shipkit/state.json` (`focus` default, `adhd` -> load `i-have-adhd` if installed, `caveman` -> load `caveman` if installed, or `standard`). Written docs in `docs/` are always complete and formal.
 3. Load any listed **recommended skills** that are installed in your environment. If none are installed, follow the bundled reference procedure — it is complete on its own.
 
 ## Recommended skills (load if installed)
 
-`code-review`, `webapp-testing`, `break-ui` *(report-only)*, `core-web-vitals`, `performance`, `frontend-optimization`, `antislop-human`, `owasp-security`, `security-best-practices`, `seo-aeo-best-practices`.
+`code-review`, `ponytail-review`, `ponytail-debt`, `ponytail-audit`, `webapp-testing`, `break-ui` *(report-only)*, `core-web-vitals`, `performance`, `frontend-optimization`, `antislop-human`, `owasp-security`, `security-best-practices`, `seo-aeo-best-practices`.
 
 ## Procedure
 

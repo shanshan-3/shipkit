@@ -32,7 +32,7 @@ VERSION = "1.0.0"
 COMMON_START = """## Before you start
 
 1. Read `.shipkit/state.json` and `docs/DECISIONS.md` (if present). State the current stage in one line.
-2. Follow `chatStyle` from `.shipkit/state.json` (`focus` by default: short answers, one decision per question with a recommended option). Written docs in `docs/` are always complete and formal.
+2. Follow `chatStyle` from `.shipkit/state.json` (`focus` default, `adhd` -> load `i-have-adhd` if installed, `caveman` -> load `caveman` if installed, or `standard`). Written docs in `docs/` are always complete and formal.
 3. Load any listed **recommended skills** that are installed in your environment. If none are installed, follow the bundled reference procedure — it is complete on its own.
 """
 
@@ -54,7 +54,7 @@ COMMANDS: list[dict] = [
         "description": (
             "Initialize ShipKit in a project. Asks short setup questions (mode: full or lite; "
             "project type; active tracks: web, mobile, figma, backend; issue tracker: local or github; "
-            "chat style: focus, caveman, or standard) and writes .shipkit/state.json, docs/DECISIONS.md, "
+            "chat style: focus, adhd, caveman, or standard) and writes .shipkit/state.json, docs/DECISIONS.md, "
             "and progress.md. Use when starting a project with ShipKit or running /kit:setup."
         ),
         "body": """## Procedure
@@ -65,7 +65,7 @@ Ask these setup decisions **one question at a time** (lead with a recommended de
 2. **Project type:** `web-app`, `website`, `mobile-app`, `fullstack`, or `other`.
 3. **Active tracks:** `web`, `mobile` (Expo/RN), `figma`, `backend` (API/Postgres/Supabase).
 4. **Task tracker:** `local` (`docs/01-spec/tickets.md`, recommended) or `github` (GitHub Issues via `to-tickets` / `wayfinder`).
-5. **Chat style:** `focus` *(recommended — short, one question at a time, ADHD-friendly)*, `caveman`, or `standard`.
+5. **Chat style:** pick **one** — `focus` *(light built-in default)*, `adhd` *(loads `i-have-adhd` for action-first numbered pacing)*, `caveman` *(loads `caveman` for ultra-low-token terse replies)*, or `standard`.
 
 After confirmation:
 1. Create `.shipkit/state.json` from `references/templates/root/state.json` with the chosen settings.
@@ -238,7 +238,7 @@ After confirmation:
         ),
         "body": """## Recommended skills (load if installed)
 
-`implement-spec`, `implement`, `tdd`, `karpathy-guidelines`, `antislop-code`, `setup-pre-commit`, `setup-ts-deep-modules`, `react-native-best-practices`, `mobile-native`, `supabase-postgres-best-practices`, `figma-design-to-code`, `diagnosing-bugs`, `triage`.
+`implement-spec`, `implement`, `tdd`, `karpathy-guidelines`, `ponytail`, `antislop-code`, `setup-pre-commit`, `setup-ts-deep-modules`, `react-native-best-practices`, `mobile-native`, `supabase-postgres-best-practices`, `figma-design-to-code`, `diagnosing-bugs`, `triage`.
 
 ## Procedure
 
@@ -305,7 +305,7 @@ After confirmation:
         ),
         "body": """## Recommended skills (load if installed)
 
-`code-review`, `webapp-testing`, `break-ui` *(report-only)*, `core-web-vitals`, `performance`, `frontend-optimization`, `antislop-human`, `owasp-security`, `security-best-practices`, `seo-aeo-best-practices`.
+`code-review`, `ponytail-review`, `ponytail-debt`, `ponytail-audit`, `webapp-testing`, `break-ui` *(report-only)*, `core-web-vitals`, `performance`, `frontend-optimization`, `antislop-human`, `owasp-security`, `security-best-practices`, `seo-aeo-best-practices`.
 
 ## Procedure
 

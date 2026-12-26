@@ -8,7 +8,7 @@ description: "Run the complete ShipKit 4-stage lifecycle (01 Spec Planning → 0
 ## Before you start
 
 1. Read `.shipkit/state.json` and `docs/DECISIONS.md` (if present). State the current stage in one line.
-2. Follow `chatStyle` from `.shipkit/state.json` (`focus` by default: short answers, one decision per question with a recommended option). Written docs in `docs/` are always complete and formal.
+2. Follow `chatStyle` from `.shipkit/state.json` (`focus` default, `adhd` -> load `i-have-adhd` if installed, `caveman` -> load `caveman` if installed, or `standard`). Written docs in `docs/` are always complete and formal.
 3. Load any listed **recommended skills** that are installed in your environment. If none are installed, follow the bundled reference procedure — it is complete on its own.
 
 ## Procedure

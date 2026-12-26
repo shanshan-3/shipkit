@@ -50,7 +50,7 @@ Read first:
 - docs/02-design/design-system.md and docs/02-design/ux-spec.md (if UI)
 
 Load these skills if installed:
-- implement-spec, tdd, karpathy-guidelines, antislop-code
+- implement-spec, tdd, karpathy-guidelines, ponytail, antislop-code
 - <track skills: e.g. mobile-native, supabase-postgres-best-practices, figma-design-to-code>
 
 Scope:
@@ -82,7 +82,7 @@ Read ONLY:
 - git diff <base>..HEAD
 
 Load these skills if installed:
-- code-review, owasp-security, security-best-practices
+- code-review, ponytail-review, ponytail-debt, owasp-security, security-best-practices
 
 Write:
 - docs/04-verify/qa-report.md (PASS/FAIL verdict, blocker count, evidence for every check)

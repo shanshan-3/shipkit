@@ -7,9 +7,11 @@ ShipKit separates **how the agent chats with you** from **how it writes project 
 
 ## Styles
 
+Pick **one** `chatStyle` per project in `.shipkit/state.json` (do not run `adhd` and `caveman` at the same time — they pull formatting in opposite directions).
+
 ### `focus` *(default)*
 
-Designed to keep momentum high and cognitive load low (ADHD-friendly; pairs well with `i-have-adhd`):
+Lightweight built-in style with zero extra skill overhead:
 
 - Lead with the answer or current status in 1–2 lines.
 - Show progress clearly (e.g., `Stage 02 Design — Gate pending`).
@@ -17,13 +19,22 @@ Designed to keep momentum high and cognitive load low (ADHD-friendly; pairs well
 - Use short scannable bullets and compact tables instead of walls of prose.
 - End every stage with a crisp gate summary and explicit next action.
 
+### `adhd`
+
+Strict ADHD-shaped pacing (loads installed **`i-have-adhd`** skill when present):
+
+- Lead every reply with **one concrete next action** (command, path, or step), not preamble.
+- Number bounded multi-step tasks, restate `Step N of M` across turns, and give specific time estimates.
+- Suppress tangents, cap lists to 5 items, make wins visible, and end with a <2-minute next step.
+- Still pauses at interviews and gates; written documents in `docs/` remain complete and formal.
+
 ### `caveman`
 
-Ultra-terse mode (pairs with `caveman` skill):
+Ultra-low-token terse mode (loads installed **`caveman`** skill when present):
 
-- Drop filler, pleasantries, and long transitions.
-- Keep every technical fact, file path, command, and decision intact.
-- Still pause at interviews and gates; still write formal documents under `docs/`.
+- Drop greeting, hedging, filler, and recap — cuts ~40–60% of chat output tokens.
+- Keep every technical fact, negation, file path, command, and code block verbatim.
+- Still pause at interviews and gates; written documents in `docs/` remain normal, formal prose.
 
 ### `standard`
 

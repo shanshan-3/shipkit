@@ -14,7 +14,7 @@
 
 | Purpose | Skills |
 |---|---|
-| Core implementation & discipline | `implement-spec`, `implement`, `tdd`, `karpathy-guidelines`, `antislop-code`, `setup-pre-commit` |
+| Core implementation & lean code | `implement-spec`, `implement`, `tdd`, `karpathy-guidelines`, `ponytail`, `antislop-code`, `setup-pre-commit` |
 | Deep modules & TypeScript testing | `setup-ts-deep-modules`, `improve-codebase-architecture`, `migrate-to-shoehorn` |
 | Stack-specific build quality | `react-native-best-practices`, `mobile-native`, `supabase-postgres-best-practices` |
 | Bug diagnosis (`fix & refine` loop) | `diagnosing-bugs`, `triage` |
@@ -28,9 +28,13 @@
 2. If returning from Stage 04 via **`fix & refine`**, prioritize open blockers from `docs/04-verify/qa-report.md` and `design-qa.md` first.
 3. Pick **one ticket or coherent vertical slice** at a time. Never try to build an entire app in one giant unreviewable pass.
 
-### 2. Implement cleanly (small diffs, real states)
+### 2. Implement cleanly (small diffs, lean code, real states)
 
-1. Follow `karpathy-guidelines`: touch only files required by the current ticket; avoid speculative abstractions and unrelated refactors.
+1. Follow `karpathy-guidelines` and `ponytail` (built-in fallback if not installed):
+   - **YAGNI first:** skip unrequested options, config, or abstractions.
+   - **Reuse before writing:** use existing repo helpers, then standard library/platform features, before adding a dependency.
+   - **Smallest complete diff:** touch only files required by the current ticket; no unrelated refactors.
+   - **Mark deferrals explicitly:** if taking a deliberate shortcut, leave a `shortcut:` comment naming its ceiling and upgrade trigger so Stage 04 (`ponytail-debt`) surfaces it.
 2. Write unit/integration tests alongside the implementation (`tdd` for business logic, state machines, APIs, and bug fixes).
 3. For interface work:
    - Use tokens from `docs/02-design/design-system.md` (no scattered magic values).

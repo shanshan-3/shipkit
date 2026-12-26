@@ -1,6 +1,6 @@
 ---
 name: kit-setup
-description: "Initialize ShipKit in a project. Asks short setup questions (mode: full or lite; project type; active tracks: web, mobile, figma, backend; issue tracker: local or github; chat style: focus, caveman, or standard) and writes .shipkit/state.json, docs/DECISIONS.md, and progress.md. Use when starting a project with ShipKit or running /kit:setup."
+description: "Initialize ShipKit in a project. Asks short setup questions (mode: full or lite; project type; active tracks: web, mobile, figma, backend; issue tracker: local or github; chat style: focus, adhd, caveman, or standard) and writes .shipkit/state.json, docs/DECISIONS.md, and progress.md. Use when starting a project with ShipKit or running /kit:setup."
 ---
 
 # ShipKit: Project Setup
@@ -13,7 +13,7 @@ Ask these setup decisions **one question at a time** (lead with a recommended de
 2. **Project type:** `web-app`, `website`, `mobile-app`, `fullstack`, or `other`.
 3. **Active tracks:** `web`, `mobile` (Expo/RN), `figma`, `backend` (API/Postgres/Supabase).
 4. **Task tracker:** `local` (`docs/01-spec/tickets.md`, recommended) or `github` (GitHub Issues via `to-tickets` / `wayfinder`).
-5. **Chat style:** `focus` *(recommended — short, one question at a time, ADHD-friendly)*, `caveman`, or `standard`.
+5. **Chat style:** pick **one** — `focus` *(light built-in default)*, `adhd` *(loads `i-have-adhd` for action-first numbered pacing)*, `caveman` *(loads `caveman` for ultra-low-token terse replies)*, or `standard`.
 
 After confirmation:
 1. Create `.shipkit/state.json` from `references/templates/root/state.json` with the chosen settings.

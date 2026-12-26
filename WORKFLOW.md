@@ -33,7 +33,7 @@ These apply at every stage, in every coding tool.
 6. **Build is never self-approved.** Stage 04 verification runs in a fresh, independent context (subagent or separate session) that did not write the code.
 7. **Small, reviewable changes.** Implement one ticket or vertical slice at a time. Never mix unrelated refactors into feature work.
 8. **Documents match the build.** Do not ship while docs (`spec.md`, `architecture.md`, `design-system.md`, `README.md`) disagree with the code.
-9. **Chat is concise; documents are complete.** Conversation follows the configured chat style (`focus`, `caveman`, or `standard`). Written documents are always complete, structured, and formal.
+9. **Chat is concise; documents are complete.** Conversation follows the configured chat style (`focus`, `adhd`, `caveman`, or `standard`). Written documents are always complete, structured, and formal.
 
 ---
 
@@ -113,11 +113,12 @@ Use AI to move quickly through setup and repetitive code while reviewing and ref
 
 - **Do:**
   1. Pick the next unblocked ticket from `docs/01-spec/tickets.md` (or GitHub Issues).
-  2. Write tests alongside the implementation (`tdd` where appropriate) and keep diffs small and single-purpose (`karpathy-guidelines`).
-  3. Implement every state specified in `ux-spec.md` — never ship happy-path-only UI.
-  4. Run typecheck, lint, and tests after each slice.
-  5. Update `progress.md` and `docs/03-build/sprint-logs/`.
-  6. Whenever UI feels rough or generic, invoke the **`polish UI`** loop (`/kit:polish`) to refine layout, motion, copy, and edge cases.
+  2. Keep code lean (`ponytail` + `karpathy-guidelines`): YAGNI first, reuse existing helpers and standard library before adding dependencies, write the smallest complete diff, and mark deliberate deferrals with `shortcut:`.
+  3. Write tests alongside the implementation (`tdd` where appropriate).
+  4. Implement every state specified in `ux-spec.md` — never ship happy-path-only UI.
+  5. Run typecheck, lint, and tests after each slice.
+  6. Update `progress.md` and `docs/03-build/sprint-logs/`.
+  7. Whenever UI feels rough or generic, invoke the **`polish UI`** loop (`/kit:polish`) to refine layout, motion, copy, and edge cases.
 - **Gate 03:** Typecheck, lint, and tests pass; the app runs locally; every ticket's acceptance criteria is satisfied; changes are clean and reviewable.
 
 ### 04. Verify & Ship — Test & publish
@@ -263,11 +264,12 @@ A one-line bug fix or typo does not need ShipKit. Any new feature or UI change b
 
 Configured in `.shipkit/state.json` (`chatStyle`). See [guides/COMMUNICATION.md](guides/COMMUNICATION.md).
 
-- **`focus`** *(default)*: Answer first, short blocks, one question at a time with a recommended default, explicit progress marker, gate summary before pausing. Designed to stay calm and ADHD-friendly.
-- **`caveman`**: Ultra-terse replies; zero filler, all technical facts preserved.
+- **`focus`** *(default)*: Light built-in style — answer first, one question at a time with a recommended default, progress markers, gate summary.
+- **`adhd`**: Strict ADHD-shaped replies (loads `i-have-adhd` if installed) — leads with one next action, numbered steps, turn state, specific time estimates, capped lists.
+- **`caveman`**: Ultra-terse low-token replies (loads `caveman` if installed) — zero filler, all technical facts verbatim.
 - **`standard`**: Clear, conventional prose.
 
-Written documents under `docs/` are **always complete, structured, and formal**, regardless of chat style.
+Pick **one** style per project (do not combine `adhd` and `caveman`). Written documents under `docs/` are **always complete, structured, and formal**, regardless of chat style.
 
 ---
 
