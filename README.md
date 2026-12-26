@@ -2,8 +2,6 @@
 
 A 4-step workflow kit that keeps AI coding assistants focused — from planning and design to clean builds and fresh-eyes verification.
 
-Built from the 4-stage process at [shanshan.dev/workflow/](https://www.shanshan.dev/workflow/) and packaged to run globally across **Antigravity**, **OpenCode**, **Claude Code**, **Codex CLI**, and **Gemini CLI**.
-
 ---
 
 ## Why I built this
