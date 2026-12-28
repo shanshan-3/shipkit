@@ -4,6 +4,8 @@ Active when `tracks.web` is `true` in `.shipkit/state.json`. Covers websites, la
 
 ## Recommended skills (load if installed)
 
+Candidates, not a checklist: load at most 3 in total, counting stage and track skills together.
+
 - **Stage 01 (Spec):** `research`, `html-wireframe`
 - **Stage 02 (Design):** `frontend-design`, `design-taste-frontend`, `ui-ux-pro-max`, `design-system`, `ui-styling`, `pick-ui-library`, `apple-design`, `emil-design-eng`, `impeccable`, `motion-design`, `antislop`, `antislop-ui`, `antislop-layoutmobile`, `antislop-human`, `antislop-copywriting`, `html-prototype`
 - **Stage 03 (Build & Polish):** `mobile-native`, `impeccable`, `emil-design-eng`, `find-animation-opportunities`, `improve-animations`, `frontend-optimization`

@@ -44,14 +44,14 @@ Task: Implement ticket <T-NN> (<ticket title>)
 Read first:
 - .shipkit/state.json
 - docs/DECISIONS.md
-- docs/01-spec/spec.md
-- docs/01-spec/architecture.md (if present)
-- docs/01-spec/tickets.md (focus on <T-NN>)
-- docs/02-design/design-system.md and docs/02-design/ux-spec.md (if UI)
+- docs/01-spec/tickets.md (only <T-NN>)
+- docs/01-spec/spec.md (only <AC-NN, ...>; the full spec if the ticket is unclear)
+- docs/01-spec/architecture.md (only <sections>, if present)
+- docs/02-design/design-system.md and docs/02-design/ux-spec.md (only <screens / components>, if UI)
 
 Load these skills if installed:
-- implement-spec, tdd, karpathy-guidelines, ponytail, antislop-code
-- <track skills: e.g. mobile-native, supabase-postgres-best-practices, figma-design-to-code>
+- ponytail, tdd
+- <at most one that matches this ticket: e.g. supabase-postgres-best-practices, mobile-native, figma-design-to-code>
 
 Scope:
 - Touch only files required for <T-NN>. No unrelated refactors.
@@ -62,7 +62,8 @@ Acceptance checks:
 Before reporting back:
 - Run: <typecheck command>, <lint command>, <test command>, <build command>
 - Update progress.md
-- Report files changed, exact command results, and anything left out of scope.
+- Commit the slice locally as one small commit; stage files by name, never `git add -A`, and never commit .env files or keys (never push)
+- Report files changed, commit SHA, exact command results, and anything left out of scope.
 ```
 
 ---
@@ -71,7 +72,10 @@ Before reporting back:
 
 ```text
 Role: kit-independent-verifier (REPORT ONLY — DO NOT EDIT PRODUCTION CODE)
-Scope: Verify <sprint / PR / commit range> against spec and acceptance checks.
+Commit range: <baseCommit SHA> to <HEAD SHA>
+Mode: <full | lite>   UI: <yes | no>
+Local URL (lite mode with UI): <http://localhost:PORT>
+Scope: Verify that commit range against spec and acceptance checks.
 
 Read ONLY:
 - .shipkit/state.json
@@ -79,13 +83,16 @@ Read ONLY:
 - docs/01-spec/spec.md
 - docs/01-spec/architecture.md (if present)
 - docs/01-spec/tickets.md
-- git diff <base>..HEAD
+- README.md and the code under review
+- git diff <baseCommit SHA> <HEAD SHA>
+- docs/02-design/design-system.md and ux-spec.md (lite mode with UI only, if present)
 
 Load these skills if installed:
-- code-review, ponytail-review, ponytail-debt, owasp-security, security-best-practices
+- code-review, owasp-security
+- <at most one more that fits: e.g. webapp-testing for lite mode with UI, ponytail-review for a large diff>
 
 Write:
-- docs/04-verify/qa-report.md (PASS/FAIL verdict, blocker count, evidence for every check)
+- docs/04-verify/qa-report.md (PASS/FAIL/INCOMPLETE verdict, blocker count, evidence for every check; a required check that did not run means INCOMPLETE)
 
 Report back:
 - Verdict, blocker count, non-blocking count, and report path.
@@ -103,16 +110,17 @@ Read ONLY:
 - .shipkit/state.json
 - docs/02-design/design-system.md
 - docs/02-design/ux-spec.md
-- git diff <base>..HEAD
+- git diff <baseCommit SHA> <HEAD SHA>
 
 Load these skills if installed:
-- webapp-testing, break-ui (report-only), core-web-vitals, performance, antislop-human, seo-aeo-best-practices
+- webapp-testing, break-ui (report-only)
+- <at most one more that fits: e.g. core-web-vitals, seo-aeo-best-practices>
 
 Run against:
 - Local URL / Simulator: <http://localhost:PORT or simulator target>
 
 Write:
-- docs/04-verify/design-qa.md (PASS/FAIL verdict, blockers, screenshots in docs/04-verify/screenshots/)
+- docs/04-verify/design-qa.md (PASS/FAIL/INCOMPLETE verdict, blockers, screenshots in docs/04-verify/screenshots/; a required check that did not run means INCOMPLETE)
 
 Report back:
 - Verdict, blocker count, screenshot paths, and report path.

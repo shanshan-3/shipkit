@@ -6,11 +6,13 @@
 
 ## Pre-Ship Verification
 
-- [ ] `docs/04-verify/qa-report.md` verdict is `PASS` with `0` open blockers.
-- [ ] `docs/04-verify/design-qa.md` verdict is `PASS` with `0` open blockers (if UI project).
+- [ ] No code changed since `verifiedCommit` (`<sha>`).
+- [ ] `docs/04-verify/qa-report.md` verdict is `PASS`, or every blocker and unrun check is waived in `docs/DECISIONS.md`.
+- [ ] `docs/04-verify/design-qa.md` verdict is `PASS`, or waived the same way (full mode with UI).
 - [ ] `/kit:sync` completed — `architecture.md`, `tickets.md`, `README.md` match the code.
 - [ ] `docs/CHANGELOG.md` updated with clear release notes.
 - [ ] `git status` is clean; no secrets, debug logs, or temporary files remain.
+- [ ] User approved publishing; `.shipkit/state.json` updated (`"4": "passed"`, `"lastSyncCommit"` recorded).
 
 ## Deployment & Rollback
 
@@ -22,4 +24,4 @@
 
 - [ ] Live site/app loads cleanly on desktop and mobile.
 - [ ] Core user flow works end-to-end with zero console/server errors.
-- [ ] `.shipkit/state.json` updated (`"4": "passed"`, `"lastSyncCommit"` recorded).
+- [ ] If the smoke test failed: Gate 04 set to `failed` and the rollback procedure followed.

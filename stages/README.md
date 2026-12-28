@@ -2,7 +2,7 @@
 
 ShipKit moves a project from idea to release through **four gated stages** with **two explicit feedback loops** (`polish UI` and `fix & refine`).
 
-In **full mode** (default), the agent loads [`WORKFLOW.md`](../WORKFLOW.md) plus the current stage file and any active tracks in [`tracks/`](../tracks/README.md). In **lite mode**, the agent loads `WORKFLOW.md` only; each stage file notes what lite mode simplifies.
+In both modes, each `kit-*` skill loads only the current stage file and any active tracks in [`tracks/`](../tracks/README.md). Each stage file lists what **lite mode** simplifies. [`WORKFLOW.md`](../WORKFLOW.md) is the full overview, for working without the skills.
 
 ## Index
 

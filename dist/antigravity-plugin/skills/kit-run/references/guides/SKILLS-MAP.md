@@ -2,7 +2,7 @@
 
 ShipKit wires your installed third-party and personal skills directly into each stage, feedback loop, and track.
 
-**Rule:** Every listed skill is **recommended, never required**. If a skill is installed in your tool (`~/.agents/skills/` or plugin skills), load it automatically before working. If a skill is missing, follow the stage or track Markdown procedure — it is complete on its own.
+**Rule:** Every listed skill is **recommended, never required**. If a skill is installed in your tool (`~/.agents/skills/` or plugin skills), it is a candidate: load at most 3 per task, picking the ones the task clearly needs and never two that cover the same ground. Each `kit-*` skill names its own **Start with** picks. The `antislop-*` skills also pull in the large `antislop` core, so pick them only when that is the exact problem. If a skill is missing, follow the stage or track Markdown procedure — it is complete on its own.
 
 ## By stage and feedback loop
 

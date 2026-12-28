@@ -76,7 +76,7 @@ python3 scripts/install.py --target all
 - **Agent Skills CLI:** `npx skills add shanshan-3/shipkit`
 - **Preview install without changing files:** `python scripts/install.py --dry-run`
 - **Install one target only:** `python scripts/install.py --target antigravity` *(or `agents`, `claude`, `opencode`)*
-- **Cleanly remove ShipKit:** `python scripts/install.py --uninstall`
+- **Cleanly remove ShipKit:** `python scripts/install.py --uninstall` *(add `--target claude` to remove it from one tool only)*
 
 </details>
 
@@ -148,13 +148,19 @@ Pick the scenario closest to what you're doing and adapt the prompts.
 # 2. Feed in your existing notes or idea — the AI inspects your repo before asking questions
 /kit:spec Add dark mode matching the user's device with a header toggle.
 
-# 3. Build the task
+# 3. Plan how it looks (or ask to waive this step if nothing visual changes)
+/kit:design
+
+# 4. Build the task
 /kit:build T-01
 
-# 4. Changed your mind mid-way? Log the change BEFORE coding it:
+# 5. Changed your mind mid-way? Log the change BEFORE coding it:
 /kit:amend Also save the theme choice to the user's profile so it stays synced across devices.
 
-# 5. Verify and release
+# 6. Build the ticket that change added (verify stays locked until you do)
+/kit:build
+
+# 7. Verify and release
 /kit:verify
 /kit:ship
 ```
@@ -200,7 +206,7 @@ If your tool doesn't support `/kit:*` slash commands, just name the skill direct
 
 ## Customizing How ShipKit Feels
 
-- **Two sizes (`full` vs `lite`):** Use `full` (default) for real apps with multiple screens, data, and two independent verifiers. Use `lite` for simple 1–5 page sites guided solely by [`WORKFLOW.md`](WORKFLOW.md).
+- **Two sizes (`full` vs `lite`):** Use `full` (default) for real apps with multiple screens, data, and two independent verifiers. Use `lite` for simple 1–5 page sites, with shorter interviews, fewer documents, and one verifier.
 - **Four chat styles (pick one per project):**
   - `focus` *(default)* — Short answers, one question at a time, clear progress markers.
   - `adhd` — Leads every turn with one concrete next action, numbered steps, and realistic time estimates (loads `i-have-adhd` if installed).
@@ -209,6 +215,7 @@ If your tool doesn't support `/kit:*` slash commands, just name the skill direct
   - *(Saved docs under `docs/` are always complete and clearly written, regardless of chat style.)*
 - **Four optional tracks:** Turn on only what matches your build — [Web](tracks/web.md), [Mobile (Expo / RN)](tracks/mobile-expo.md), [Figma](tracks/figma.md), and [Backend & Data](tracks/backend-db.md).
 - **Lean code by default:** Build and Verify keep changes small, reuse existing code before adding packages, and surface any temporary `shortcut:` deferrals before shipping (uses `ponytail` skills if installed, with a built-in fallback).
+- **Light on tokens:** Each command reads only the files it needs and loads at most 3 of your installed skills. For the lowest use, start a fresh chat per task and pick a cheaper model for `/kit:status`, `/kit:sync`, and `/kit:ship` (see [models guide](guides/MODELS.md)).
 - **7 specialized helpers:** Dedicated role prompts in [`agents/`](agents/README.md) (`kit-researcher`, `kit-spec-writer`, `kit-design-engineer`, `kit-sprint-builder`, read-only `kit-independent-verifier`, read-only `kit-design-verifier`, and `kit-release-shipper`).
 
 ---
@@ -244,7 +251,7 @@ your-project/
 |---|---|---|
 | `agents` | `~/.agents/skills/kit-*` | All 13 skills (shared globally by Antigravity, OpenCode, Codex, and other Agent Skills tools) |
 | `antigravity` | `~/.gemini/config/plugins/shipkit/` | Always-on Antigravity rules + helpers (`--target all` avoids duplicate skills by reading them from `~/.agents/skills/`; `--target antigravity` installs a standalone bundle with skills) |
-| `claude` | `~/.claude/commands/kit/` & `~/.claude/agents/` | Claude Code slash commands and subagents (auto-installed if `~/.claude` exists) |
+| `claude` | `~/.claude/skills/kit-*`, `~/.claude/commands/kit/` & `~/.claude/agents/` | Claude Code skills, slash commands, and subagents (auto-installed if `~/.claude` exists) |
 | `opencode` | `~/.config/opencode/skills/kit-*` | Optional mirror (OpenCode already discovers `~/.agents/skills/`) |
 
 </details>

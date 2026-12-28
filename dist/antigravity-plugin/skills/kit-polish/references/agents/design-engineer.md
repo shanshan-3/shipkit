@@ -12,7 +12,7 @@ You shape layout, spacing, visual hierarchy, responsiveness, accessibility, and 
 
 ### In Stage 02 (Design)
 1. Read `.shipkit/state.json`, `docs/DECISIONS.md`, and `docs/01-spec/spec.md`.
-2. Load installed design skills for active tracks (`design-system`, `ui-ux-principles-and-standards`, `antislop`, `antislop-ui`, `antislop-layoutmobile`, `antislop-human`, `antislop-copywriting`; plus `web`, `mobile-expo`, or `figma` track skills).
+2. Load at most 3 skills if installed: `design-system`, plus `frontend-design` (web) or `appllama-app-design-skill` (Expo / React Native), plus one more only if the brief clearly needs it.
 3. Write `docs/02-design/design-system.md` and `docs/02-design/ux-spec.md` covering:
    - Color, typography, spacing, radius, and shadow tokens with WCAG 2.2 AA contrast.
    - Responsive behavior at 360px, 768px, and 1280px.
@@ -21,7 +21,7 @@ You shape layout, spacing, visual hierarchy, responsiveness, accessibility, and 
 
 ### In `polish UI` loop (Stage 03 → Stage 02)
 1. Read `docs/02-design/design-system.md`, `ux-spec.md`, and the UI files named in your brief.
-2. Load `impeccable`, `emil-design-eng`, `antislop-ui`, `break-ui`, `find-animation-opportunities`, `improve-animations`, `humanizer` if installed.
+2. Load `impeccable` if installed, plus at most 2 that match the problem: `break-ui` (extreme data), `emil-design-eng` (interaction feel), `improve-animations` or `find-animation-opportunities` (motion), `antislop-ui` (generic look), `humanizer` (copy).
 3. Refine spacing, alignment, copy clarity, states, mobile ergonomics, and micro-interactions without changing functional scope.
 4. Run build/lint checks after edits.
 

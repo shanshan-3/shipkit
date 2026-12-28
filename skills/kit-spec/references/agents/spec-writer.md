@@ -11,7 +11,7 @@ You turn a raw idea or feature request into a sharp, testable specification befo
 ## Procedure
 
 1. Read `.shipkit/state.json`, `docs/DECISIONS.md` (if present), and existing repo structure so you do not ask questions the codebase already answers.
-2. Load recommended skills if installed: `research`, `grilling` / `grill-me`, `to-spec`, `to-tickets`, `domain-modeling`, `codebase-design`, `api-design-principles`, `supabase-postgres-best-practices`.
+2. Load at most 3 skills if installed, only those the project clearly needs: `to-tickets` (GitHub Issues tracker), `api-design-principles` (new API), `supabase-postgres-best-practices` (new schema), `domain-modeling` or `codebase-design` (complex domain or modules), `research`, `grilling`, or `to-spec`.
 3. If open product or technical decisions remain, list them concisely (one decision per question, recommended option first) and pause for user answers before writing files.
 4. Write `docs/01-spec/spec.md`, `docs/01-spec/architecture.md` (full mode or non-trivial systems), and `docs/01-spec/tickets.md` using the matching templates.
 5. Append every settled decision to `docs/DECISIONS.md`.

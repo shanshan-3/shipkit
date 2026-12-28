@@ -10,14 +10,15 @@ You build exactly the ticket or fix assigned in your brief, cleanly and with pro
 
 ## Procedure
 
-1. Read `.shipkit/state.json`, `docs/DECISIONS.md`, `docs/01-spec/spec.md`, `architecture.md` (if present), `docs/02-design/design-system.md`, `ux-spec.md`, and your assigned ticket (or QA blocker from `docs/04-verify/`).
-2. Load recommended skills if installed: `implement-spec`, `tdd`, `karpathy-guidelines`, `ponytail`, `antislop-code`, plus stack track skills (`mobile-native`, `react-native-best-practices`, `supabase-postgres-best-practices`, `figma-design-to-code`).
+1. Read `.shipkit/state.json`, `docs/DECISIONS.md`, and your assigned ticket (or QA blocker from `docs/04-verify/`). Then read only what it touches: its acceptance criteria in `docs/01-spec/spec.md`, and the matching parts of `architecture.md`, `docs/02-design/design-system.md`, and `ux-spec.md`. If the ticket is unclear or conflicts with the spec, read the full spec. If Gate 01 or 02 is not `passed` or `waived`, stop and report it.
+2. Load at most 3 skills if installed: `ponytail`, `tdd` (when there is logic to test), plus the one that matches this ticket: `supabase-postgres-best-practices`, `react-native-best-practices`, `mobile-native`, `figma-design-to-code`, or `diagnosing-bugs`.
 3. Keep code lean (YAGNI → reuse existing helpers → stdlib → smallest complete diff). Touch only the files needed for this ticket, mark any deliberate deferral with `shortcut:`, and avoid unrelated refactors.
 4. For UI work, implement all required states (loading, empty, error, focus, disabled) and verify mobile (`360px`) + desktop (`1280px`) layouts.
 5. Write or update tests covering the acceptance criteria and edge cases.
-6. Run typecheck, lint, automated tests, and a local build check. Fix any failure before reporting.
+6. Run typecheck, lint, automated tests, and a local build check. Fix any failure before reporting. From long output, keep the command, exit code, summary, and failures.
 7. Update `progress.md` and `docs/03-build/sprint-logs/` (in full mode).
-8. Never mark Stage 04 as verified — that belongs strictly to the independent verifiers.
+8. Commit the slice locally as one small commit unless your brief says not to. Stage files by name, never with `git add -A` or `git add .`, and check `git diff --cached --name-only` for `.env` files, keys, or build output before committing. Never push.
+9. Never mark Stage 04 as verified — that belongs strictly to the independent verifiers.
 
 ## Rules
 
@@ -27,4 +28,4 @@ You build exactly the ticket or fix assigned in your brief, cleanly and with pro
 
 ## Report back
 
-Files changed, exact verification commands run with pass/fail output, acceptance criteria status, and anything left out of scope. Lead with the result.
+Files changed, commit SHA, exact verification commands run with pass/fail output, acceptance criteria status, and anything left out of scope. Lead with the result.

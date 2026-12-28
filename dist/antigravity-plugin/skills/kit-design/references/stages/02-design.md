@@ -13,6 +13,8 @@
 
 ## Recommended skills (load if installed)
 
+Candidates, not a checklist: load at most 3 in total, counting stage and track skills together.
+
 | Purpose | Skills |
 |---|---|
 | Core design systems & anti-slop discipline | `design-system`, `ui-ux-principles-and-standards`, `antislop`, `antislop-ui`, `antislop-layoutmobile`, `antislop-human`, `antislop-copywriting` |
@@ -60,7 +62,7 @@ Create `docs/02-design/` from `templates/02-design/`:
 When invoked during Stage 03 (`Build & Iterate`), do NOT rewrite the spec or add features. Instead:
 
 1. Inspect the built screens against `design-system.md` and `ux-spec.md`.
-2. Load polish skills if installed (`impeccable`, `emil-design-eng`, `antislop-ui`, `break-ui`, `find-animation-opportunities`, `improve-animations`, `humanizer`).
+2. Load `impeccable` if installed, plus at most 2 that match the problem: `break-ui` (extreme data), `emil-design-eng` (interaction feel), `improve-animations` or `find-animation-opportunities` (motion), `antislop-ui` (generic look), `humanizer` (copy).
 3. Fix spacing inconsistencies, weak visual hierarchy, generic AI copy, missing loading/empty/error states, mobile overflow, sticky hover bugs, and awkward transitions.
 4. Update `design-system.md` / `ux-spec.md` only if an intentional design decision changed (and log it in `docs/DECISIONS.md`).
 

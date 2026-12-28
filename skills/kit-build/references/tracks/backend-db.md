@@ -4,6 +4,8 @@ Active when `tracks.backend` is `true` in `.shipkit/state.json`. Covers API desi
 
 ## Recommended skills (load if installed)
 
+Candidates, not a checklist: load at most 3 in total, counting stage and track skills together.
+
 - **Stage 01 (Spec):** `api-design-principles`, `domain-modeling`, `codebase-design`, `supabase-postgres-best-practices`
 - **Stage 02 (Design):** `api-design-principles` (error payload contracts matching UI error states)
 - **Stage 03 (Build & Polish):** `supabase-postgres-best-practices`, `tdd`, `owasp-security`, `security-best-practices`, `setup-ts-deep-modules`

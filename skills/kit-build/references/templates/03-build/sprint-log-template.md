@@ -25,6 +25,6 @@
 
 ## Handoff to Stage 04 (`kit-verify`)
 
-- Commit range: `<base>..HEAD`
+- Commit range: `<baseCommit>` to HEAD (all slices committed)
 - Local URL / target: `<url>`
 - Known risks or areas to inspect closely: `<notes>`

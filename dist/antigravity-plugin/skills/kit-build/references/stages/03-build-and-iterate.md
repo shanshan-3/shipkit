@@ -12,6 +12,8 @@
 
 ## Recommended skills (load if installed)
 
+Candidates, not a checklist: load at most 3 in total, counting stage and track skills together.
+
 | Purpose | Skills |
 |---|---|
 | Core implementation & lean code | `implement-spec`, `implement`, `tdd`, `karpathy-guidelines`, `ponytail`, `antislop-code`, `setup-pre-commit` |
@@ -24,7 +26,7 @@
 
 ### 1. Select the next slice
 
-1. Read `.shipkit/state.json`, `progress.md`, and `docs/01-spec/tickets.md` (or open GitHub Issues).
+1. Read `.shipkit/state.json`, `progress.md`, and `docs/01-spec/tickets.md` (or open GitHub Issues). Gates 01 and 02 must be `passed` or `waived`; if not, stop and name the missing gate. If Gate 04 is already `passed`, that cycle has shipped: start a new one with `/kit:spec`.
 2. If returning from Stage 04 via **`fix & refine`**, prioritize open blockers from `docs/04-verify/qa-report.md` and `design-qa.md` first.
 3. Pick **one ticket or coherent vertical slice** at a time. Never try to build an entire app in one giant unreviewable pass.
 
@@ -47,18 +49,19 @@
 Run the project's actual verification commands:
 - Typecheck (e.g., `tsc --noEmit`)
 - Lint / format check
-- Unit / integration tests
+- Unit / integration tests (from long output, keep the command, exit code, summary, and failures)
 - Local dev server or build check to confirm the app boots cleanly
 
 Do NOT mark the sprint or feature as verified — Stage 04's independent verifier owns that verdict.
 
-### 4. Log progress and trigger loops when needed
+### 4. Log progress, commit, and trigger loops when needed
 
 1. Update `progress.md` with what was completed, commands run, and next ticket.
 2. Write or append to `docs/03-build/sprint-logs/sprint-NN.md`.
-3. **Need UI polish?** Run `/kit:polish` (`polish UI` loop → Stage 02).
-4. **Scope changed mid-build?** Run `/kit:amend` before coding the change so docs never silently drift.
-5. **Ready for QA?** Advance to Stage 04 (`/kit:verify`).
+3. **Commit the slice locally** as one small commit, including its doc updates. Stage files by name, never with `git add -A` or `git add .`, and check `git diff --cached --name-only` for `.env` files, keys, or build output before committing. If `.env` is not ignored, fix `.gitignore` first. Never push without approval. If the user prefers to commit themselves, pause for them to do it.
+4. **Need UI polish?** Run `/kit:polish` (`polish UI` loop → Stage 02).
+5. **Scope changed mid-build?** Run `/kit:amend` before coding the change so docs never silently drift.
+6. **Ready for QA?** Advance to Stage 04 (`/kit:verify`).
 
 ## Dispatching a builder subagent (optional)
 
@@ -70,7 +73,7 @@ For well-scoped tickets, dispatch `agents/sprint-builder.md` with a complete bri
 
 ## Outputs
 
-- Working, tested code in small reviewable commits/diffs
+- Working, tested code in small, reviewable local commits
 - Updated `progress.md`
 - `docs/03-build/sprint-logs/sprint-NN.md`
 
@@ -87,5 +90,6 @@ Stage 03 passes only when ALL of the following are true:
 - [ ] The app builds and runs locally without runtime errors.
 - [ ] Every UI screen implements its loading, empty, and error states.
 - [ ] `progress.md` is updated.
+- [ ] All code changes are committed (`git status` shows no uncommitted or untracked code).
 
 Record `"3": "passed"` and advance `"currentStage": 4` in `.shipkit/state.json`.

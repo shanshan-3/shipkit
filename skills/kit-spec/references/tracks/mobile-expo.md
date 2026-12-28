@@ -4,6 +4,8 @@ Active when `tracks.mobile` is `true` in `.shipkit/state.json`. Covers iOS and A
 
 ## Recommended skills (load if installed)
 
+Candidates, not a checklist: load at most 3 in total, counting stage and track skills together.
+
 - **Stage 01 (Spec):** `research`, `domain-modeling`
 - **Stage 02 (Design):** `appllama-app-design-skill`, `apple-design`, `design-system`, `animate-expo`, `react-navigation`, `antislop-ui`, `antislop-human`
 - **Stage 03 (Build & Polish):** `react-native-best-practices`, `animate-expo`, `react-navigation`, `tdd`, `karpathy-guidelines`

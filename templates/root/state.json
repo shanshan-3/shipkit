@@ -19,5 +19,7 @@
     "4": "pending"
   },
   "currentSprint": "",
+  "baseCommit": "",
+  "verifiedCommit": "",
   "lastSyncCommit": ""
 }
