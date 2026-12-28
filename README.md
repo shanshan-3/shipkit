@@ -50,7 +50,7 @@ Nothing is published until you say yes.
 
 | You need | How to check |
 |---|---|
-| An AI coding tool, such as Claude Code, Antigravity, Codex, OpenCode, or Gemini CLI | You can open it and chat with it |
+| An AI coding tool, such as Claude Code, Antigravity, OpenCode, or Codex | You can open it and chat with it |
 | [Git](https://git-scm.com/downloads) | Type `git --version` in a terminal |
 | [Python 3.11 or newer](https://www.python.org/downloads/) | Type `python --version` in a terminal (`python3 --version` on macOS or Linux) |
 
@@ -78,7 +78,7 @@ python3 scripts/install.py
 
 The installer adds ShipKit to the tools it supports and leaves your other skills alone. When it finishes, **close your AI tool and open it again** so it finds ShipKit.
 
-> **Using Gemini CLI?** Install the extension instead: `gemini extensions install https://github.com/shanshan-3/shipkit`
+> **Using Gemini CLI?** Google replaced it with Antigravity CLI in June 2026 for free and Google One users, so use Antigravity if that's you. If Gemini CLI still works for you, install the extension instead: `gemini extensions install https://github.com/shanshan-3/shipkit`
 
 ### 2. Set up your project (once per project)
 
