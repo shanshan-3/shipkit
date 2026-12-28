@@ -8,7 +8,8 @@ Targets:
   - agents      -> ~/.agents/skills/kit-*             (universal Agent Skills: Codex, OpenCode, Antigravity, etc.)
   - antigravity -> ~/.gemini/config/plugins/shipkit/  (Antigravity native plugin: plugin.json + rules + skills + agents)
   - claude      -> ~/.claude/skills/kit-*, ~/.claude/commands/kit/ & ~/.claude/agents/kit-*.md
-                   (Claude Code does not read ~/.agents/skills/)
+                   (Claude Code does not read ~/.agents/skills/; its skills are hidden from
+                   the / menu so each step is listed once, as /kit:<cmd>)
   - opencode    -> ~/.config/opencode/skills/kit-*    (optional; OpenCode also discovers ~/.agents/skills/)
   - all         -> agents + antigravity + detected claude (default)
 
@@ -36,7 +37,8 @@ MANIFEST_PATH = HOME / ".shipkit-install-manifest.json"
 
 
 def ensure_built() -> None:
-    if not (ROOT / "skills").exists() or not (ROOT / "dist" / "antigravity-plugin").exists():
+    required = ("skills", "dist/antigravity-plugin", "dist/claude-plugin")
+    if not all((ROOT / rel).exists() for rel in required):
         raise SystemExit(
             "Generated files missing. Run `python scripts/build.py` first."
         )
@@ -171,15 +173,14 @@ def install_claude(dry_run: bool, recorded: list[str], explicit: bool) -> None:
         print("Target: claude (skipped — ~/.claude not detected)")
         return
     print("Target: claude (~/.claude/skills/, ~/.claude/commands/kit/ & ~/.claude/agents/)")
-    for skill_dir in sorted((ROOT / "skills").glob("kit-*")):
+    src = ROOT / "dist" / "claude-plugin"
+    for skill_dir in sorted((src / "skills").glob("kit-*")):
         copy_dir(skill_dir, claude_dir / "skills" / skill_dir.name, dry_run, recorded)
     cmd_dest = claude_dir / "commands" / "kit"
-    for cmd_file in sorted((ROOT / "commands").glob("*.md")):
+    for cmd_file in sorted((src / "commands").glob("*.md")):
         copy_file(cmd_file, cmd_dest / cmd_file.name, dry_run, recorded)
     agent_dest = claude_dir / "agents"
-    for agent_file in sorted((ROOT / "agents").glob("*.md")):
-        if agent_file.name == "README.md":
-            continue
+    for agent_file in sorted((src / "agents").glob("*.md")):
         copy_file(agent_file, agent_dest / f"kit-{agent_file.name}", dry_run, recorded)
 
 

@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "kit",
-      "source": "./",
+      "source": "./dist/claude-plugin",
       "description": "ShipKit skills, commands, and subagents (Spec Planning -> Design -> Build & Iterate -> Verify & Ship)."
     }
   ]

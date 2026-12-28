@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate ShipKit's portable skills, tool command wrappers, and Antigravity plugin.
+"""Generate ShipKit's portable skills, tool command wrappers, and the Antigravity and Claude Code plugins.
 
 Source of truth: WORKFLOW.md, stages/, tracks/, agents/, templates/, guides/.
 Generated:
@@ -7,6 +7,7 @@ Generated:
   - commands/<cmd>.md          (Claude Code plugin commands -> /kit:<cmd>)
   - commands/kit/<cmd>.toml    (Gemini CLI extension commands -> /kit:<cmd>)
   - dist/antigravity-plugin/   (Antigravity native plugin: plugin.json, rules/AGENTS.md, skills/, agents/)
+  - dist/claude-plugin/        (Claude Code plugin: commands/, agents/, and skills/ hidden from the / menu)
 
 Usage:
     python scripts/build.py           # write generated files
@@ -642,6 +643,35 @@ def build_antigravity_plugin(out: Path) -> None:
     rewrite_links(plugin_dir)
 
 
+def build_claude_plugin(out: Path) -> None:
+    """Claude Code lists commands and skills in one menu, so hide the skills behind their /kit: commands."""
+    plugin_dir = out / "dist" / "claude-plugin"
+    shutil.copytree(out / "skills", plugin_dir / "skills")
+    for skill_md in sorted((plugin_dir / "skills").glob("kit-*/SKILL.md")):
+        text = skill_md.read_text(encoding="utf-8")
+        skill_md.write_text(
+            text.replace("\n---\n", "\nuser-invocable: false\n---\n", 1),
+            encoding="utf-8",
+            newline="\n",
+        )
+
+    (plugin_dir / "commands").mkdir()
+    for cmd_file in sorted((out / "commands").glob("*.md")):
+        shutil.copy2(cmd_file, plugin_dir / "commands" / cmd_file.name)
+
+    (plugin_dir / "agents").mkdir()
+    for agent_file in sorted((ROOT / "agents").glob("*.md")):
+        if agent_file.name != "README.md":
+            shutil.copy2(agent_file, plugin_dir / "agents" / agent_file.name)
+
+    (plugin_dir / ".claude-plugin").mkdir()
+    shutil.copy2(
+        ROOT / ".claude-plugin" / "plugin.json",
+        plugin_dir / ".claude-plugin" / "plugin.json",
+    )
+    rewrite_links(plugin_dir)
+
+
 def generate(out: Path) -> None:
     (out / "skills").mkdir(parents=True)
     (out / "commands" / "kit").mkdir(parents=True)
@@ -671,6 +701,7 @@ def generate(out: Path) -> None:
         )
 
     build_antigravity_plugin(out)
+    build_claude_plugin(out)
 
 
 def same_tree(a: Path, b: Path) -> bool:
@@ -710,7 +741,7 @@ def main() -> int:
 
     print(
         f"Generated {len(COMMANDS)} skills, {len(COMMANDS) * 2} command files, "
-        f"and dist/antigravity-plugin/."
+        f"dist/antigravity-plugin/, and dist/claude-plugin/."
     )
     return 0
 

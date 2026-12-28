@@ -2,7 +2,7 @@
 """Validate ShipKit repository integrity.
 
 Checks:
-  1. Generated artifacts (skills/, commands/, dist/antigravity-plugin/) are fresh.
+  1. Generated artifacts (skills/, commands/, dist/) are fresh.
   2. All JSON manifests parse cleanly.
   3. All SKILL.md and agent definition files have valid frontmatter (name, description).
   4. All relative Markdown links resolve to existing files.
@@ -55,6 +55,7 @@ def check_json_manifests(errors: list[str]) -> None:
         ROOT / ".claude-plugin" / "marketplace.json",
         ROOT / "gemini-extension.json",
         ROOT / "dist" / "antigravity-plugin" / "plugin.json",
+        ROOT / "dist" / "claude-plugin" / ".claude-plugin" / "plugin.json",
     ]
     for path in manifests:
         if not path.exists():

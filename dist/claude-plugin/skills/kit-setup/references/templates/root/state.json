@@ -1,0 +1,25 @@
+{
+  "kit": "shipkit",
+  "version": "1.0.0",
+  "mode": "full",
+  "projectType": "web-app",
+  "tracks": {
+    "web": true,
+    "mobile": false,
+    "figma": false,
+    "backend": false
+  },
+  "tracker": "local",
+  "chatStyle": "focus",
+  "currentStage": 1,
+  "gates": {
+    "1": "pending",
+    "2": "pending",
+    "3": "pending",
+    "4": "pending"
+  },
+  "currentSprint": "",
+  "baseCommit": "",
+  "verifiedCommit": "",
+  "lastSyncCommit": ""
+}
