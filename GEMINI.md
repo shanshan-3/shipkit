@@ -26,6 +26,7 @@ A project uses ShipKit when `.shipkit/state.json` exists at the repository root.
 
 - Read `.shipkit/state.json` and `docs/DECISIONS.md` before working. Never ask what the decision log already answers.
 - State the current stage in one line and load the matching `kit-*` skill plus at most 3 installed recommended skills that the task clearly needs. Where a skill conflicts with ShipKit (questions, document paths, commits, verifier edits), ShipKit wins. Never load manual-only skills; suggest them to the user.
+- Name commands the way the user's tool types them: `/kit:<cmd>` in Claude Code and Gemini CLI, `/kit-<cmd>` in Antigravity and OpenCode, `$kit-<cmd>` in Codex, and "Use kit-<cmd>" anywhere else.
 - Stages 01 and 02 open with a live interview (one decision per question, recommended option first) before any document is written.
 - A stage ends only when its gate passes or the user explicitly waives it.
 - Stage 04 verification (`kit-verify`) runs in a fresh, independent context (`kit-independent-verifier`, plus `kit-design-verifier` for UI in full mode) that never edits production code.

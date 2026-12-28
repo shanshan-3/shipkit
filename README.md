@@ -82,15 +82,18 @@ The installer adds ShipKit to the tools it supports and leaves your other skills
 
 ### 2. Set up your project (once per project)
 
-Open your project folder in your AI tool. An empty folder is fine. Then type this in the **AI chat**, not in the terminal:
+Open your project folder in your AI tool. An empty folder is fine. Then type the setup command in the **AI chat**, not in the terminal. Each tool writes it a little differently:
 
-```text
-/kit:setup
-```
+| Your tool | Type this |
+|---|---|
+| Claude Code, Gemini CLI | `/kit:setup` |
+| Antigravity, OpenCode | `/kit-setup` |
+| Codex | `$kit-setup` |
+| Any other tool | `Use kit-setup` |
+
+This works for every command, so `/kit:spec` becomes `/kit-spec` in Antigravity. **The rest of this page uses the Claude Code form.**
 
 The AI asks 5 short questions. Not sure about an answer? Pick the recommended one. Setup adds a few ShipKit files and doesn't change your existing code. It may add lines to `.gitignore` so files with passwords or keys stay out of Git.
-
-> **Does your tool not know `/kit:setup`?** Ask for the skill by name instead: `Use kit-setup`. This works for every command: `/kit:spec` becomes `Use kit-spec`, and so on.
 
 ---
 
@@ -220,7 +223,7 @@ You pick these during `/kit:setup`. To change them later, run it again; your pro
 |---|---|
 | `python` is not found | On macOS or Linux, use `python3`. On Windows, install Python again and tick **Add python.exe to PATH** |
 | `git` is not found | Install [Git](https://git-scm.com/downloads), then open a new terminal |
-| `/kit:setup` does nothing | Close and reopen your AI tool. If it still doesn't work, type `Use kit-setup` |
+| `/kit:setup` does nothing | Check [how your tool writes it](#2-set-up-your-project-once-per-project), then close and reopen the tool. If it still doesn't work, type `Use kit-setup` |
 | The AI refuses to go to the next step | An earlier step isn't finished. Type `/kit:next` to see what's missing |
 | You want the newest version | In the `shipkit` folder, run `git pull`, then run the install command again |
 | You want to remove ShipKit | In the `shipkit` folder, run `python scripts/install.py --uninstall` |
