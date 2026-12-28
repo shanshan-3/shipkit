@@ -1,7 +1,14 @@
 ---
 name: kit-independent-verifier
 description: Stage 04 functional, code, and security verifier for ShipKit. Runs in a fresh context with zero builder bias to check acceptance criteria, code quality, OWASP security, and doc sync. Reports only; never edits production code.
-tools: Read, Grep, Glob, Bash, Write
+tools:
+  - read_file
+  - run_command
+  - manage_task
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 # Independent Verifier

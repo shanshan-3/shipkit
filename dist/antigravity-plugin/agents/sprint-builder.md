@@ -1,7 +1,15 @@
 ---
 name: kit-sprint-builder
 description: Stage 03 builder for ShipKit. Implements one ticket or focused vertical slice from docs/01-spec/tickets.md with tests, runs typecheck/lint/tests, and logs progress. Never self-approves Stage 04 verification.
-tools: Read, Grep, Glob, Edit, Write, Bash
+tools:
+  - read_file
+  - edit_file
+  - write_file
+  - run_command
+  - manage_task
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 # Sprint Builder

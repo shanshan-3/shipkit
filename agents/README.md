@@ -1,6 +1,6 @@
 # ShipKit Subagents
 
-Seven specialized subagents using portable YAML frontmatter (`name`, `description`, `tools`), usable in Claude Code, Gemini CLI, OpenCode, and Antigravity (`define_subagent` / `invoke_subagent`).
+Seven specialized subagents written in Claude Code's format. `scripts/build.py` converts them to Antigravity's format, so both tools can dispatch them by name. In other tools, run `kit-verify` in a new chat; the skill includes the instructions it needs.
 
 ## Roster
 

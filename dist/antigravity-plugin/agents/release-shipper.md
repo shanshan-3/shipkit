@@ -1,7 +1,15 @@
 ---
 name: kit-release-shipper
 description: Stage 04b release engineer for ShipKit. Syncs docs with the final build, updates CHANGELOG.md and README.md, completes release-checklist.md, and prepares small, clean commits for user-approved publishing.
-tools: Read, Grep, Glob, Edit, Write, Bash
+tools:
+  - read_file
+  - edit_file
+  - write_file
+  - run_command
+  - manage_task
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 # Release Shipper

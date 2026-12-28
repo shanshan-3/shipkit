@@ -1,7 +1,13 @@
 ---
 name: kit-researcher
 description: Fresh-context background researcher for ShipKit. Blends primary-source technical/API investigation with market, competitor, and feasibility discovery. Every claim cites a dated primary source; gaps go into Unknowns. Never edits production code.
-tools: Read, Grep, Glob, WebSearch, WebFetch, Write
+tools:
+  - read_file
+  - search_web
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 # Researcher

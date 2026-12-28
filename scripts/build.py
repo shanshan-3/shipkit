@@ -7,6 +7,7 @@ Generated:
   - commands/<cmd>.md          (Claude Code plugin commands -> /kit:<cmd>)
   - commands/kit/<cmd>.toml    (Gemini CLI extension commands -> /kit:<cmd>)
   - dist/antigravity-plugin/   (Antigravity native plugin: plugin.json, rules/AGENTS.md, skills/, agents/)
+                               (agents/ use Antigravity's own tool names)
   - dist/claude-plugin/        (Claude Code plugin: commands/, agents/, and skills/ hidden from the / menu)
 
 Usage:
@@ -28,7 +29,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO_URL = "https://github.com/shanshan-3/shipkit"
-VERSION = "1.0.0"
+# Antigravity's documented tool names. An unmapped name can hang a subagent there, so unknown tools fail the build.
+ANTIGRAVITY_TOOLS = {
+    "Read": ["read_file"],
+    "Grep": ["read_file"],
+    "Glob": ["read_file"],
+    "Edit": ["edit_file"],
+    "Write": ["write_file"],
+    "Bash": ["run_command", "manage_task"],
+    "WebSearch": ["search_web"],
+    "WebFetch": ["search_web"],
+}
 GATES_REF = "GATES.md"  # built from stages/, not a source file
 
 COMMON_START = """## Before you start
@@ -606,14 +617,34 @@ def rewrite_links(refs_root: Path) -> None:
             md.write_text(new, encoding="utf-8", newline="\n")
 
 
+def antigravity_agent(text: str, name: str) -> str:
+    """Convert a Claude-style `tools: Read, Grep` line; Antigravity skips agents whose tools are not a YAML list."""
+    match = re.search(r"(?m)^tools: (.+)$", text)
+    if not match:
+        raise SystemExit(f"Missing tools line in agents/{name}")
+    tools: list[str] = []
+    for tool in (part.strip() for part in match.group(1).split(",")):
+        if tool not in ANTIGRAVITY_TOOLS:
+            raise SystemExit(f"No Antigravity equivalent for tool '{tool}' in agents/{name}")
+        tools += [mapped for mapped in ANTIGRAVITY_TOOLS[tool] if mapped not in tools]
+    block = "tools:\n" + "".join(f"  - {tool}\n" for tool in [*tools, "send_message"])
+    block += "subagent: true\nmainAgent: false"
+    return text[: match.start()] + block + text[match.end() :]
+
+
 def build_antigravity_plugin(out: Path) -> None:
     plugin_dir = out / "dist" / "antigravity-plugin"
     (plugin_dir / "rules").mkdir(parents=True, exist_ok=True)
     (plugin_dir / "skills").mkdir(parents=True, exist_ok=True)
     (plugin_dir / "agents").mkdir(parents=True, exist_ok=True)
 
+    claude_manifest = json.loads(
+        (ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
+    )
     plugin_manifest = {
         "name": "shipkit",
+        "version": claude_manifest["version"],
+        "description": claude_manifest["description"],
         "author": {
             "name": "Christian Orzales",
             "url": "https://www.shanshan.dev",
@@ -639,7 +670,14 @@ def build_antigravity_plugin(out: Path) -> None:
 
     shutil.copytree(out / "skills", plugin_dir / "skills", dirs_exist_ok=True)
     for agent_file in sorted((ROOT / "agents").glob("*.md")):
-        shutil.copy2(agent_file, plugin_dir / "agents" / agent_file.name)
+        if agent_file.name == "README.md":
+            continue
+        text = agent_file.read_text(encoding="utf-8")
+        (plugin_dir / "agents" / agent_file.name).write_text(
+            antigravity_agent(text, agent_file.name),
+            encoding="utf-8",
+            newline="\n",
+        )
     rewrite_links(plugin_dir)
 
 

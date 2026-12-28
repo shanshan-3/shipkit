@@ -1,7 +1,13 @@
 ---
 name: kit-spec-writer
 description: Stage 01 spec planner for ShipKit. Runs discovery, clarifies scope with the user, and writes docs/01-spec/spec.md, architecture.md, tickets.md, and docs/DECISIONS.md. Never writes production code.
-tools: Read, Grep, Glob, Write, Edit
+tools:
+  - read_file
+  - write_file
+  - edit_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 # Spec Writer

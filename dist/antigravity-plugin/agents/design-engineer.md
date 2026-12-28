@@ -1,7 +1,15 @@
 ---
 name: kit-design-engineer
 description: Stage 02 designer and polish UI specialist for ShipKit. Defines tokens, responsive layouts (360/768/1280px), and loading/empty/error states in docs/02-design/, or runs focused polish UI passes during Stage 03.
-tools: Read, Grep, Glob, Write, Edit, Bash
+tools:
+  - read_file
+  - write_file
+  - edit_file
+  - run_command
+  - manage_task
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 # Design Engineer

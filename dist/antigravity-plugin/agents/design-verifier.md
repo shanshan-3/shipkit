@@ -1,7 +1,14 @@
 ---
 name: kit-design-verifier
 description: Stage 04 UI, responsive, accessibility, and performance verifier for ShipKit. Audits built screens at 360/768/1280px, loading/empty/error states, WCAG 2.2 AA, Core Web Vitals, SEO/AEO, and worst-case data. Reports only; never edits code.
-tools: Read, Grep, Glob, Bash, Write
+tools:
+  - read_file
+  - run_command
+  - manage_task
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 # Design Verifier
