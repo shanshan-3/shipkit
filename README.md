@@ -276,7 +276,7 @@ your-project/
 | `agents` | `~/.agents/skills/kit-*` | All 13 skills (shared by Antigravity, OpenCode, Codex, and other Agent Skills tools) |
 | `antigravity` | `~/.gemini/config/plugins/shipkit/` | Always-on Antigravity rules and helpers (`--target all` avoids duplicate skills by reading them from `~/.agents/skills/`; `--target antigravity` installs a standalone bundle with skills) |
 | `claude` | `~/.claude/skills/kit-*`, `~/.claude/commands/kit/`, and `~/.claude/agents/` | Claude Code skills, slash commands, and subagents (installed if Claude Code is found). The skills are hidden from the `/` menu, so each step appears once, as `/kit:...` |
-| `opencode` | `~/.config/opencode/skills/kit-*` | Optional copy (OpenCode already finds `~/.agents/skills/`) |
+| `opencode` | `~/.config/opencode/commands/kit-*.md` | OpenCode commands (installed if OpenCode is found). The skills come from `~/.agents/skills/`; `--target opencode` also adds a separate copy in `~/.config/opencode/skills/` |
 
 </details>
 

@@ -10,8 +10,9 @@ Targets:
   - claude      -> ~/.claude/skills/kit-*, ~/.claude/commands/kit/ & ~/.claude/agents/kit-*.md
                    (Claude Code does not read ~/.agents/skills/; its skills are hidden from
                    the / menu so each step is listed once, as /kit:<cmd>)
-  - opencode    -> ~/.config/opencode/skills/kit-*    (optional; OpenCode also discovers ~/.agents/skills/)
-  - all         -> agents + antigravity + detected claude (default)
+  - opencode    -> ~/.config/opencode/commands/kit-*.md, plus an optional copy of the skills in
+                   ~/.config/opencode/skills/kit-* (OpenCode already discovers ~/.agents/skills/)
+  - all         -> agents + antigravity + detected claude + detected opencode commands (default)
 
 Usage:
     python scripts/install.py --dry-run
@@ -34,10 +35,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HOME = Path.home()
 MANIFEST_PATH = HOME / ".shipkit-install-manifest.json"
+OPENCODE_DIR = HOME / ".config" / "opencode"
 
 
 def ensure_built() -> None:
-    required = ("skills", "dist/antigravity-plugin", "dist/claude-plugin")
+    required = ("skills", "dist/antigravity-plugin", "dist/claude-plugin", "dist/opencode")
     if not all((ROOT / rel).exists() for rel in required):
         raise SystemExit(
             "Generated files missing. Run `python scripts/build.py` first."
@@ -65,7 +67,7 @@ def owner_target(path: Path) -> str | None:
     if path.name.startswith("kit-"):
         if path.parent == HOME / ".agents" / "skills":
             return "agents"
-        if path.parent == HOME / ".config" / "opencode" / "skills":
+        if path.parent in (OPENCODE_DIR / "skills", OPENCODE_DIR / "commands"):
             return "opencode"
         if path.parent in (claude / "skills", claude / "agents"):
             return "claude"
@@ -184,19 +186,19 @@ def install_claude(dry_run: bool, recorded: list[str], explicit: bool) -> None:
         copy_file(agent_file, agent_dest / f"kit-{agent_file.name}", dry_run, recorded)
 
 
-def install_opencode(dry_run: bool, recorded: list[str], explicit: bool) -> None:
-    oc_dir = HOME / ".config" / "opencode"
-    if not explicit and not oc_dir.exists():
+def install_opencode(
+    dry_run: bool, recorded: list[str], explicit: bool, mirror_skills: bool
+) -> None:
+    if not explicit and not OPENCODE_DIR.exists():
         print("Target: opencode (skipped — ~/.config/opencode not detected)")
         return
-    if not explicit:
-        print(
-            "Target: opencode (detected — OpenCode already discovers ~/.agents/skills/; "
-            "pass --target opencode to also mirror into ~/.config/opencode/skills/)"
-        )
+    print("Target: opencode (~/.config/opencode/commands/)")
+    for cmd_file in sorted((ROOT / "dist" / "opencode" / "commands").glob("kit-*.md")):
+        copy_file(cmd_file, OPENCODE_DIR / "commands" / cmd_file.name, dry_run, recorded)
+    if not mirror_skills:
+        print("  Skills are loaded from ~/.agents/skills/ (--target opencode adds a separate copy)")
         return
-    print("Target: opencode (~/.config/opencode/skills/)")
-    base = oc_dir / "skills"
+    base = OPENCODE_DIR / "skills"
     for skill_dir in sorted((ROOT / "skills").glob("kit-*")):
         copy_dir(skill_dir, base / skill_dir.name, dry_run, recorded)
 
@@ -310,10 +312,11 @@ def main() -> int:
     if args.target in ("all", "claude"):
         install_claude(args.dry_run, recorded, explicit=(args.target == "claude"))
     if args.target in ("all", "opencode"):
-        # Keep an existing OpenCode mirror up to date on later "all" installs.
-        mirrored = any(owner_target(Path(raw)) == "opencode" for raw in previous)
+        explicit = args.target == "opencode"
+        # Keep an existing copy of the skills up to date on later "all" installs.
+        mirrored = any(Path(raw).parent == OPENCODE_DIR / "skills" for raw in previous)
         install_opencode(
-            args.dry_run, recorded, explicit=(args.target == "opencode" or mirrored)
+            args.dry_run, recorded, explicit=explicit, mirror_skills=explicit or mirrored
         )
 
     save_manifest(merge_previous(previous, recorded, args.dry_run), args.dry_run)

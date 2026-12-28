@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate ShipKit's portable skills, tool command wrappers, and the Antigravity and Claude Code plugins.
+"""Generate ShipKit's portable skills, tool command wrappers, and per-tool bundles.
 
 Source of truth: WORKFLOW.md, stages/, tracks/, agents/, templates/, guides/.
 Generated:
@@ -8,6 +8,7 @@ Generated:
   - commands/kit/<cmd>.toml    (Gemini CLI extension commands -> /kit:<cmd>)
   - dist/antigravity-plugin/   (Antigravity native plugin: plugin.json, rules/AGENTS.md, skills/, agents/)
                                (agents/ use Antigravity's own tool names)
+  - dist/opencode/commands/    (OpenCode commands -> /kit-<cmd>)
   - dist/claude-plugin/        (Claude Code plugin: commands/, agents/, and skills/ hidden from the / menu)
 
 Usage:
@@ -545,6 +546,18 @@ def command_md(cmd: str, desc: str, hint: str) -> str:
     )
 
 
+def command_opencode(cmd: str, desc: str) -> str:
+    return (
+        f"---\n"
+        f"description: {yaml_string(desc)}\n"
+        f"---\n\n"
+        f"Load the `kit-{cmd}` skill from ShipKit and follow it exactly.\n\n"
+        f"If skill loading is unavailable, read `~/.agents/skills/kit-{cmd}/SKILL.md` or `~/.config/opencode/skills/kit-{cmd}/SKILL.md` and follow it. "
+        f"If neither exists, tell the user ShipKit's skills are not installed; do not improvise the stage.\n\n"
+        f"User input: $ARGUMENTS\n"
+    )
+
+
 def command_toml(cmd: str, desc: str) -> str:
     safe_desc = desc.replace('"', "'")
     return (
@@ -713,6 +726,8 @@ def build_claude_plugin(out: Path) -> None:
 def generate(out: Path) -> None:
     (out / "skills").mkdir(parents=True)
     (out / "commands" / "kit").mkdir(parents=True)
+    opencode_commands = out / "dist" / "opencode" / "commands"
+    opencode_commands.mkdir(parents=True)
 
     for spec in COMMANDS:
         cmd = spec["cmd"]
@@ -734,6 +749,11 @@ def generate(out: Path) -> None:
         )
         (out / "commands" / "kit" / f"{cmd}.toml").write_text(
             command_toml(cmd, spec["short_desc"]),
+            encoding="utf-8",
+            newline="\n",
+        )
+        (opencode_commands / f"kit-{cmd}.md").write_text(
+            command_opencode(cmd, spec["short_desc"]),
             encoding="utf-8",
             newline="\n",
         )
@@ -778,8 +798,8 @@ def main() -> int:
             shutil.copytree(out / p, ROOT / p)
 
     print(
-        f"Generated {len(COMMANDS)} skills, {len(COMMANDS) * 2} command files, "
-        f"dist/antigravity-plugin/, and dist/claude-plugin/."
+        f"Generated {len(COMMANDS)} skills, {len(COMMANDS) * 3} command files, "
+        f"dist/antigravity-plugin/, dist/claude-plugin/, and dist/opencode/."
     )
     return 0
 
