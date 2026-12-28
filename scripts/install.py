@@ -7,7 +7,8 @@ any other installed skills or project docs.
 Targets:
   - agents      -> ~/.agents/skills/kit-*             (universal Agent Skills: Codex, OpenCode, Antigravity, etc.)
   - antigravity -> ~/.gemini/config/plugins/shipkit/  (Antigravity native plugin: plugin.json + rules + skills + agents)
-  - claude      -> ~/.claude/commands/kit/ & ~/.claude/agents/kit-*.md
+  - claude      -> ~/.claude/skills/kit-*, ~/.claude/commands/kit/ & ~/.claude/agents/kit-*.md
+                   (Claude Code does not read ~/.agents/skills/)
   - opencode    -> ~/.config/opencode/skills/kit-*    (optional; OpenCode also discovers ~/.agents/skills/)
   - all         -> agents + antigravity + detected claude (default)
 
@@ -15,7 +16,8 @@ Usage:
     python scripts/install.py --dry-run
     python scripts/install.py --target all
     python scripts/install.py --target antigravity
-    python scripts/install.py --uninstall
+    python scripts/install.py --uninstall                  (every target)
+    python scripts/install.py --target claude --uninstall  (one target)
 
 Standard library only.
 """
@@ -51,6 +53,55 @@ def save_manifest(paths: list[str], dry_run: bool) -> None:
         return
     data = {"kit": "shipkit", "installed_paths": sorted(set(paths))}
     MANIFEST_PATH.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def owner_target(path: Path) -> str | None:
+    """Return the install target a manifest path belongs to, or None if ShipKit never writes there."""
+    claude = HOME / ".claude"
+    if path == HOME / ".gemini" / "config" / "plugins" / "shipkit":
+        return "antigravity"
+    if path.name.startswith("kit-"):
+        if path.parent == HOME / ".agents" / "skills":
+            return "agents"
+        if path.parent == HOME / ".config" / "opencode" / "skills":
+            return "opencode"
+        if path.parent in (claude / "skills", claude / "agents"):
+            return "claude"
+    if path.parent == claude / "commands" / "kit" and path.suffix == ".md":
+        return "claude"
+    return None
+
+
+def remove_path(path: Path) -> bool:
+    """Remove an installed file or directory. Return True if it is gone afterwards."""
+    if path.is_dir():
+        safe_remove_dir(path)
+    else:
+        try:
+            path.unlink(missing_ok=True)
+        except OSError:
+            pass
+    return not path.exists()
+
+
+def merge_previous(previous: list[str], recorded: list[str], dry_run: bool) -> list[str]:
+    """Carry forward paths of targets not installed in this run; remove retired paths of those that were."""
+    current = set(recorded)
+    installed_targets = {owner_target(Path(raw)) for raw in recorded}
+    kept: list[str] = []
+    for raw in previous:
+        path = Path(raw)
+        if raw in current or not path.exists():
+            continue
+        owner = owner_target(path)
+        if owner is None or owner not in installed_targets:
+            kept.append(raw)
+            continue
+        print(f"  [rm]   {path} (no longer part of ShipKit)")
+        if not dry_run and not remove_path(path):
+            print(f"  [warn] could not remove {path}; will retry next time")
+            kept.append(raw)
+    return recorded + kept
 
 
 def copy_dir(src: Path, dest: Path, dry_run: bool, recorded: list[str]) -> None:
@@ -119,7 +170,9 @@ def install_claude(dry_run: bool, recorded: list[str], explicit: bool) -> None:
     if not explicit and not claude_dir.exists() and not (HOME / ".claude.json").exists():
         print("Target: claude (skipped — ~/.claude not detected)")
         return
-    print("Target: claude (~/.claude/commands/kit/ & ~/.claude/agents/)")
+    print("Target: claude (~/.claude/skills/, ~/.claude/commands/kit/ & ~/.claude/agents/)")
+    for skill_dir in sorted((ROOT / "skills").glob("kit-*")):
+        copy_dir(skill_dir, claude_dir / "skills" / skill_dir.name, dry_run, recorded)
     cmd_dest = claude_dir / "commands" / "kit"
     for cmd_file in sorted((ROOT / "commands").glob("*.md")):
         copy_file(cmd_file, cmd_dest / cmd_file.name, dry_run, recorded)
@@ -171,34 +224,48 @@ def prune_empty_dir(path: Path) -> None:
         pass
 
 
-def uninstall(dry_run: bool) -> int:
+def uninstall(dry_run: bool, target: str = "all") -> int:
     if not MANIFEST_PATH.exists():
         print("No ShipKit install manifest found. Nothing to remove.")
         return 0
-    data = load_manifest()
-    paths = sorted(
-        set(data.get("installed_paths", [])),
-        key=lambda raw: len(Path(raw).parts),
-        reverse=True,
+    selected: list[str] = []
+    remaining: list[str] = []
+    for raw in load_manifest().get("installed_paths", []):
+        owner = owner_target(Path(raw))
+        if owner is None:
+            print(f"  [skip] {raw} (not a ShipKit install location)")
+        elif target in ("all", owner):
+            selected.append(raw)
+        else:
+            remaining.append(raw)
+    selected.sort(key=lambda raw: len(Path(raw).parts), reverse=True)
+
+    print(
+        f"{'[DRY RUN] ' if dry_run else ''}Removing {len(selected)} ShipKit path(s) "
+        f"(target: {target}):"
     )
-    print(f"{'[DRY RUN] ' if dry_run else ''}Removing {len(paths)} ShipKit path(s):")
-    for raw in paths:
-        p = Path(raw)
-        if not p.exists():
+    failed: list[str] = []
+    for raw in selected:
+        path = Path(raw)
+        if not path.exists():
             continue
-        print(f"  [rm] {p}")
-        if not dry_run:
-            if p.is_dir():
-                safe_remove_dir(p)
-            else:
-                try:
-                    p.unlink()
-                except OSError:
-                    pass
-    if not dry_run:
-        prune_empty_dir(HOME / ".claude" / "commands" / "kit")
-        if MANIFEST_PATH.exists():
-            MANIFEST_PATH.unlink()
+        print(f"  [rm] {path}")
+        if not dry_run and not remove_path(path):
+            failed.append(raw)
+    if dry_run:
+        print("Dry run complete. Nothing was removed.")
+        return 0
+
+    prune_empty_dir(HOME / ".claude" / "commands" / "kit")
+    if remaining or failed:
+        save_manifest(remaining + failed, dry_run)
+    else:
+        MANIFEST_PATH.unlink()
+    if failed:
+        print(f"Could not remove {len(failed)} path(s); run the uninstall again:", file=sys.stderr)
+        for raw in failed:
+            print(f"  - {raw}", file=sys.stderr)
+        return 1
     print("Uninstall complete.")
     return 0
 
@@ -209,7 +276,7 @@ def main() -> int:
         "--target",
         choices=["all", "agents", "antigravity", "claude", "opencode"],
         default="all",
-        help="Install target (default: all)",
+        help="Target to install or uninstall (default: all)",
     )
     parser.add_argument(
         "--dry-run",
@@ -224,14 +291,11 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.uninstall:
-        return uninstall(args.dry_run)
+        return uninstall(args.dry_run, args.target)
 
     ensure_built()
-    if args.target == "all":
-        recorded: list[str] = []
-    else:
-        manifest = load_manifest()
-        recorded = list(manifest.get("installed_paths", []))
+    previous: list[str] = load_manifest().get("installed_paths", [])
+    recorded: list[str] = []
 
     if args.dry_run:
         print("[DRY RUN] No files will be modified.\n")
@@ -245,9 +309,13 @@ def main() -> int:
     if args.target in ("all", "claude"):
         install_claude(args.dry_run, recorded, explicit=(args.target == "claude"))
     if args.target in ("all", "opencode"):
-        install_opencode(args.dry_run, recorded, explicit=(args.target == "opencode"))
+        # Keep an existing OpenCode mirror up to date on later "all" installs.
+        mirrored = any(owner_target(Path(raw)) == "opencode" for raw in previous)
+        install_opencode(
+            args.dry_run, recorded, explicit=(args.target == "opencode" or mirrored)
+        )
 
-    save_manifest(recorded, args.dry_run)
+    save_manifest(merge_previous(previous, recorded, args.dry_run), args.dry_run)
     print(
         "\nDone."
         if not args.dry_run
