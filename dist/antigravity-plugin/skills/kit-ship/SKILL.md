@@ -8,13 +8,15 @@ description: "Run ShipKit Stage 04b (Ship): confirm zero verification blockers, 
 ## Before you start
 
 1. Read `.shipkit/state.json` and `docs/DECISIONS.md` (if present). State the current stage in one line.
-2. Follow `chatStyle` from `.shipkit/state.json` (`focus` default, `adhd` -> load `i-have-adhd` if installed, `caveman` -> load `caveman` if installed, or `standard`). Written docs in `docs/` are always complete and formal.
+2. Follow `chatStyle` from `.shipkit/state.json` (`focus` default, `adhd` -> lead with one next action, number the steps, restate `Step N of M`, give time estimates, and cap lists at 5, `caveman` -> load `caveman` if installed, or `standard`). Written docs in `docs/` are always complete and formal.
 3. **Load few skills.** Every skill costs context. If skills are recommended below, load the installed **Start with** picks, then add from **Add only when needed** only if this task clearly calls for it: at most 3 in total (a `chatStyle` skill does not count). Go past 3 only for a concrete problem or when the user asks. Choose by name; do not open skills to compare them. With none installed, the procedure is complete on its own.
+4. **ShipKit wins over skills.** Use a skill for its know-how. Where it conflicts with ShipKit, follow ShipKit: one question at a time, documents at ShipKit's `docs/` paths, ShipKit's commit and approval rules, and verifiers that never edit code. Skip a skill's own setup, mode questions, trackers, and verdicts, and ask before one downloads or installs anything. Skills under **Suggest only** are manual: never load them. Suggest one once if it would really help (the user starts it by name), then continue without it.
 
 ## Recommended skills (load if installed)
 
 - **Start with:** none; the procedure is enough for most releases
-- **Add only when needed:** `readme-gen` (README needs real rewriting), `wizard` (human-only deploy steps), `humanizer` (long public release notes), `handoff`, `retro`
+- **Add only when needed:** `readme-gen` (README needs real rewriting), `wizard` (human-only deploy steps), `humanizer` (long public release notes)
+- **Suggest only:** `handoff`, `retro`
 
 ## Procedure
 

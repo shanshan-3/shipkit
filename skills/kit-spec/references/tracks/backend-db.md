@@ -8,8 +8,8 @@ Candidates, not a checklist: load at most 3 in total, counting stage and track s
 
 - **Stage 01 (Spec):** `api-design-principles`, `domain-modeling`, `codebase-design`, `supabase-postgres-best-practices`
 - **Stage 02 (Design):** `api-design-principles` (error payload contracts matching UI error states)
-- **Stage 03 (Build & Polish):** `supabase-postgres-best-practices`, `tdd`, `owasp-security`, `security-best-practices`, `setup-ts-deep-modules`
-- **Stage 04 (Verify & Ship):** `owasp-security`, `security-best-practices`, `code-review`, `diagnosing-bugs`
+- **Stage 03 (Build & Polish):** `supabase-postgres-best-practices`, `tdd`, `owasp-security`, `security-best-practices`, `setup-ts-deep-modules` *(manual-only: suggest to the user)*
+- **Stage 04 (Verify & Ship):** `owasp-security`, `security-best-practices`, `ponytail-review`, `diagnosing-bugs`
 
 ## Stage additions
 

@@ -9,7 +9,7 @@ Candidates, not a checklist: load at most 3 in total, counting stage and track s
 - **Stage 01 (Spec):** `figma-spec`, `figma-generate-diagram`
 - **Stage 02 (Design):** `figma-generate-library`, `figma-generate-design`, `figma-use`, `figma-use-motion`, `figma-3d-transforms`, `figma-create-new-file`
 - **Stage 03 (Build & Polish):** `figma-design-to-code`, `figma-implement-motion`, `figma-code-connect`, `figma-code-workflows`
-- **Stage 04 (Verify & Ship):** `figma-design-to-code` (visual diff against `get_screenshot`), `code-review`
+- **Stage 04 (Verify & Ship):** `figma-design-to-code` (visual diff against `get_screenshot`), `ponytail-review`
 
 ## Stage additions
 

@@ -19,13 +19,14 @@ Candidates, not a checklist: each verifier loads at most 3, counting stage and t
 
 | Purpose | Skills |
 |---|---|
-| Independent code, bloat & bug review | `code-review`, `ponytail-review`, `ponytail-debt`, `ponytail-audit`, `diagnosing-bugs`, `triage` |
+| Independent code, bloat & bug review | `ponytail-review`, `ponytail-debt`, `ponytail-audit`, `diagnosing-bugs` |
 | Browser & UI stress testing | `webapp-testing`, `break-ui` (report-only) |
 | Speed & frontend optimization | `core-web-vitals`, `performance`, `frontend-optimization` |
 | Accessibility & copy polish | `antislop-human`, `humanizer` |
 | Security audit | `owasp-security`, `security-best-practices` |
 | Search & AI-answer readiness | `seo-aeo-best-practices` |
-| Docs, handoff & retro | `readme-gen`, `handoff`, `retro` |
+| Docs | `readme-gen` |
+| **Manual-only:** suggest to the user, never load | `handoff`, `retro` |
 
 ---
 
@@ -54,7 +55,7 @@ Candidates, not a checklist: each verifier loads at most 3, counting stage and t
 
 Check and record evidence for every item in `docs/04-verify/qa-report.md`:
 - Every acceptance check in `docs/01-spec/spec.md` and `tickets.md` (PASS/FAIL with command output or file:line).
-- `code-review` across the diff (standards + spec alignment).
+- Code review across the diff (`ponytail-review`): bugs, data loss, behavior under real load, risky logic without a test, and breaches of the repo's documented coding standards. Rank findings as `Blocker`, `Major`, or `Minor`; a skill's own verdict never replaces the report's.
 - Anti-bloat & debt check (`ponytail-review` + `ponytail-debt`): flag dead code, reinvented stdlib, speculative abstractions, and list any `shortcut:` comments introduced in the diff.
 - Security check (`owasp-security` / `security-best-practices`): auth/authorization, input validation, no exposed secrets, safe dependency changes.
 - Doc drift check: compare actual code against `spec.md`, `architecture.md`, and `README.md`.
@@ -67,7 +68,7 @@ Test in a real browser (`webapp-testing`) or mobile simulator and record evidenc
 - Layout and visual hierarchy at **360px** (mobile), **768px** (tablet), and **1280px** (desktop) with screenshots saved under `docs/04-verify/screenshots/`.
 - Loading, empty, error, and focus states verified interactively.
 - WCAG 2.2 AA: contrast, keyboard-only navigation, visible focus rings, form labels, reduced motion.
-- Worst-case data stress checks (`break-ui`, report-only): long strings, zero items, huge counts, missing fields, emoji/non-Latin text.
+- Worst-case data stress checks (`break-ui`, report-only): long strings, zero items, huge counts, missing fields, emoji/non-Latin text. Enter them through the running local or test app (forms, URL parameters, or mocked responses in the browser script). Never add its fixtures or demo-data toggle to the code.
 - Speed & readability: Core Web Vitals (LCP, CLS, INP), asset sizes, font loading, readable line lengths.
 - SEO / AEO metadata, Open Graph, canonical URLs, semantic headings (`seo-aeo-best-practices`, when `web` track is public-facing).
 
@@ -95,7 +96,7 @@ Run only after `/kit:verify` passes with zero blockers (or the user explicitly w
    - Complete `docs/04-verify/release-checklist.md` (env vars, migrations, rollback plan, monitoring/smoke test URL).
 3. **Small, clear commits:** Review `git status` and `git diff` to ensure commits are clean and free of debug logs or secrets. Then repeat the "PASS is current" check above, because syncing or release work may have touched code.
 4. **Explicit approval before publishing:** Ask the user before pushing to `main`, tagging a release, deploying to production, or submitting to app stores. On approval, set Gate 04 to `passed`, commit only the release docs and state, confirm `git diff --name-only <verifiedCommit> HEAD` lists only ShipKit documents, then publish that commit.
-5. **Post-ship smoke test & retro:** If the smoke test fails, set Gate 04 to `failed` and follow the rollback plan. Verify the live deployment on desktop and mobile; optionally run `retro` or write a `handoff`.
+5. **Post-ship smoke test & retro:** If the smoke test fails, set Gate 04 to `failed` and follow the rollback plan. Verify the live deployment on desktop and mobile; optionally suggest the manual-only `retro` or `handoff` skill to the user.
 
 ## Outputs
 

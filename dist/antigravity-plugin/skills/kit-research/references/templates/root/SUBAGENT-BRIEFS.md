@@ -19,7 +19,9 @@ Read first:
 - <relevant repo files so you don't re-research known facts>
 
 Load these skills if installed:
-- research
+- research (do the work yourself; do not start another agent)
+
+This brief wins over any skill: skip a skill's own setup, questions, and verdicts, and never let a skill download or install its own tools.
 
 Rules:
 - Primary sources first (official docs, source code, specs, first-party APIs/product pages).
@@ -50,8 +52,10 @@ Read first:
 - docs/02-design/design-system.md and docs/02-design/ux-spec.md (only <screens / components>, if UI)
 
 Load these skills if installed:
-- ponytail, tdd
+- ponytail, tdd (take test boundaries from the acceptance checks below; if unclear, stop and report the question)
 - <at most one that matches this ticket: e.g. supabase-postgres-best-practices, mobile-native, figma-design-to-code>
+
+This brief wins over any skill: skip a skill's own setup, questions, and verdicts, and never let a skill download or install its own tools.
 
 Scope:
 - Touch only files required for <T-NN>. No unrelated refactors.
@@ -88,8 +92,10 @@ Read ONLY:
 - docs/02-design/design-system.md and ux-spec.md (lite mode with UI only, if present)
 
 Load these skills if installed:
-- code-review, owasp-security
-- <at most one more that fits: e.g. webapp-testing for lite mode with UI, ponytail-review for a large diff>
+- ponytail-review (on the commit range above), owasp-security
+- <at most one more that fits: e.g. webapp-testing for lite mode with UI, ponytail-debt for many shortcut comments>
+
+This brief wins over any skill: skip a skill's own setup, questions, and verdicts, and never let a skill download or install its own tools.
 
 Write:
 - docs/04-verify/qa-report.md (PASS/FAIL/INCOMPLETE verdict, blocker count, evidence for every check; a required check that did not run means INCOMPLETE)
@@ -113,8 +119,10 @@ Read ONLY:
 - git diff <baseCommit SHA> <HEAD SHA>
 
 Load these skills if installed:
-- webapp-testing, break-ui (report-only)
+- webapp-testing, break-ui (report-only: enter its worst-case data through the running app; never add fixtures or a toggle to the code)
 - <at most one more that fits: e.g. core-web-vitals, seo-aeo-best-practices>
+
+This brief wins over any skill: skip a skill's own setup, questions, and verdicts, and never let a skill download or install its own tools.
 
 Run against:
 - Local URL / Simulator: <http://localhost:PORT or simulator target>

@@ -33,7 +33,8 @@ These apply at every stage, in every coding tool.
 6. **Build is never self-approved.** Stage 04 verification runs in a fresh, independent context (subagent or separate session) that did not write the code.
 7. **Small, reviewable changes.** Implement one ticket or vertical slice at a time. Never mix unrelated refactors into feature work.
 8. **Documents match the build.** Do not ship while docs (`spec.md`, `architecture.md`, `design-system.md`, `README.md`) disagree with the code.
-9. **Chat is concise; documents are complete.** Conversation follows the configured chat style (`focus`, `adhd`, `caveman`, or `standard`). Written documents are always complete, structured, and formal.
+9. **ShipKit wins over skills.** Use a skill for its know-how. Where it conflicts with ShipKit, follow ShipKit: one question at a time, documents at ShipKit's `docs/` paths, ShipKit's commit and approval rules, and verifiers that never edit code. Skip a skill's own setup, mode questions, trackers, and verdicts, and ask before one downloads or installs anything. A manual-only skill (`disable-model-invocation: true`) is the user's to start: suggest it once if it would really help, then continue without it.
+10. **Chat is concise; documents are complete.** Conversation follows the configured chat style (`focus`, `adhd`, `caveman`, or `standard`). Written documents are always complete, structured, and formal.
 
 ---
 
@@ -88,8 +89,8 @@ Without the `kit-*` skills, this section is complete enough to run **lite mode**
 Write down the goal, who will use it, and what features actually matter before touching any code.
 
 - **Do:**
-  1. If the idea is large or fuzzy across multiple sessions, chart a decision map first (`wayfinder`) or run a quick `research` pass.
-  2. Run a live interview (`grilling` / `grill-me`) — one decision per question with a recommended default.
+  1. If the idea is large or fuzzy across multiple sessions, offer to chart a decision map first (the user can start `wayfinder`, a manual-only skill) or run a quick `research` pass.
+  2. Run a live interview (`grilling`) — one decision per question, asked one at a time, with a recommended default.
   3. Write `docs/01-spec/spec.md` (goal, users, scope, non-goals, acceptance criteria).
   4. In full mode (when the app has data models, APIs, or non-trivial state), write `docs/01-spec/architecture.md`.
   5. Break the spec into small vertical slices in `docs/01-spec/tickets.md` (or GitHub Issues if `tracker: "github"`).
@@ -115,7 +116,7 @@ Use AI to move quickly through setup and repetitive code while reviewing and ref
 - **Do:**
   1. Pick the next unblocked ticket from `docs/01-spec/tickets.md` (or GitHub Issues).
   2. Keep code lean (`ponytail` + `karpathy-guidelines`): YAGNI first, reuse existing helpers and standard library before adding dependencies, write the smallest complete diff, and mark deliberate deferrals with `shortcut:`.
-  3. Write tests alongside the implementation (`tdd` where appropriate).
+  3. Write tests alongside the implementation (`tdd` where appropriate, with test boundaries taken from the ticket's acceptance checks).
   4. Implement every state specified in `ux-spec.md` — never ship happy-path-only UI.
   5. Run typecheck, lint, and tests after each slice.
   6. Update `progress.md` and `docs/03-build/sprint-logs/`.
@@ -129,9 +130,9 @@ Test the app on desktop and mobile, check speed, readability, accessibility, and
 
 - **Before starting:** Gate 03 must be `passed` or `waived`, all code committed, and the review range known (`baseCommit` to HEAD).
 - **Do (04a — Verify):**
-  1. Dispatch `independent-verifier` in a fresh context (never the builder session) to verify every acceptance check, run `code-review`, check security, and verify docs match code. Write `docs/04-verify/qa-report.md`.
-  2. If the project has UI, someone must open it in a real browser or simulator. In **lite mode**, `independent-verifier` does this itself (360px, 768px, and 1280px; loading/empty/error states; keyboard and contrast; console errors) and records it in the UI section of `qa-report.md`. In **full mode**, dispatch `design-verifier` in a fresh context to test in a real browser/simulator at 360px, 768px, and 1280px, audit Core Web Vitals, contrast, keyboard navigation, and worst-case data (`break-ui`). Write `docs/04-verify/design-qa.md`.
-  3. If any blocker exists, run the **`fix & refine`** loop back to Stage 03 (`diagnosing-bugs` / `triage`), fix cleanly, and re-verify until blockers = 0.
+  1. Dispatch `independent-verifier` in a fresh context (never the builder session) to verify every acceptance check, review the code (`ponytail-review`), check security, and verify docs match code. Write `docs/04-verify/qa-report.md`.
+  2. If the project has UI, someone must open it in a real browser or simulator. In **lite mode**, `independent-verifier` does this itself (360px, 768px, and 1280px; loading/empty/error states; keyboard and contrast; console errors) and records it in the UI section of `qa-report.md`. In **full mode**, dispatch `design-verifier` in a fresh context to test in a real browser/simulator at 360px, 768px, and 1280px, audit Core Web Vitals, contrast, keyboard navigation, and worst-case data (`break-ui`, without editing code). Write `docs/04-verify/design-qa.md`.
+  3. If any blocker exists, run the **`fix & refine`** loop back to Stage 03 (`diagnosing-bugs`), fix cleanly, and re-verify until blockers = 0.
   4. On `PASS`, or once every open item is waived, record the reviewed commit as `verifiedCommit`.
 
 **Verdict rules** (both reports):
@@ -301,7 +302,7 @@ A one-line bug fix or typo does not need ShipKit. Any new feature or UI change b
 Configured in `.shipkit/state.json` (`chatStyle`). See [guides/COMMUNICATION.md](https://github.com/shanshan-3/shipkit/blob/main/guides/COMMUNICATION.md).
 
 - **`focus`** *(default)*: Light built-in style — answer first, one question at a time with a recommended default, progress markers, gate summary.
-- **`adhd`**: Strict ADHD-shaped replies (loads `i-have-adhd` if installed) — leads with one next action, numbered steps, turn state, specific time estimates, capped lists.
+- **`adhd`**: Strict ADHD-shaped replies (built in; you can start the fuller `i-have-adhd` skill yourself) — leads with one next action, numbered steps, turn state, specific time estimates, capped lists.
 - **`caveman`**: Ultra-terse low-token replies (loads `caveman` if installed) — zero filler, all technical facts verbatim.
 - **`standard`**: Clear, conventional prose.
 

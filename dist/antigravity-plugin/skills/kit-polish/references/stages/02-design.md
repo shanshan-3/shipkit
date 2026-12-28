@@ -62,7 +62,7 @@ Create `docs/02-design/` from `templates/02-design/`:
 When invoked during Stage 03 (`Build & Iterate`), do NOT rewrite the spec or add features. Instead:
 
 1. Inspect the built screens against `design-system.md` and `ux-spec.md`.
-2. Load `impeccable` if installed, plus at most 2 that match the problem: `break-ui` (extreme data), `emil-design-eng` (interaction feel), `improve-animations` or `find-animation-opportunities` (motion), `antislop-ui` (generic look), `humanizer` (copy).
+2. Load `impeccable` if installed, for small refinements only: use `docs/02-design/` instead of its `PRODUCT.md` and `DESIGN.md`, skip its `init`, and ask the user before running its launcher, which downloads a program on first use. Add at most 2 that match the problem: `break-ui` (extreme data; remove its demo-data toggle before committing), `emil-design-eng` (interaction feel), `improve-animations` or `find-animation-opportunities` (motion), `antislop-ui` (generic look), `humanizer` (copy).
 3. Fix spacing inconsistencies, weak visual hierarchy, generic AI copy, missing loading/empty/error states, mobile overflow, sticky hover bugs, and awkward transitions.
 4. Update `design-system.md` / `ux-spec.md` only if an intentional design decision changed (and log it in `docs/DECISIONS.md`).
 

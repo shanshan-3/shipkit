@@ -21,7 +21,7 @@ Lightweight built-in style with zero extra skill overhead:
 
 ### `adhd`
 
-Strict ADHD-shaped pacing (loads installed **`i-have-adhd`** skill when present):
+Strict ADHD-shaped pacing, built in. For the fuller version, start the **`i-have-adhd`** skill yourself; it is manual-only, so the agent cannot load it:
 
 - Lead every reply with **one concrete next action** (command, path, or step), not preamble.
 - Number bounded multi-step tasks, restate `Step N of M` across turns, and give specific time estimates.

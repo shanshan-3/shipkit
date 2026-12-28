@@ -22,8 +22,8 @@ Ask these setup decisions **one question at a time** (lead with a recommended de
 1. **Mode:** `full` *(recommended for web apps, mobile apps, fullstack)* or `lite` *(landing pages, portfolios, quick sites)*.
 2. **Project type:** `web-app`, `website`, `mobile-app`, `fullstack`, or `other`.
 3. **Active tracks:** `web`, `mobile` (Expo/RN), `figma`, `backend` (API/Postgres/Supabase).
-4. **Task tracker:** `local` (`docs/01-spec/tickets.md`, recommended) or `github` (GitHub Issues via `to-tickets` / `wayfinder`).
-5. **Chat style:** pick **one** — `focus` *(light built-in default)*, `adhd` *(loads `i-have-adhd` for action-first numbered pacing)*, `caveman` *(loads `caveman` for ultra-low-token terse replies)*, or `standard`.
+4. **Task tracker:** `local` (`docs/01-spec/tickets.md`, recommended) or `github` (GitHub Issues).
+5. **Chat style:** pick **one** — `focus` *(light built-in default)*, `adhd` *(built-in action-first numbered pacing; the user can start the fuller `i-have-adhd` skill by name)*, `caveman` *(loads `caveman` for ultra-low-token terse replies)*, or `standard`.
 
 After confirmation:
 1. Create `.shipkit/state.json` from `references/templates/root/state.json` with the chosen settings. Set `baseCommit` to the current HEAD SHA, or to git's empty tree `4b825dc642cb6eb9a060e54bf8d69288fbee4904` if there are no commits yet. If the folder is not a git repository, offer to run `git init`; Stage 04 reviews commits.

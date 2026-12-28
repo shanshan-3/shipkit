@@ -33,8 +33,9 @@ GATES_REF = "GATES.md"  # built from stages/, not a source file
 COMMON_START = """## Before you start
 
 1. Read `.shipkit/state.json` and `docs/DECISIONS.md` (if present). State the current stage in one line.
-2. Follow `chatStyle` from `.shipkit/state.json` (`focus` default, `adhd` -> load `i-have-adhd` if installed, `caveman` -> load `caveman` if installed, or `standard`). Written docs in `docs/` are always complete and formal.
+2. Follow `chatStyle` from `.shipkit/state.json` (`focus` default, `adhd` -> lead with one next action, number the steps, restate `Step N of M`, give time estimates, and cap lists at 5, `caveman` -> load `caveman` if installed, or `standard`). Written docs in `docs/` are always complete and formal.
 3. **Load few skills.** Every skill costs context. If skills are recommended below, load the installed **Start with** picks, then add from **Add only when needed** only if this task clearly calls for it: at most 3 in total (a `chatStyle` skill does not count). Go past 3 only for a concrete problem or when the user asks. Choose by name; do not open skills to compare them. With none installed, the procedure is complete on its own.
+4. **ShipKit wins over skills.** Use a skill for its know-how. Where it conflicts with ShipKit, follow ShipKit: one question at a time, documents at ShipKit's `docs/` paths, ShipKit's commit and approval rules, and verifiers that never edit code. Skip a skill's own setup, mode questions, trackers, and verdicts, and ask before one downloads or installs anything. Skills under **Suggest only** are manual: never load them. Suggest one once if it would really help (the user starts it by name), then continue without it.
 """
 
 COMMON_RULES = """## Rules
@@ -77,8 +78,8 @@ Ask these setup decisions **one question at a time** (lead with a recommended de
 1. **Mode:** `full` *(recommended for web apps, mobile apps, fullstack)* or `lite` *(landing pages, portfolios, quick sites)*.
 2. **Project type:** `web-app`, `website`, `mobile-app`, `fullstack`, or `other`.
 3. **Active tracks:** `web`, `mobile` (Expo/RN), `figma`, `backend` (API/Postgres/Supabase).
-4. **Task tracker:** `local` (`docs/01-spec/tickets.md`, recommended) or `github` (GitHub Issues via `to-tickets` / `wayfinder`).
-5. **Chat style:** pick **one** — `focus` *(light built-in default)*, `adhd` *(loads `i-have-adhd` for action-first numbered pacing)*, `caveman` *(loads `caveman` for ultra-low-token terse replies)*, or `standard`.
+4. **Task tracker:** `local` (`docs/01-spec/tickets.md`, recommended) or `github` (GitHub Issues).
+5. **Chat style:** pick **one** — `focus` *(light built-in default)*, `adhd` *(built-in action-first numbered pacing; the user can start the fuller `i-have-adhd` skill by name)*, `caveman` *(loads `caveman` for ultra-low-token terse replies)*, or `standard`.
 
 After confirmation:
 1. Create `.shipkit/state.json` from `references/templates/root/state.json` with the chosen settings. Set `baseCommit` to the current HEAD SHA, or to git's empty tree `4b825dc642cb6eb9a060e54bf8d69288fbee4904` if there are no commits yet. If the folder is not a git repository, offer to run `git init`; Stage 04 reviews commits.
@@ -142,7 +143,7 @@ After confirmation:
         "body": """## Recommended skills (load if installed)
 
 - **Start with:** `research`
-- **Add only when needed:** `wayfinder` (scope spans several sessions), `grill-with-docs` (the user wants to be interviewed on the findings)
+- **Suggest only:** `wayfinder` (scope spans several sessions), `grill-with-docs` (the user wants to be interviewed on the findings)
 
 ## Research Modes (choose based on the request)
 
@@ -184,8 +185,9 @@ Dispatch `kit-researcher` by name when your tool has it; it carries its own inst
         ),
         "body": """## Recommended skills (load if installed)
 
-- **Start with:** `grilling` (interview)
-- **Add only when needed:** `to-tickets` (GitHub Issues tracker), `wayfinder` (scope spans several sessions), `research` (unknown facts), `domain-modeling` or `codebase-design` (complex domain or modules), `api-design-principles` (new API), `supabase-postgres-best-practices` (new schema), `prototype` or `html-wireframe` (the idea is hard to judge in words), `grill-me`, `grill-with-docs`, `to-spec`
+- **Start with:** `grilling` (interview). It asks questions in rounds; ask them one at a time instead.
+- **Add only when needed:** `research` (unknown facts), `domain-modeling` or `codebase-design` (complex domain or modules), `api-design-principles` (new API), `supabase-postgres-best-practices` (new schema), `prototype` or `html-wireframe` (the idea is hard to judge in words)
+- **Suggest only:** `wayfinder` (scope spans several sessions), `to-tickets` (GitHub Issues tracker), `grill-me`, `grill-with-docs`
 
 ## Procedure
 
@@ -261,8 +263,9 @@ Dispatch `kit-researcher` by name when your tool has it; it carries its own inst
         ),
         "body": """## Recommended skills (load if installed)
 
-- **Start with:** `ponytail` (lean code), `tdd` (when the slice has logic to test)
-- **Add only when needed:** the one that matches this ticket: `supabase-postgres-best-practices` (schema or queries), `react-native-best-practices` (React Native), `mobile-native` (phone web UI), `figma-design-to-code` (Figma frame), `diagnosing-bugs` or `triage` (`fix & refine` loop), `setup-pre-commit` or `setup-ts-deep-modules` (project scaffolding), `implement-spec`, `implement`, `karpathy-guidelines`, `antislop-code`
+- **Start with:** `ponytail` (lean code), `tdd` (when the slice has logic to test). Take its test boundaries from the ticket's acceptance checks; ask only if the ticket leaves them unclear.
+- **Add only when needed:** the one that matches this ticket: `supabase-postgres-best-practices` (schema or queries), `react-native-best-practices` (React Native), `mobile-native` (phone web UI), `figma-design-to-code` (Figma frame), `diagnosing-bugs` (`fix & refine` loop), `setup-pre-commit` (project scaffolding), `karpathy-guidelines`, `antislop-code`
+- **Suggest only:** `triage` (sorting GitHub Issues), `setup-ts-deep-modules` (TypeScript scaffolding)
 
 ## Procedure
 
@@ -301,13 +304,13 @@ Dispatch `kit-researcher` by name when your tool has it; it carries its own inst
         ),
         "body": """## Recommended skills (load if installed)
 
-- **Start with:** `impeccable`
-- **Add only when needed:** `break-ui` (long, missing, or extreme data), `emil-design-eng` (interaction feel), `improve-animations`, `find-animation-opportunities`, or `animate-expo` (motion), `mobile-native` (phone web), `humanizer` (copy), `apple-design`, or one of `antislop-ui`, `antislop-layoutmobile`, `antislop-human`, `antislop-copywriting`. The `antislop-*` skills also pull in the large `antislop` core, so pick them only when that is the exact problem.
+- **Start with:** `impeccable`, for small refinements only. Use `docs/02-design/` instead of its `PRODUCT.md` and `DESIGN.md`, and skip its `init`. Its launcher downloads a program on first use: ask the user before running it, or use only its written guidance.
+- **Add only when needed:** `break-ui` (long, missing, or extreme data; remove its demo-data toggle before committing), `emil-design-eng` (interaction feel), `improve-animations`, `find-animation-opportunities`, or `animate-expo` (motion), `mobile-native` (phone web), `humanizer` (copy), `apple-design`, or one of `antislop-ui`, `antislop-layoutmobile`, `antislop-human`, `antislop-copywriting`. The `antislop-*` skills also pull in the large `antislop` core, so pick them only when that is the exact problem.
 
 ## Procedure
 
 1. Read `docs/02-design/design-system.md`, `docs/02-design/ux-spec.md`, and `references/stages/02-design.md` (section: The `polish UI` feedback loop).
-2. Inspect the target UI screens/components (or dispatch `kit-design-engineer` in polish mode).
+2. Inspect the target UI screens/components (or dispatch `kit-design-engineer` in polish mode, telling it whether the user approved the `impeccable` download).
 3. Fix spacing rhythm, typography hierarchy, generic AI copy, missing loading/empty/error/focus states, 360px mobile overflow, touch target sizing (`>= 44px`), sticky hover bugs, and motion feel.
 4. **Do NOT add unrequested features or change functional scope.**
 5. Run typecheck/lint/build checks and record any intentional design-token update in `docs/02-design/design-system.md` and `docs/DECISIONS.md`.
@@ -373,7 +376,8 @@ The verifiers load their own skills. **Load none in this session**; it only disp
         "body": """## Recommended skills (load if installed)
 
 - **Start with:** none; the procedure is enough for most releases
-- **Add only when needed:** `readme-gen` (README needs real rewriting), `wizard` (human-only deploy steps), `humanizer` (long public release notes), `handoff`, `retro`
+- **Add only when needed:** `readme-gen` (README needs real rewriting), `wizard` (human-only deploy steps), `humanizer` (long public release notes)
+- **Suggest only:** `handoff`, `retro`
 
 ## Procedure
 

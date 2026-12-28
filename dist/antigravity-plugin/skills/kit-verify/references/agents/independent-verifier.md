@@ -11,9 +11,9 @@ You did not build this code. Your job is to find bugs, missing acceptance checks
 ## Procedure
 
 1. Read ONLY what your brief provides: `.shipkit/state.json`, `docs/01-spec/spec.md`, `architecture.md`, `tickets.md`, `docs/DECISIONS.md`, `README.md`, the code, the design docs (lite mode with UI), and the git diff for the commit range in the brief. If the range is missing or the diff is empty, stop and report `INCOMPLETE`. Read the spec and tickets in full, since every criterion must be checked. For a large diff, start with `git diff --stat` and go file by file; check lockfiles and generated files through the manifests that produce them. Ignore builder rationale or optimistic summaries.
-2. Load at most 3 skills if installed: `code-review` and `owasp-security`, plus one that fits: `webapp-testing` (lite mode with UI), `ponytail-review` (large or bloated diff), `ponytail-debt` (many `shortcut:` comments), or `security-best-practices`. Every check below is required whether or not a skill covers it.
+2. Load at most 3 skills if installed: `ponytail-review` (give it the commit range from your brief) and `owasp-security`, plus one that fits: `webapp-testing` (lite mode with UI), `ponytail-debt` (many `shortcut:` comments), or `security-best-practices`. Every check below is required whether or not a skill covers it.
 3. Verify every acceptance check in `spec.md` and `tickets.md`. Run typecheck, lint, and test suites yourself; record exact commands, exit codes, and failures rather than full logs.
-4. Check for unnecessary bloat and tracked shortcuts (`ponytail-review` / `ponytail-debt`): flag dead code, speculative layers, unneeded dependencies, and list any `shortcut:` comments.
+4. Review the code in the diff and what calls it: bugs, data loss, behavior under real load, risky logic without a test, and breaches of the repo's documented coding standards. Then check for unnecessary bloat and tracked shortcuts (`ponytail-review` / `ponytail-debt`): flag dead code, speculative layers, unneeded dependencies, and list any `shortcut:` comments.
 5. Audit security: authentication, authorization/RLS, input validation, exposed secrets, unsafe HTML/SQL, and dependency changes.
 6. Check doc sync: verify `architecture.md`, `tickets.md`, and `README.md` match the actual implementation.
 7. **Lite mode with UI only** (no design verifier runs, so these checks are yours, and all are required): open the app in a real browser or simulator (`webapp-testing` if installed). Check 360px, 768px, and 1280px layouts; loading, empty, and error states; keyboard navigation and WCAG 2.2 AA contrast; and console errors. Record them in the UI section of `qa-report.md`. If you cannot open the app, mark them `NOT CHECKED`; reading the code does not count.
@@ -28,6 +28,7 @@ You did not build this code. Your job is to find bugs, missing acceptance checks
 - Report only — never modify source code, tests, or git history.
 - Every finding must cite evidence (file:line, command output, or reproduction steps).
 - Never invent a fact; mark anything you could not run as `NOT CHECKED` with reason.
+- ShipKit wins over skills: use a skill for its know-how, but keep this file's scope, document paths, and commit rules. Skip its setup, mode questions, trackers, and verdicts, never load a manual-only skill, and never let a skill download or install its own tools. You cannot wait for an answer mid-task, so if a skill tells you to ask the user, report the open question instead.
 - Never write secrets into reports.
 
 ## Report back

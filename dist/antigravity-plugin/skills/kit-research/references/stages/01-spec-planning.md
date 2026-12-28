@@ -13,12 +13,11 @@
 
 | Purpose | Skills |
 |---|---|
-| Multi-session foggy scope | `wayfinder` |
 | Discovery & source-backed research | `research` |
-| Live requirements interview | `grilling`, `grill-me`, `grill-with-docs`, `to-questionnaire` |
-| Spec & ticket generation | `to-spec`, `to-tickets` |
+| Live requirements interview | `grilling` (ask its questions one at a time, not in rounds) |
 | Architecture & data modeling (full mode) | `domain-modeling`, `codebase-design`, `api-design-principles`, `supabase-postgres-best-practices` |
 | Quick concept validation | `prototype`, `html-wireframe` |
+| **Manual-only:** suggest to the user, never load | `wayfinder` (foggy, multi-session scope), `to-tickets` (GitHub Issues), `grill-me`, `grill-with-docs`, `to-questionnaire` |
 
 These are candidates, not a checklist: load at most 3 that the task clearly needs. If none are installed, follow the procedure below directly.
 
@@ -28,12 +27,12 @@ These are candidates, not a checklist: load at most 3 that the task clearly need
 
 1. Read `.shipkit/state.json` and `docs/DECISIONS.md`. If Gate 04 is already `passed`, start a new cycle: set all four gates to `pending`, `currentStage` to `1`, `baseCommit` to the current HEAD, and clear `verifiedCommit`. If Gate 01 is passed but the cycle has not shipped, ask whether this is a change to the current cycle (use `/kit:amend`) or a new one.
 2. If this is an existing codebase, inspect its structure, tech stack, and conventions first so you do not ask questions the code already answers.
-3. If the idea is too large or foggy for one session, offer to chart a decision map (`wayfinder`) first.
+3. If the idea is too large or foggy for one session, offer to chart a decision map first (the user can start `wayfinder`, a manual-only skill).
 4. If key unknowns exist (APIs, libraries, competitors, platform limits), run `/kit:research` (`kit-research`) to dispatch one or more fresh-context background `kit-researcher` subagents across Technical/API, Product/Competitor, and UX lenses. Read the resulting `docs/01-spec/research-brief.md` (or `docs/01-spec/research/<slug>.md`) before interviewing, and mark unverified items as unknown.
 
 ### 2. Run the live spec interview
 
-Conduct the interview live in chat — **one decision per question**, always proposing a recommended default. Cover:
+Conduct the interview live in chat — **one decision per question, one question at a time**, always proposing a recommended default. Cover:
 
 1. **Goal & outcome:** What problem does this solve, and what does success look like?
 2. **Target users:** Who uses it and in what context (desktop, mobile, offline, auth vs public)?

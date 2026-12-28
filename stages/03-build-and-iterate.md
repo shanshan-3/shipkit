@@ -16,11 +16,12 @@ Candidates, not a checklist: load at most 3 in total, counting stage and track s
 
 | Purpose | Skills |
 |---|---|
-| Core implementation & lean code | `implement-spec`, `implement`, `tdd`, `karpathy-guidelines`, `ponytail`, `antislop-code`, `setup-pre-commit` |
-| Deep modules & TypeScript testing | `setup-ts-deep-modules`, `improve-codebase-architecture`, `migrate-to-shoehorn` |
+| Core implementation & lean code | `tdd`, `karpathy-guidelines`, `ponytail`, `antislop-code`, `setup-pre-commit` |
+| TypeScript testing | `migrate-to-shoehorn` |
 | Stack-specific build quality | `react-native-best-practices`, `mobile-native`, `supabase-postgres-best-practices` |
-| Bug diagnosis (`fix & refine` loop) | `diagnosing-bugs`, `triage` |
+| Bug diagnosis (`fix & refine` loop) | `diagnosing-bugs` |
 | UI refinement (`polish UI` loop) | `impeccable`, `emil-design-eng`, `break-ui`, `find-animation-opportunities`, `improve-animations`, `antislop-ui`, `humanizer` |
+| **Manual-only:** suggest to the user, never load | `triage` (sorting GitHub Issues), `setup-ts-deep-modules`, `improve-codebase-architecture` |
 
 ## Procedure
 
@@ -37,7 +38,7 @@ Candidates, not a checklist: load at most 3 in total, counting stage and track s
    - **Reuse before writing:** use existing repo helpers, then standard library/platform features, before adding a dependency.
    - **Smallest complete diff:** touch only files required by the current ticket; no unrelated refactors.
    - **Mark deferrals explicitly:** if taking a deliberate shortcut, leave a `shortcut:` comment naming its ceiling and upgrade trigger so Stage 04 (`ponytail-debt`) surfaces it.
-2. Write unit/integration tests alongside the implementation (`tdd` for business logic, state machines, APIs, and bug fixes).
+2. Write unit/integration tests alongside the implementation (`tdd` for business logic, state machines, APIs, and bug fixes). Take test boundaries from the ticket's acceptance checks. If the ticket leaves them unclear, ask the user; a subagent reports the question back instead of waiting.
 3. For interface work:
    - Use tokens from `docs/02-design/design-system.md` (no scattered magic values).
    - Implement **loading, empty, error, focus, and disabled** states from `ux-spec.md` on the first pass.
