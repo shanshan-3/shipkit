@@ -27,8 +27,14 @@ FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
 BANNED_PATTERNS = [
     (re.compile(r"C:\\Users\\", re.I), "Windows local user path"),
     (re.compile(r"/Users/[A-Za-z0-9._-]+/"), "macOS local user path"),
-    (re.compile(r"ghp_[A-Za-z0-9]{20,}"), "GitHub personal access token"),
+    (re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"), "GitHub token"),
+    (re.compile(r"github_pat_[A-Za-z0-9_]{20,}"), "GitHub fine-grained access token"),
     (re.compile(r"sk-[A-Za-z0-9]{20,}"), "API secret key"),
+    (
+        re.compile(r"\bsk-(?:ant|proj|svcacct|admin)-[A-Za-z0-9_-]{20,}"),
+        "API secret key",
+    ),
+    (re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"), "AWS access key ID"),
 ]
 
 
