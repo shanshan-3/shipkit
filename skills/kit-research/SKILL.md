@@ -7,7 +7,7 @@ description: "Run ShipKit research using fresh-context background kit-researcher
 
 ## Before you start
 
-1. Read `.shipkit/state.json` and `docs/DECISIONS.md` (if present). State the current stage in one line.
+1. Read `.shipkit/state.json`. If it does not exist, ShipKit is not set up in this project: say so and offer to run `kit-setup` first (only `kit-research` can go on without it). Never create the file yourself. If it cannot be read, stop and ask. Then read `docs/DECISIONS.md` (if present) and state the current stage in one line.
 2. Follow `chatStyle` from `.shipkit/state.json` (`focus` default, `adhd` -> lead with one next action, number the steps, restate `Step N of M`, give time estimates, and cap lists at 5, `caveman` -> load `caveman` if installed, or `standard`). Written docs in `docs/` are always complete and formal.
 3. **Load few skills.** Every skill costs context. If skills are recommended below, load the installed **Start with** picks, then add from **Add only when needed** only if this task clearly calls for it: at most 3 in total (a `chatStyle` skill does not count). Go past 3 only for a concrete problem or when the user asks. Choose by name; do not open skills to compare them. With none installed, the procedure is complete on its own.
 4. **ShipKit wins over skills.** Use a skill for its know-how. Where it conflicts with ShipKit, follow ShipKit: one question at a time, documents at ShipKit's `docs/` paths, ShipKit's commit and approval rules, and verifiers that never edit code. Skip a skill's own setup, mode questions, trackers, and verdicts, and ask before one downloads or installs anything. Skills under **Suggest only** are manual: never load them. Suggest one once if it would really help (the user starts it by name), then continue without it.
@@ -26,8 +26,8 @@ Dispatch `kit-researcher` by name when your tool has it; it carries its own inst
    - Write a single clean Markdown note to `docs/01-spec/research/<slug>.md` (or match the repo's existing research folder convention).
 2. **Multi-angle discovery research** *(new project, feature area, or market/feasibility check)*:
    - Break the topic into 2–4 focused questions across the relevant lenses (**Technical & API**, **Product & Competitors**, **UX & Platform**).
-   - Dispatch parallel fresh-context `kit-researcher` background subagents (one question/lens per subagent using brief 0 of `references/templates/root/SUBAGENT-BRIEFS.md`).
-   - Synthesize results into `docs/01-spec/research-brief.md` (and `docs/01-spec/competitors.md` when comparing alternatives in full mode).
+   - Dispatch parallel fresh-context `kit-researcher` background subagents (one question/lens per subagent using brief 0 of `references/templates/root/SUBAGENT-BRIEFS.md`). Give each one its own file, `docs/01-spec/research/<slug>.md`, so they cannot overwrite each other.
+   - When all are done, combine their notes in this session into `docs/01-spec/research-brief.md` (and `docs/01-spec/competitors.md` when comparing alternatives in full mode).
 
 ## Evidence Contract
 

@@ -4,7 +4,8 @@
 Checks:
   1. Generated artifacts (skills/, commands/, dist/) are fresh.
   2. All JSON manifests parse cleanly.
-  3. All SKILL.md and agent definition files have valid frontmatter (name, description).
+  3. All SKILL.md and agent definition files have valid frontmatter (name, description),
+     and every agent may load skills.
   4. All relative Markdown links resolve to existing files.
   5. No machine-specific local home paths or secrets leak into repository files.
   6. The kit version is the same in every manifest.
@@ -25,8 +26,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 MD_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
+# Strict YAML parsers reject or cut short an unquoted value that contains ": " or " #".
+NEEDS_QUOTES = re.compile(r"""^[\w-]+: +(?!["'\[{>|]).*(?:: | #)""", re.M)
 BANNED_PATTERNS = [
-    (re.compile(r"C:\\Users\\", re.I), "Windows local user path"),
+    (re.compile(r"\bC:[\\/]+Users[\\/]", re.I), "Windows local user path"),
     (re.compile(r"/Users/[A-Za-z0-9._-]+/"), "macOS local user path"),
     (re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"), "GitHub token"),
     (re.compile(r"github_pat_[A-Za-z0-9_]{20,}"), "GitHub fine-grained access token"),
@@ -127,6 +130,14 @@ def check_frontmatter(errors: list[str]) -> None:
                 errors.append(
                     f"Missing '{key}' in frontmatter: {path.relative_to(ROOT)}"
                 )
+        if NEEDS_QUOTES.search(fm):
+            errors.append(
+                f"Frontmatter value with ': ' or ' #' needs quotes: {path.relative_to(ROOT)}"
+            )
+        if path in agent_files and not re.search(r"^tools:.*\bSkill\b", fm, re.M):
+            errors.append(
+                f"Without 'Skill' in tools, this agent cannot load skills: {path.relative_to(ROOT)}"
+            )
         if path in skill_files:
             desc_match = re.search(r'^description:\s*"(.*)"$', fm, re.M)
             if desc_match:

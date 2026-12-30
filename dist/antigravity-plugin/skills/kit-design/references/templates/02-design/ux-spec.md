@@ -7,8 +7,8 @@
 
 | Viewport | Width | Navigation Pattern | Layout Grid |
 |---|---|---|---|
-| Mobile | `360px–639px` | `<bottom tabs / top bar + drawer>` | Single column, `16px` gutter |
-| Tablet | `768px–1023px` | `<compact top nav / collapsible rail>` | 2-column where appropriate |
+| Mobile | `360px–767px` | `<bottom tabs / top bar + drawer>` | Single column, `16px` gutter |
+| Tablet | `768px–1279px` | `<compact top nav / collapsible rail>` | 2-column where appropriate |
 | Desktop | `1280px+` | `<top nav / persistent sidebar>` | Multi-column, max content width |
 
 **Native app:** replace these rows with the device sizes from the mobile track (small phone, large phone, and tablet only if supported). Stage 04 tests exactly the sizes listed here.

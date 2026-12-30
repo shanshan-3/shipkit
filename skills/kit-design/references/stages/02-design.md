@@ -27,6 +27,8 @@ Candidates, not a checklist: load at most 3 in total, counting stage and track s
 
 ### 1. Check whether Stage 02 applies
 
+If Gate 04 is `passed`, that cycle has shipped: start a new one with `/kit:spec`. If Gate 02 is already `passed` or `waived`, use `/kit:amend` for the change instead, because it also updates the tickets and reopens the later gates.
+
 If the project has no user interface (e.g., pure backend API or CLI library), ask the user whether to waive Gate 02 or use it briefly to specify CLI/API ergonomics.
 
 ### 2. Run the live design interview
@@ -61,7 +63,7 @@ Create `docs/02-design/` from `templates/02-design/`:
 
 When invoked during Stage 03 (`Build & Iterate`), do NOT rewrite the spec or add features. Instead:
 
-1. Inspect the built screens against `design-system.md` and `ux-spec.md`.
+1. Confirm Gates 01 and 02 are `passed` or `waived`; if not, stop and name the missing gate. Then inspect the built screens against `design-system.md` and `ux-spec.md`.
 2. Load `impeccable` if installed, for small refinements only: use `docs/02-design/` instead of its `PRODUCT.md` and `DESIGN.md`, skip its `init`, and ask the user before running its launcher, which downloads a program on first use. Add at most 2 that match the problem: `break-ui` (extreme data; remove its demo-data toggle before committing), `emil-design-eng` (interaction feel), `improve-animations` or `find-animation-opportunities` (motion), `antislop-ui` (generic look), `humanizer` (copy).
 3. Fix spacing inconsistencies, weak visual hierarchy, generic AI copy, missing loading/empty/error states, mobile overflow, sticky hover bugs, and awkward transitions.
 4. Update `design-system.md` / `ux-spec.md` only if an intentional design decision changed (and log it in `docs/DECISIONS.md`).

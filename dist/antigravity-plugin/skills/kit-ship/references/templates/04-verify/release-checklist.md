@@ -26,4 +26,4 @@
 
 - [ ] Live site/app loads cleanly on desktop and mobile.
 - [ ] Core user flow works end-to-end with zero console/server errors.
-- [ ] If the smoke test failed: Gate 04 set to `failed` and the rollback procedure followed.
+- [ ] If publishing or the smoke test failed: Gate 04 set to `failed`, the rollback procedure followed, and a ticket added if the cause is in the code.

@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "ShipKit: 4-stage gated AI engineering workflow kit with independent verification and multi-tool support.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {

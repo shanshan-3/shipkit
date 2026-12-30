@@ -12,7 +12,7 @@ Stage 01 passes only when ALL of the following are true:
 - [ ] Key decisions are recorded in `docs/DECISIONS.md`.
 - [ ] The user explicitly approves the spec (or waives Gate 01).
 
-Record `"1": "passed"` (or `"waived"`) and advance `"currentStage": 2` in `.shipkit/state.json`.
+Record `"1": "passed"` (or `"waived"`) and advance `"currentStage"` to `2` in `.shipkit/state.json` (or to `3` if Gate 02 is still `passed` or `waived` after an amend).
 
 **Lite mode:**
 
@@ -41,6 +41,7 @@ Record `"2": "passed"` (or `"waived"`) and advance `"currentStage": 3` in `.ship
 Stage 03 passes only when ALL of the following are true:
 
 - [ ] All planned tickets for the current sprint/release are implemented and marked `done`.
+- [ ] No blocker from the last QA reports is open: each one is listed under `## Fixed Blockers` in `progress.md` or waived in `docs/DECISIONS.md`.
 - [ ] Typecheck, lint, and automated tests pass with real command output.
 - [ ] The app builds and runs locally without runtime errors (mobile track: one full build, made after all tickets pass, is installed and tested).
 - [ ] Every UI screen implements its loading, empty, and error states.

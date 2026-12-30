@@ -12,7 +12,7 @@ If `.shipkit/state.json` exists, **never recreate or overwrite it**:
 
 1. Show the current settings and ask which ones to change.
 2. Edit only those settings. Leave `gates`, `currentStage`, `currentSprint`, and every commit field exactly as they are. If a field from the template is missing, add it; for `baseCommit`, ask the user for the starting commit.
-3. Append the change to `docs/DECISIONS.md` with the next free ID, run the `.gitignore` step below, and stop. To start a new feature, use `/kit:spec`, not setup.
+3. Append the change to `docs/DECISIONS.md` with the next free ID, run the `.gitignore` step below, commit what changed (including `.gitignore`), and stop. To start a new feature, use `/kit:spec`, not setup.
 
 If `state.json` exists but cannot be read, stop and ask; do not replace it.
 
@@ -32,7 +32,8 @@ After confirmation:
 3. If `docs/DECISIONS.md` does not exist, create it from `references/templates/root/DECISIONS.md` and log the setup decision (`D-001`). If it exists, append the setup decision with the next free ID and leave earlier rows untouched.
 4. Create `progress.md` from `references/templates/root/progress.md` if not present.
 5. If the project does not already have it, offer to add the ShipKit section from `references/templates/root/AGENTS.md` to the project's `AGENTS.md` (or `GEMINI.md`) if the user wants repo-level reminders.
-6. Tell the user the exact next step: run `/kit:spec` (or `kit-spec`) to start Stage 01 Spec Planning.
+6. Commit what setup created or changed, including `.gitignore` and `AGENTS.md` or `GEMINI.md`.
+7. Tell the user the exact next step: run `/kit:spec` (or `kit-spec`) to start Stage 01 Spec Planning.
 
 ## Bundled references
 

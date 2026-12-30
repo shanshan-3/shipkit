@@ -176,7 +176,7 @@ def install_antigravity(
     dry_run: bool, recorded: list[str], include_skills: bool = True
 ) -> None:
     mode = "full plugin" if include_skills else "rules + agents (skills via ~/.agents/skills/)"
-    print(f"Target: antigravity (~/.gemini/config/plugins/shipkit/ — {mode})")
+    print(f"Target: antigravity (~/.gemini/config/plugins/shipkit/, {mode})")
     src = ROOT / "dist" / "antigravity-plugin"
     dest = HOME / ".gemini" / "config" / "plugins" / "shipkit"
     if include_skills:
@@ -199,7 +199,7 @@ def install_antigravity(
 def install_claude(dry_run: bool, recorded: list[str], explicit: bool) -> None:
     claude_dir = HOME / ".claude"
     if not explicit and not claude_dir.exists() and not (HOME / ".claude.json").exists():
-        print("Target: claude (skipped — ~/.claude not detected)")
+        print("Target: claude (skipped: ~/.claude not detected)")
         return
     print("Target: claude (~/.claude/skills/, ~/.claude/commands/kit/ & ~/.claude/agents/)")
     src = ROOT / "dist" / "claude-plugin"
@@ -217,7 +217,7 @@ def install_opencode(
     dry_run: bool, recorded: list[str], explicit: bool, mirror_skills: bool
 ) -> None:
     if not explicit and not OPENCODE_DIR.exists():
-        print("Target: opencode (skipped — ~/.config/opencode not detected)")
+        print("Target: opencode (skipped: ~/.config/opencode not detected)")
         return
     print("Target: opencode (~/.config/opencode/commands/)")
     for cmd_file in sorted((ROOT / "dist" / "opencode" / "commands").glob("kit-*.md")):
@@ -319,6 +319,10 @@ def main() -> int:
         help="Remove previously installed ShipKit files",
     )
     args = parser.parse_args()
+
+    # A path the console cannot show must not stop the installer halfway.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(errors="replace")
 
     if args.uninstall:
         return uninstall(args.dry_run, args.target)

@@ -1,6 +1,6 @@
 ---
 description: "ShipKit Stage 04a: Independent Verification & QA (fresh context, report only)"
-argument-hint: "[sprint or commit range]"
+argument-hint: "[screen, ticket, or commit range]"
 ---
 
 Load the `kit-verify` skill from ShipKit (or `kit:kit-verify`) and follow it exactly.

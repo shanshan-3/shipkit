@@ -33,6 +33,7 @@ REPO_URL = "https://github.com/shanshan-3/shipkit"
 # Antigravity's documented tool names. An unmapped name can hang a subagent there, so unknown tools fail the build.
 ANTIGRAVITY_TOOLS = {
     "Read": ["read_file"],
+    "Skill": ["read_file"],  # a skill is opened by reading its SKILL.md
     "Grep": ["read_file"],
     "Glob": ["read_file"],
     "Edit": ["edit_file"],
@@ -45,7 +46,7 @@ GATES_REF = "GATES.md"  # built from stages/, not a source file
 
 COMMON_START = """## Before you start
 
-1. Read `.shipkit/state.json` and `docs/DECISIONS.md` (if present). State the current stage in one line.
+1. Read `.shipkit/state.json`. If it does not exist, ShipKit is not set up in this project: say so and offer to run `kit-setup` first (only `kit-research` can go on without it). Never create the file yourself. If it cannot be read, stop and ask. Then read `docs/DECISIONS.md` (if present) and state the current stage in one line.
 2. Follow `chatStyle` from `.shipkit/state.json` (`focus` default, `adhd` -> lead with one next action, number the steps, restate `Step N of M`, give time estimates, and cap lists at 5, `caveman` -> load `caveman` if installed, or `standard`). Written docs in `docs/` are always complete and formal.
 3. **Load few skills.** Every skill costs context. If skills are recommended below, load the installed **Start with** picks, then add from **Add only when needed** only if this task clearly calls for it: at most 3 in total (a `chatStyle` skill does not count). Go past 3 only for a concrete problem or when the user asks. Choose by name; do not open skills to compare them. With none installed, the procedure is complete on its own.
 4. **ShipKit wins over skills.** Use a skill for its know-how. Where it conflicts with ShipKit, follow ShipKit: one question at a time, documents at ShipKit's `docs/` paths, ShipKit's commit and approval rules, and verifiers that never edit code. Skip a skill's own setup, mode questions, trackers, and verdicts, and ask before one downloads or installs anything. Skills under **Suggest only** are manual: never load them. Suggest one once if it would really help (the user starts it by name), then continue without it.
@@ -82,7 +83,7 @@ If `.shipkit/state.json` exists, **never recreate or overwrite it**:
 
 1. Show the current settings and ask which ones to change.
 2. Edit only those settings. Leave `gates`, `currentStage`, `currentSprint`, and every commit field exactly as they are. If a field from the template is missing, add it; for `baseCommit`, ask the user for the starting commit.
-3. Append the change to `docs/DECISIONS.md` with the next free ID, run the `.gitignore` step below, and stop. To start a new feature, use `/kit:spec`, not setup.
+3. Append the change to `docs/DECISIONS.md` with the next free ID, run the `.gitignore` step below, commit what changed (including `.gitignore`), and stop. To start a new feature, use `/kit:spec`, not setup.
 
 If `state.json` exists but cannot be read, stop and ask; do not replace it.
 
@@ -102,7 +103,8 @@ After confirmation:
 3. If `docs/DECISIONS.md` does not exist, create it from `references/templates/root/DECISIONS.md` and log the setup decision (`D-001`). If it exists, append the setup decision with the next free ID and leave earlier rows untouched.
 4. Create `progress.md` from `references/templates/root/progress.md` if not present.
 5. If the project does not already have it, offer to add the ShipKit section from `references/templates/root/AGENTS.md` to the project's `AGENTS.md` (or `GEMINI.md`) if the user wants repo-level reminders.
-6. Tell the user the exact next step: run `/kit:spec` (or `kit-spec`) to start Stage 01 Spec Planning.
+6. Commit what setup created or changed, including `.gitignore` and `AGENTS.md` or `GEMINI.md`.
+7. Tell the user the exact next step: run `/kit:spec` (or `kit-spec`) to start Stage 01 Spec Planning.
 """,
         "refs": [
             "WORKFLOW.md",
@@ -169,8 +171,8 @@ Dispatch `kit-researcher` by name when your tool has it; it carries its own inst
    - Write a single clean Markdown note to `docs/01-spec/research/<slug>.md` (or match the repo's existing research folder convention).
 2. **Multi-angle discovery research** *(new project, feature area, or market/feasibility check)*:
    - Break the topic into 2–4 focused questions across the relevant lenses (**Technical & API**, **Product & Competitors**, **UX & Platform**).
-   - Dispatch parallel fresh-context `kit-researcher` background subagents (one question/lens per subagent using brief 0 of `references/templates/root/SUBAGENT-BRIEFS.md`).
-   - Synthesize results into `docs/01-spec/research-brief.md` (and `docs/01-spec/competitors.md` when comparing alternatives in full mode).
+   - Dispatch parallel fresh-context `kit-researcher` background subagents (one question/lens per subagent using brief 0 of `references/templates/root/SUBAGENT-BRIEFS.md`). Give each one its own file, `docs/01-spec/research/<slug>.md`, so they cannot overwrite each other.
+   - When all are done, combine their notes in this session into `docs/01-spec/research-brief.md` (and `docs/01-spec/competitors.md` when comparing alternatives in full mode).
 
 ## Evidence Contract
 
@@ -208,13 +210,13 @@ Dispatch `kit-researcher` by name when your tool has it; it carries its own inst
 
 1. Read `references/stages/01-spec-planning.md` (in lite mode, apply its "Lite mode differences") plus any active track files.
 2. Check the cycle in `.shipkit/state.json`:
-   - Gate 04 already `passed`: start a new cycle. First move the finished cycle's `spec.md`, `tickets.md`, and everything in `docs/04-verify/` to `docs/archive/sprint-<currentSprint>/` (use the next free number if it is blank), and clear `## Fixed Blockers` in `progress.md`. Architecture, design docs, `DECISIONS.md`, and `CHANGELOG.md` stay and get updated. Continue ticket and acceptance criteria numbers from the last cycle; never reuse an ID. Then set all four gates to `pending`, `currentStage` to `1`, `baseCommit` to the current HEAD, and clear `verifiedCommit` and `currentSprint` (`/kit:build` sets the next sprint number).
+   - Gate 04 already `passed`: start a new cycle. First move the finished cycle's `spec.md`, `tickets.md`, and everything in `docs/04-verify/` to `docs/archive/sprint-<currentSprint>/` (use the next free number if it is blank), and clear `## Fixed Blockers` in `progress.md`. Architecture, design docs, `DECISIONS.md`, and `CHANGELOG.md` stay and get updated. Continue ticket and acceptance criteria numbers from the last cycle; never reuse an ID. Then set all four gates to `pending` and `currentStage` to `1`. Set `baseCommit` to `verifiedCommit`, so code changed by hand since that review gets checked too (if it is blank, use the current HEAD). Then clear `verifiedCommit` and `currentSprint` (`/kit:build` sets the next sprint number).
    - Gate 01 passed but not shipped yet: recommend `/kit:amend`, or finishing the current cycle first. If the user still wants a new cycle, reset the gates the same way but **keep `baseCommit`**, so unshipped code still gets reviewed. Do not archive: keep every ticket already built, with its acceptance criteria, in the new spec and tickets, and ask which unbuilt ones to keep.
 3. Inspect the workspace if brownfield so you never ask what the codebase already answers.
 4. Run a live spec interview (**one decision per question**, leading with a recommended option): goal, target users, MVP scope, explicit non-goals, constraints, and technical boundaries.
 5. Confirm the bulleted summary with the user before creating files.
 6. Write `docs/01-spec/spec.md`, `docs/01-spec/architecture.md` (full mode / non-trivial), and `docs/01-spec/tickets.md` (or sync GitHub Issues if `tracker: "github"`; lite mode may use a `## Tickets` table in `spec.md` instead). Append decisions to `docs/DECISIONS.md`. For GitHub, ask before creating the issues, give each one its dependencies and acceptance checks, and list their numbers under `## Tickets` in `spec.md`. You may hand this step to `kit-spec-writer` with the confirmed summary; it cannot interview the user.
-7. **Gate 01:** Present the spec summary and pause for explicit user approval. Do not write production code until Gate 01 passes or is waived. Update `.shipkit/state.json` (`"1": "passed"`, `"currentStage": 2`).
+7. **Gate 01:** Present the spec summary and pause for explicit user approval. Do not write production code until Gate 01 passes or is waived. Update `.shipkit/state.json` (`"1": "passed"`, and `"currentStage": 2`, or `3` if Gate 02 is still `passed` or `waived` after an amend).
 """,
         "refs": [
             "WORKFLOW.md",
@@ -249,7 +251,7 @@ Dispatch `kit-researcher` by name when your tool has it; it carries its own inst
 
 ## Procedure
 
-1. Verify Gate 01 is `passed` or `waived` in `.shipkit/state.json`. Read `docs/01-spec/spec.md` and `references/stages/02-design.md` (plus active track files).
+1. Check `.shipkit/state.json`. Gate 01 must be `passed` or `waived`. If Gate 04 is `passed`, that cycle has shipped: start a new one with `/kit:spec`. If Gate 02 is already `passed` or `waived`, stop and use `/kit:amend` for the change, because it also updates the tickets and reopens the later gates. Then read `docs/01-spec/spec.md` and `references/stages/02-design.md` (plus active track files; in lite mode, apply its "Lite mode differences").
 2. If the project has no UI, ask the user whether to waive Gate 02. If waived, record `"2": "waived"` and `"currentStage": 3`, log it in `docs/DECISIONS.md`, and stop.
 3. Run a live design interview (one decision per question, recommended option first): visual direction, light/dark mode, Figma or UI library source, navigation/layout across desktop and mobile, motion feel, copy tone.
 4. Write `docs/02-design/design-system.md` (WCAG 2.2 AA contrast verified) and `docs/02-design/ux-spec.md` (layout rules for each target size: 360px / 768px / 1280px on the web, or the device sizes in `references/tracks/mobile-expo.md` for a native app; plus explicit default, loading, empty, error, hover, focus, and disabled states).
@@ -286,15 +288,15 @@ Dispatch `kit-researcher` by name when your tool has it; it carries its own inst
 ## Procedure
 
 1. **Check gates first.** Gates 01 and 02 must be `passed` or `waived` in `.shipkit/state.json`; if not, stop and name the command that clears the missing gate. If Gate 04 is already `passed`, that cycle has shipped: start a new one with `/kit:spec`. If `currentSprint` in `.shipkit/state.json` is blank, set it before the first ticket: `01`, or one higher than the last sprint in `progress.md` or `docs/03-build/sprint-logs/`. Put the same number in `progress.md`. One sprint covers every ticket in the current cycle, including blocker fixes and amended tickets.
-2. Read `references/stages/03-build-and-iterate.md`, then only what this ticket needs: its entry in `tickets.md` (or its GitHub Issue, or the `## Tickets` table in `spec.md` when lite mode has no `tickets.md`), the acceptance criteria it covers in `docs/01-spec/spec.md`, the parts of `architecture.md` and `docs/02-design/` it touches, the Stage 03 section of each active track file, and the latest entries in `progress.md`. If the ticket is unclear or conflicts with the spec, read the full spec.
+2. Read `references/stages/03-build-and-iterate.md`, then only what this ticket needs: its entry in `tickets.md` (or its GitHub Issue, or the `## Tickets` table in `spec.md` when lite mode has no `tickets.md`), the acceptance criteria it covers in `docs/01-spec/spec.md`, the parts of `architecture.md` and `docs/02-design/` it touches, the Stage 03 section of each active track file, and the latest entries in `progress.md` (mobile track: also `## App Builds`). If the ticket is unclear or conflicts with the spec, read the full spec.
 3. If the user did not name a ticket and `docs/04-verify/qa-report.md` or `design-qa.md` has open blockers (`fix & refine` loop), diagnose root causes (`diagnosing-bugs`) and resolve blockers first. A blocker is open unless it is listed under `## Fixed Blockers` in `progress.md`, or waived in `docs/DECISIONS.md` for the commit that report reviewed. If the same blocker survives 3 fixes logged in `progress.md`, stop and ask the user whether to try another way, amend, or waive it.
 4. Otherwise pick the ticket: **a ticket the user names goes first**, even over open blockers (tell the user those blockers are still open). If it depends on an unfinished ticket, say so and ask before building it. If the user gives fix notes instead, do that fix. With no input, take the next ticket that is not `done` and whose dependencies are `done`. **If every ticket is `done` and no blocker is open** (for example after `/kit:polish`), run the step 6 checks and go to step 9. Implement one small, reviewable vertical slice (or dispatch `kit-sprint-builder` using only brief 1 of `references/templates/root/SUBAGENT-BRIEFS.md`, which covers tickets and QA fixes; do not read the agent file yourself).
 5. Write tests with the code, implement all loading/empty/error/focus states, and keep diffs tightly scoped.
-6. Run typecheck, lint, automated tests, and a local build/boot check. Fix any failure before pausing. **Mobile track:** follow the build policy in `references/tracks/mobile-expo.md`: make one development build, reuse it to test every ticket, and never build an APK per ticket.
+6. Run typecheck, lint, automated tests, and a local build/boot check. Fix any failure before pausing. **Mobile track:** follow the build policy in `references/tracks/mobile-expo.md`: make one development build, reuse it to test every ticket (reinstall the saved file if the app is missing), and never build an APK per ticket.
 7. Update `progress.md` and `docs/03-build/sprint-logs/sprint-<currentSprint>.md` (full mode). **Mark the ticket `done`** where it is listed (`tickets.md` or `spec.md`) only when its acceptance checks pass, so it lands in the same commit. With GitHub Issues, record it as done in `progress.md` and ask before closing the issue. For a blocker, add its title under `## Fixed Blockers` in `progress.md`; leave the QA reports as written.
 8. Commit the slice locally as one small commit (never push without approval). Stage files by name, never with `git add -A` or `git add .`, and check `git diff --cached --name-only` for `.env` files, keys, or build output before committing. If `.env` is not ignored, fix `.gitignore` first. Stage 04 reviews commits, so uncommitted work would go unverified.
-9. **Gate 03:** When sprint tickets are complete, first set the release version if the project publishes one (a store app, a package, or tagged releases): ask the user for the number if it is not decided, update it in the code (`package.json`, or `app.json` with its Android `versionCode` and iOS `buildNumber`), and commit it. Changing it after verification forces another check. When all checks pass and no code is left uncommitted or untracked (mobile track: now make the one full build and test the whole app in it, unless the recorded one already matches the code), update `.shipkit/state.json` (`"3": "passed"`, `"currentStage": 4`). Never mark Stage 04 as verified here.
-10. **Stop after one ticket** (or one round of blocker fixes). Give a short summary: what changed, check results, commit, and the next ticket. Continue to the next ticket only if the user asked you to keep going or this is `/kit:run`. Remind the user: run `/kit:polish` if UI needs refinement, `/kit:amend` if scope changed, or `/kit:verify` when ready for independent Stage 04 QA.
+9. **Gate 03:** Continue here only when **every ticket is `done` and no blocker is open**; otherwise go to step 10. First set the release version if the project publishes one (a store app, a package, or tagged releases): use the last number logged in `docs/DECISIONS.md` for this cycle if it is not noted as published, otherwise ask the user and log it there. If the code has a different one, update it (`package.json`, or `app.json` with its Android `versionCode` and iOS `buildNumber`) and commit. Changing it after verification forces another check. When all checks pass and no code is left uncommitted or untracked (mobile track: now make the one full build and test the whole app in it, unless the recorded one already matches the code), update `.shipkit/state.json` (`"3": "passed"`, `"currentStage": 4`). Never mark Stage 04 as verified here.
+10. **Stop after one ticket** (or one round of blocker fixes). Give a short summary: what changed, check results, commit, and the next ticket or the blockers still open. Continue to the next ticket only if the user asked you to keep going or this is `/kit:run`. Remind the user: run `/kit:polish` if UI needs refinement, `/kit:amend` if scope changed, or `/kit:verify` when ready for independent Stage 04 QA.
 """,
         "refs": [
             "WORKFLOW.md",
@@ -325,11 +327,11 @@ Dispatch `kit-researcher` by name when your tool has it; it carries its own inst
 
 ## Procedure
 
-1. Read `docs/02-design/design-system.md`, `docs/02-design/ux-spec.md`, and `references/stages/02-design.md` (section: The `polish UI` feedback loop).
+1. Gates 01 and 02 must be `passed` or `waived` in `.shipkit/state.json`; if not, stop and name the command that clears the missing gate. Read `docs/02-design/design-system.md`, `docs/02-design/ux-spec.md` (if present), and `references/stages/02-design.md` (section: The `polish UI` feedback loop). If Gate 02 was waived and there are no design docs, follow the styles already in the code.
 2. Inspect the target UI screens/components (or dispatch `kit-design-engineer` in polish mode, telling it whether the user approved the `impeccable` download).
 3. Fix spacing rhythm, typography hierarchy, generic AI copy, missing loading/empty/error/focus states, overflow at the smallest target size, touch target sizing (`>= 44px`), sticky hover bugs, and motion feel.
 4. **Do NOT add unrequested features or change functional scope.**
-5. Run typecheck, lint, tests, and a boot check. **Mobile track:** check the result in the existing development build and never build an APK for a polish pass (build policy in `references/tracks/mobile-expo.md`). Record any intentional design-token update in `docs/02-design/design-system.md` and `docs/DECISIONS.md`.
+5. Run typecheck, lint, tests, and a boot check. **Mobile track:** check the result in the existing development build (reinstall the saved file if the app is missing) and never build an APK for a polish pass (build policy in `references/tracks/mobile-expo.md`). Record any intentional design-token update in `docs/02-design/design-system.md` and `docs/DECISIONS.md`.
 6. Commit the polish pass locally, staging files by name, never with `git add -A` or `git add .` (never push without approval). If Gate 03 or 04 was already `passed`, the approved code has changed: clear `verifiedCommit`, set `"4": "pending"`, and tell the user to re-run `/kit:verify` before shipping. Mobile track: also set `"3": "pending"` and `"currentStage": 3`, and send the user to `/kit:build` once polishing is finished, so it makes one new full build.
 """,
         "refs": [
@@ -343,7 +345,7 @@ Dispatch `kit-researcher` by name when your tool has it; it carries its own inst
     {
         "cmd": "verify",
         "title": "Stage 04a — Independent Verification",
-        "hint": "[sprint or commit range]",
+        "hint": "[screen, ticket, or commit range]",
         "short_desc": "ShipKit Stage 04a: Independent Verification & QA (fresh context, report only)",
         "description": (
             "Run ShipKit Stage 04a (Independent Verification): dispatch fresh-context kit-independent-verifier "
@@ -364,14 +366,15 @@ The verifiers load their own skills. **Load none in this session**; it only disp
    - Gate 03 must be `passed` or `waived`; if not, stop and route to `/kit:build`.
    - All code must be committed (`git status`); if not, stop and get it committed first.
    - Review `git diff <baseCommit> <HEAD SHA>` (a space, not `..`) and put both SHAs in every brief. If `baseCommit` is blank, use git's empty tree `4b825dc642cb6eb9a060e54bf8d69288fbee4904` so the diff covers every file. If the field is missing or its commit no longer exists, ask the user for the starting commit and record it. An empty diff is never a `PASS`.
+   - If the user asks to check less than that (one screen, one ticket, or a smaller range), it is a **partial check**. Say so in the brief, name exactly what to check, and remove the report path. Give the result in chat. Do not replace the QA reports, set `verifiedCommit`, or change any gate.
 3. **Never self-verify in the builder context.** Dispatch fresh-context subagents (or instruct a clean session / different model family). Dispatch by agent name when your tool has these agents; they already carry their own instructions. Otherwise put the agent file's path in the brief so the fresh context reads it. Either way, do not read agent files in this session.
-   - **`kit-independent-verifier`** (`references/agents/independent-verifier.md`): checks every acceptance criterion, runs tests/lint/build (mobile track: reuses the full build recorded in `progress.md`, so put its path and commit in both briefs), audits security, checks doc sync -> writes `docs/04-verify/qa-report.md`. **In lite mode with UI it also runs the browser checks**, so give it the mode and the local URL.
+   - **`kit-independent-verifier`** (`references/agents/independent-verifier.md`): checks every acceptance criterion, runs tests/lint/build (mobile track: reuses the full build listed under `## App Builds` in `progress.md`, so put its path and commit in both briefs), audits security, checks doc sync -> writes `docs/04-verify/qa-report.md`. **In lite mode with UI it also runs the browser checks**, so give it the mode and the local URL.
    - **`kit-design-verifier`** (`references/agents/design-verifier.md`, full mode with UI): tests in real browser/simulator at every target size, checks loading/empty/error states, WCAG 2.2 AA, Core Web Vitals, `break-ui` worst-case data, and SEO/AEO -> writes `docs/04-verify/design-qa.md` and screenshots.
 4. Confirm `git status` shows no code edits made by the verifiers. Once the new reports are written, clear `## Fixed Blockers` in `progress.md`, because the reports replace it. Then review every verdict:
    - If **any blocker > 0**: list the blockers and recommend fixing them. Unless the user explicitly waives every one, trigger the **`fix & refine`** loop -> set `"4": "failed"`, `"3": "pending"`, `"currentStage": 3`, and clear `verifiedCommit` in `.shipkit/state.json`, summarize blockers, and route back to `/kit:build`.
    - If any verdict is **`INCOMPLETE`** (a required check is `NOT CHECKED`): leave Gate 04 `pending`, list each unchecked item, and either run it or ask the user to waive it. Log waivers in `docs/DECISIONS.md`.
    - **Waivers** come only from the user, one item at a time. Log each item, reason, and reviewed commit in `docs/DECISIONS.md`; leave the report's verdict as written.
-   - If every verdict is **`PASS`**, or every blocker and unchecked item is waived: set `verifiedCommit` to the reviewed HEAD SHA, `"3": "passed"`, `"4": "pending"`, and `"currentStage": 4`, confirm Stage 04a is clear, and tell the user to run `/kit:ship` when ready to release.
+   - If every verdict is **`PASS`**, or every blocker and unchecked item is waived: set `verifiedCommit` to the reviewed HEAD SHA, `"3": "passed"`, `"4": "pending"`, and `"currentStage": 4`, confirm Stage 04a is clear, and tell the user to run `/kit:ship` when ready to release. If Gate 04 was already `passed` and no code changed since the last `verifiedCommit`, leave it `passed`: that release is still good.
 """,
         "refs": [
             "WORKFLOW.md",
@@ -408,14 +411,16 @@ You may hand steps 3 to 5 to `kit-release-shipper`. It cannot ask the user or pu
 
 1. Read `docs/04-verify/qa-report.md` and `docs/04-verify/design-qa.md` (if present). Refuse to ship while any blocker or `NOT CHECKED` required item is neither fixed nor waived in `docs/DECISIONS.md`. If the user waives the rest now, log each item, then set `verifiedCommit` to the reviewed HEAD SHA named in the reports, `"3": "passed"`, `"4": "pending"`, and `"currentStage": 4` before continuing.
 2. **Confirm the PASS is current.** Compare `verifiedCommit` with the working tree (`git diff --name-only <verifiedCommit>` plus untracked files in `git status`). Only `docs/`, `progress.md`, `.shipkit/`, and `README.md` may differ. If `verifiedCommit` is empty or anything else changed, stop and re-run `/kit:verify`.
-3. Run doc sync (`/kit:sync` logic) so `architecture.md`, `tickets.md`, and `README.md` match the final build. If the user decides the code is wrong rather than the doc, stop: set `"3": "pending"` and `"currentStage": 3`, clear `verifiedCommit`, and route to `/kit:build`.
+3. Run doc sync (`/kit:sync` logic) so `architecture.md`, `tickets.md`, and `README.md` match the final build. If the user decides the code is wrong rather than the doc, stop: add a `todo` ticket for the fix, set `"3": "pending"` and `"currentStage": 3`, clear `verifiedCommit`, and route to `/kit:build`.
 4. Update `docs/CHANGELOG.md` and complete `docs/04-verify/release-checklist.md` (env var names, migrations, rollback plan, post-ship smoke test). In lite mode, fill in the short release checklist in `qa-report.md` instead. Add the items marked **Release** in the Stage 04 section of each active track file.
-   - Use the version or target the user gives. If the project publishes the version stored in its code and that one is different, stop: set `"3": "pending"` and `"currentStage": 3`, clear `verifiedCommit`, and route to `/kit:build` to change it. Otherwise the version is only the tag and changelog heading.
+   - Use the version or target the user gives. If the project publishes the version stored in its code and that one is different, stop: log the new version in `docs/DECISIONS.md`, set `"3": "pending"` and `"currentStage": 3`, clear `verifiedCommit`, and route to `/kit:build` to change it. Otherwise the version is only the tag and changelog heading.
 5. Inspect `git status` and `git diff` to ensure clean, small commits with zero secrets or debug artifacts. **Then repeat the step 2 check**, because syncing or release work may have touched code. If it fails, stop and re-run `/kit:verify`.
 6. **Pause for explicit user approval** before pushing to `main`, tagging a release, deploying to production, or submitting to app stores.
 7. **Gate 04:** On approval, update `.shipkit/state.json` (`"4": "passed"`, `"lastSyncCommit": "<sha>"`), commit only the release docs and state, confirm `git diff --name-only <verifiedCommit> HEAD` lists only the files allowed in step 2, then publish that commit.
    - **Mobile store release:** after approval, make the one store build described in `references/tracks/mobile-expo.md` from the verified code, then submit it.
-8. Run the post-ship desktop/mobile smoke test. If it fails, set `"4": "failed"` and follow the rollback plan.
+8. Once the release is live, note its version as published in `docs/DECISIONS.md`, so a later fix gets a new number. Then run the post-ship desktop/mobile smoke test. If publishing or this test fails, set `"4": "failed"`, follow the rollback plan, and find the cause:
+   - **In the code:** also set `"3": "pending"` and `"currentStage": 3`, clear `verifiedCommit`, and add a `todo` ticket with the failed check as its acceptance check. Then route to `/kit:build`.
+   - **Outside the code** (a missing environment variable, a rejected push, an outage): fix it with the user, publish the same commit again, and repeat the test. Set `"4": "passed"` once it passes.
 """,
         "refs": [
             "WORKFLOW.md",
@@ -444,9 +449,9 @@ You may hand steps 3 to 5 to `kit-release-shipper`. It cannot ask the user or pu
 1. If Gate 04 is `passed`, stop: that cycle has shipped, so the change starts a new one with `/kit:spec`. Otherwise clarify what is changing and why (one question if ambiguous).
 2. Append a new dated entry to `docs/DECISIONS.md` (never delete prior rows).
 3. Identify affected documents (`docs/01-spec/spec.md`, `architecture.md`, `tickets.md`, `docs/02-design/design-system.md`, `ux-spec.md`) and update them cleanly.
-4. Add or update tickets in `docs/01-spec/tickets.md` (or GitHub Issues, or the `## Tickets` table in `spec.md` when lite mode has no `tickets.md`) with concrete acceptance checks. **If the change affects a ticket that is already `done`, set it back to `todo`** so `/kit:build` picks it up again. With GitHub Issues, record it as reopened in `progress.md` and ask before reopening the issue.
-5. Reset every gate the change invalidates to `"pending"` in `.shipkit/state.json`. New or changed tickets always reset Gates 03 and 04. Set `currentStage` to the earliest reset gate, clear `verifiedCommit`, and report the updated status.
-6. Name the next command: the one for the earliest reset gate (usually `/kit:build`). `/kit:verify` stays locked until Gate 03 passes again.
+4. Add or update tickets in `docs/01-spec/tickets.md` (or GitHub Issues, or the `## Tickets` table in `spec.md` when lite mode has no `tickets.md`) with concrete acceptance checks. **If the change affects a ticket that is already `done`, set it back to `todo`** so `/kit:build` picks it up again. With GitHub Issues, ask before creating or reopening an issue, add each new number under `## Tickets` in `spec.md` so `/kit:build` and `/kit:verify` include it, and record a reopened one in `progress.md`.
+5. Reset every gate the change invalidates to `"pending"` in `.shipkit/state.json`. New or changed tickets always reset Gates 03 and 04. Set `currentStage` to the earliest gate that is not `passed` or `waived`, clear `verifiedCommit`, and report the updated status.
+6. Name the next command: the one for that gate (usually `/kit:build`). `/kit:verify` stays locked until Gate 03 passes again.
 """,
         "refs": [
             "templates/root/DECISIONS.md",
@@ -466,8 +471,8 @@ You may hand steps 3 to 5 to `kit-release-shipper`. It cannot ask the user or pu
 
 1. Use the base commit the user gives, otherwise `lastSyncCommit` from `.shipkit/state.json`, and inspect `git diff` from there. If it is blank or no longer exists, compare the current tree.
 2. Compare actual implementation against `docs/01-spec/`, `docs/02-design/`, `progress.md`, and `README.md`.
-3. **Technical docs follow the build:** update `architecture.md`, `tickets.md` (or ticket statuses in `spec.md` in lite mode), `progress.md`, and `README.md` directly to match reality. Mark a ticket `done` only if its acceptance checks pass, and set it back to `todo` if the code no longer meets them.
-4. **Product & design docs capture intent:** if code diverged from `spec.md`, `design-system.md`, or `ux-spec.md`, list the exact discrepancy and ask the user whether to update the doc or fix the code. Never edit code here: send code fixes to `/kit:amend`, or to `/kit:build` if a ticket already covers them.
+3. **Technical docs follow the build:** update `architecture.md`, `tickets.md` (or ticket statuses in `spec.md` in lite mode), `progress.md`, and `README.md` directly to match reality. Mark a ticket `done` only if its acceptance checks pass, and set it back to `todo` if the code no longer meets them. If that reopens a ticket after Gate 03 passed, set Gates 03 and 04 to `pending` and `currentStage` to `3`, and clear `verifiedCommit`. If Gate 04 is `passed`, that cycle has shipped: do not reopen its tickets; list the difference and suggest `/kit:spec`.
+4. **Product & design docs capture intent:** if code diverged from `spec.md`, `design-system.md`, or `ux-spec.md`, list the exact discrepancy and ask the user whether to update the doc or fix the code. Never edit code here: send code fixes to `/kit:amend`, to `/kit:build` if a ticket already covers them, or to `/kit:spec` if Gate 04 is `passed`.
 5. Log any intentional divergence in `docs/DECISIONS.md` (append-only).
 6. Update `lastSyncCommit` in `.shipkit/state.json` to the current HEAD commit SHA.
 """,

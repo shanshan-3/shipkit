@@ -41,6 +41,7 @@ Candidates, not a checklist: each verifier loads at most 3, counting stage and t
 3. Read `baseCommit` from `.shipkit/state.json` and note the current HEAD. If `baseCommit` is blank, the repository had no commits at setup: use git's empty tree, `4b825dc642cb6eb9a060e54bf8d69288fbee4904`, so the diff covers every file. If the field is missing or its commit no longer exists, ask the user for the starting commit and record it.
 4. Put both SHAs in every verifier brief and compare with `git diff <baseCommit> <HEAD SHA>` (a space, not `..`). If the diff is empty, stop and find out why; an empty diff is never a `PASS`.
 5. Complete the briefs with what the verifiers cannot find themselves: the Stage 04 checks of each active track (except items marked **Release**, which belong to `/kit:ship`), the target sizes from `docs/02-design/`, and, with GitHub Issues, the acceptance checks of this cycle's issues.
+6. If the user asks to check less than the full range (one screen, one ticket, or a smaller range), it is a **partial check**: give the result in chat only. Do not replace the QA reports, set `verifiedCommit`, or change any gate.
 
 **Target sizes.** Web: 360px, 768px, and 1280px. Native app: the device sizes in `tracks/mobile-expo.md`; web-only checks (desktop width, Core Web Vitals, SEO/AEO) are `N/A`. The sizes recorded in the design docs win.
 
@@ -85,7 +86,7 @@ Test in a real browser (`webapp-testing`) or mobile simulator and record evidenc
   3. If the same blocker survives 3 fixes logged in `progress.md`, stop and ask the user whether to try another way, amend, or waive it.
 - If a verdict is `INCOMPLETE`, leave Gate 04 `pending`, list each unchecked item, and either run it or ask the user to waive it.
 - Repeat until **zero open blockers** remain.
-- When every verdict is `PASS`, or every blocker and unchecked item is waived, confirm `git status` shows no code edits from the verifiers, then set `verifiedCommit` to the reviewed HEAD.
+- When every verdict is `PASS`, or every blocker and unchecked item is waived, confirm `git status` shows no code edits from the verifiers, then set `verifiedCommit` to the reviewed HEAD. If Gate 04 was already `passed` and no code changed since the last `verifiedCommit`, leave it `passed`: that release is still good.
 
 ---
 
@@ -95,15 +96,18 @@ Run only after `/kit:verify` passes with zero blockers (or the user explicitly w
 
 **First, confirm the PASS is current.** Compare `verifiedCommit` with the working tree (`git diff --name-only <verifiedCommit>` plus untracked files in `git status`). Only ShipKit documents (`docs/`, `progress.md`, `.shipkit/`, `README.md`) may differ. If `verifiedCommit` is empty or anything else changed, re-run `/kit:verify`.
 
-1. **Sync docs (`/kit:sync`):** Update any out-of-sync technical docs and record `lastSyncCommit` in `.shipkit/state.json`. If the user decides the code is wrong rather than the doc, stop: set Gate 03 to `pending` and `currentStage` to `3`, clear `verifiedCommit`, and return to `/kit:build`.
+1. **Sync docs (`/kit:sync`):** Update any out-of-sync technical docs and record `lastSyncCommit` in `.shipkit/state.json`. If the user decides the code is wrong rather than the doc, stop: add a `todo` ticket for the fix, set Gate 03 to `pending` and `currentStage` to `3`, clear `verifiedCommit`, and return to `/kit:build`.
 2. **Release artifacts:**
    - Update `docs/CHANGELOG.md` with clear, user-facing release notes.
    - Update `README.md` if setup, commands, or screenshots changed (`readme-gen`).
    - Complete `docs/04-verify/release-checklist.md` (env vars, migrations, rollback plan, monitoring/smoke test URL), plus the items marked **Release** in each active track file.
-   - A version stored in the code was set in Stage 03. If it must change now, set Gate 03 to `pending` and `currentStage` to `3`, clear `verifiedCommit`, and return to `/kit:build`.
+   - A version stored in the code was set in Stage 03. If it must change now, log the new one in `docs/DECISIONS.md`, set Gate 03 to `pending` and `currentStage` to `3`, clear `verifiedCommit`, and return to `/kit:build`.
 3. **Small, clear commits:** Review `git status` and `git diff` to ensure commits are clean and free of debug logs or secrets. Then repeat the "PASS is current" check above, because syncing or release work may have touched code.
 4. **Explicit approval before publishing:** Ask the user before pushing to `main`, tagging a release, deploying to production, or submitting to app stores. On approval, set Gate 04 to `passed`, commit only the release docs and state, confirm `git diff --name-only <verifiedCommit> HEAD` lists only ShipKit documents, then publish that commit. For a mobile store release, make the store build described in `tracks/mobile-expo.md` from the verified code and submit it.
-5. **Post-ship smoke test & retro:** If the smoke test fails, set Gate 04 to `failed` and follow the rollback plan. Verify the live deployment on desktop and mobile; optionally suggest the manual-only `retro` or `handoff` skill to the user.
+5. **Post-ship smoke test & retro:** Once the release is live, note its version as published in `docs/DECISIONS.md`, so a later fix gets a new number. Then verify the live deployment on desktop and mobile. If publishing or this test fails, set Gate 04 to `failed`, follow the rollback plan, and find the cause:
+   - **In the code:** also set Gate 03 to `pending` and `currentStage` to `3`, clear `verifiedCommit`, add a `todo` ticket with the failed check as its acceptance check, and return to `/kit:build`.
+   - **Outside the code** (a missing environment variable, a rejected push, an outage): fix it with the user, publish the same commit again, and repeat the test. Set Gate 04 to `passed` once it passes.
+   - When all is well, optionally suggest the manual-only `retro` or `handoff` skill to the user.
 
 ## Outputs
 

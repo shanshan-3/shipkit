@@ -48,9 +48,9 @@ class InstallerTest(unittest.TestCase):
 
     # helpers ---------------------------------------------------------------
 
-    def run_installer(self, *args: str) -> str:
+    def run_installer(self, *args: str, output_encoding: str = "utf-8") -> str:
         env = {**os.environ, "HOME": str(self.home), "USERPROFILE": str(self.home)}
-        env["PYTHONIOENCODING"] = "utf-8"
+        env["PYTHONIOENCODING"] = output_encoding
         result = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "install.py"), *args],
             env=env,
@@ -129,6 +129,15 @@ class InstallerTest(unittest.TestCase):
         before = self.all_files()
         self.run_installer("--uninstall", "--dry-run")
         self.assertEqual(self.all_files(), before)
+
+    def test_unprintable_characters_do_not_stop_the_install(self) -> None:
+        """A console that cannot show a character must not leave a half-finished install."""
+        self.home = self.home / "\uae40\ubbfc\uc900"  # a Korean user name
+        self.home.mkdir()
+        self.run_installer(output_encoding="ascii")
+        self.assertTrue(all(path.exists() for path in self.recorded()))
+        self.run_installer("--uninstall", output_encoding="ascii")
+        self.assertEqual(self.all_files(), set())
 
     def test_reinstall_removes_stale_and_retired_files(self) -> None:
         self.add_tools()

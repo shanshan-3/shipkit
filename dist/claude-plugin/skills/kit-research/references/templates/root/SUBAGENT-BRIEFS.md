@@ -29,7 +29,7 @@ Rules:
 - Move anything unverified to an explicit Unknowns table.
 
 Write:
-- <docs/01-spec/research/<slug>.md OR docs/01-spec/research-brief.md (+ competitors.md)>
+- docs/01-spec/research/<slug>.md (a different file for each researcher; the main session combines them into research-brief.md and competitors.md)
 
 Report back:
 - Top findings with sources, unknowns, and exact file path(s) written.
@@ -71,7 +71,7 @@ Acceptance checks:
 - <paste exact acceptance checks from the ticket, or the failed check that must now pass>
 
 Before reporting back:
-- Run: <typecheck command>, <lint command>, <test command>, <build command; mobile app: "test in the existing development build, no APK">
+- Run: <typecheck command>, <lint command>, <test command>, <build command; mobile app: "test in the existing development build, no new APK; if the app is missing, reinstall builds/dev.apk">
 - Update progress.md and docs/03-build/sprint-logs/sprint-<currentSprint>.md (full mode)
 - QA fix: add the blocker title under "## Fixed Blockers" in progress.md
 - Ticket: mark <T-NN> `done` where it is listed if its acceptance checks pass (GitHub Issues: progress.md only)
@@ -91,7 +91,7 @@ Local URL (lite mode with UI): <http://localhost:PORT>
 Target sizes (lite mode with UI): <from docs/02-design/>
 Track checks (required): <Stage 04 checks copied from each active track file, without the Release items>
 Ticket checks (GitHub Issues only): <issue number + acceptance checks>
-Full build (mobile app): <file path + commit from progress.md; reuse it, do not rebuild>
+Full build (mobile app): <file path + commit from App Builds in progress.md; reuse it, do not rebuild>
 Scope: Verify that commit range against spec and acceptance checks.
 
 Read ONLY:

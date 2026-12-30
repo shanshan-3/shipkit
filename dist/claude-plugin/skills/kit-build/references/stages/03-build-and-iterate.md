@@ -68,11 +68,11 @@ Do NOT mark the sprint or feature as verified — Stage 04's independent verifie
 
 ### 5. Finish the sprint
 
-When every ticket is `done`:
+When every ticket is `done` and no blocker is open:
 
-1. Set the release version if the project publishes one (a store app, a package, or tagged releases). Ask the user for the number if it is not decided, update it in the code (`package.json`, or `app.json` with its Android `versionCode` and iOS `buildNumber`), and commit it. Doing this later counts as a code change and forces another verification.
+1. Set the release version if the project publishes one (a store app, a package, or tagged releases): use the last number logged in `docs/DECISIONS.md` for this cycle if it is not noted as published, otherwise ask the user and log it there. If the code has a different one, update it (`package.json`, or `app.json` with its Android `versionCode` and iOS `buildNumber`) and commit. Doing this later counts as a code change and forces another verification.
 2. Run every check once more on the committed code.
-3. **Mobile track:** make the one full build and test the whole app in it. Skip this if the full build recorded in `progress.md` already matches the code.
+3. **Mobile track:** make the one full build and test the whole app in it. Skip this if the full build listed under `## App Builds` in `progress.md` already matches the code.
 4. Check Gate 03 below, update `.shipkit/state.json`, and commit the state and docs.
 
 ## Dispatching a builder subagent (optional)
@@ -101,6 +101,7 @@ For well-scoped tickets, dispatch `agents/sprint-builder.md` with a complete bri
 Stage 03 passes only when ALL of the following are true:
 
 - [ ] All planned tickets for the current sprint/release are implemented and marked `done`.
+- [ ] No blocker from the last QA reports is open: each one is listed under `## Fixed Blockers` in `progress.md` or waived in `docs/DECISIONS.md`.
 - [ ] Typecheck, lint, and automated tests pass with real command output.
 - [ ] The app builds and runs locally without runtime errors (mobile track: one full build, made after all tickets pass, is installed and tested).
 - [ ] Every UI screen implements its loading, empty, and error states.

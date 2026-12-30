@@ -20,3 +20,4 @@ Seven specialized subagents written in Claude Code's format. `scripts/build.py` 
 2. **Never self-verify:** `independent-verifier` and `design-verifier` must never share a conversation with `sprint-builder`.
 3. **No questions, no publishing:** A subagent cannot wait for the user. Interviews, approvals, gates, and publishing stay in the main session.
 4. **Report-only verifiers:** Verifiers write QA reports under `docs/04-verify/` and never edit code or commit fixes.
+5. **Keep `Skill` in every `tools:` line:** Without it, Claude Code silently blocks the subagent from loading any skill. `scripts/check.py` checks this.

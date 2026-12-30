@@ -246,6 +246,7 @@ Use one method per tool, so ShipKit isn't installed twice.
 - **See what would be installed, without changing anything:** `python scripts/install.py --dry-run`
 - **Install for one tool only:** `python scripts/install.py --target claude` *(or `agents`, `antigravity`, `opencode`)*
 - **Remove from one tool only:** `python scripts/install.py --uninstall --target claude`
+- **PowerShell shortcut (Windows):** `.\install.ps1` runs the same installer, with `-Target`, `-DryRun`, or `-Uninstall`
 
 </details>
 
@@ -258,6 +259,7 @@ Folders appear only when you reach that step:
 your-project/
 ├── .shipkit/state.json     # Current step, approvals, and settings
 ├── progress.md             # Log of finished tasks and checks
+├── builds/                 # Mobile apps: your dev and full app files (not saved in Git)
 └── docs/
     ├── DECISIONS.md        # Your decisions, so the AI doesn't ask twice
     ├── CHANGELOG.md        # Release notes

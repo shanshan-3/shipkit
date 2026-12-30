@@ -25,7 +25,7 @@ This file is the complete lifecycle in one place. When the `kit-*` skills are in
 
 These apply at every stage, in every coding tool.
 
-1. **Know the stage.** Before working, read `.shipkit/state.json`, state the current stage in one line, and load what that stage needs.
+1. **Know the stage.** Before working, read `.shipkit/state.json`, state the current stage in one line, and load what that stage needs. If the file does not exist, run `/kit:setup` first.
 2. **Load few skills, chosen for the task.** Stage and track skill lists are candidates, not checklists. Without being asked, load the installed ones this task clearly needs: at most 3 in total, never two that cover the same ground, chosen by name without opening them to compare. A `chatStyle` skill does not count. Go past 3 only for a concrete problem or when the user asks. With none installed, every stage is complete on its own.
 3. **Interview before writing.** Stages 01 (Spec Planning) and 02 (Design) start with a live conversation, one decision per question. Never write a spec or design system on guesses.
 4. **Decide once.** Every meaningful product, architecture, or design decision is logged in `docs/DECISIONS.md`. Read it before asking the user anything.
@@ -53,7 +53,7 @@ flowchart LR
 |---|---|---|---|---|
 | 01 | [Spec Planning](https://github.com/shanshan-3/shipkit/blob/main/stages/01-spec-planning.md) | `/kit:spec` (`kit-spec`) | `spec.md`, `architecture.md` (full), `tickets.md` (or GitHub Issues), `DECISIONS.md` | User approves goal, target users, scope, non-goals, and testable acceptance criteria |
 | 02 | [Design](stages/02-design.md) | `/kit:design` (`kit-design`) | `design-system.md`, `ux-spec.md`, optional prototype / Figma sync | User approves layout, desktop + mobile behavior, loading/empty/error states, WCAG 2.2 AA contrast |
-| 03 | [Build & Iterate](https://github.com/shanshan-3/shipkit/blob/main/stages/03-build-and-iterate.md) | `/kit:build` (`kit-build`) | Code, tests, `progress.md`, sprint logs | Typecheck, lint, and tests pass; app runs; changes are small, reviewable, and committed |
+| 03 | [Build & Iterate](https://github.com/shanshan-3/shipkit/blob/main/stages/03-build-and-iterate.md) | `/kit:build` (`kit-build`) | Code, tests, `progress.md`, sprint logs | Every ticket done and no blocker open; typecheck, lint, and tests pass; app runs; changes are small, reviewable, and committed |
 | 04 | [Verify & Ship](https://github.com/shanshan-3/shipkit/blob/main/stages/04-verify-and-ship.md) | `/kit:verify` & `/kit:ship` | `qa-report.md`, `design-qa.md` (full), `release-checklist.md`, `CHANGELOG.md` | Zero open blockers from independent verifiers; desktop & mobile tested; docs in sync |
 
 ### Feedback loops
@@ -114,15 +114,15 @@ Use AI to move quickly through setup and repetitive code while reviewing and ref
 
 - **Before starting:** Gates 01 and 02 must be `passed` or `waived`.
 - **Do:**
-  1. If `currentSprint` is blank, set it to `01` or the next number. One sprint covers the whole cycle. Build the ticket the user names; otherwise pick the next unblocked ticket from `docs/01-spec/tickets.md` (or GitHub Issues).
+  1. If `currentSprint` is blank, set it to `01` or the next number. One sprint covers the whole cycle. Build the ticket the user names. Otherwise fix open blockers first, then take the next ticket whose dependencies are done from `docs/01-spec/tickets.md` (or GitHub Issues).
   2. Keep code lean (`ponytail` + `karpathy-guidelines`): YAGNI first, reuse existing helpers and standard library before adding dependencies, write the smallest complete diff, and mark deliberate deferrals with `shortcut:`.
   3. Write tests alongside the implementation (`tdd` where appropriate, with test boundaries taken from the ticket's acceptance checks).
   4. Implement every state specified in `ux-spec.md` — never ship happy-path-only UI.
-  5. Run typecheck, lint, and tests after each slice. For mobile apps, make one development build and reuse it to test every ticket and polish pass (remake it only when native code or config changes). When all tickets pass, set the release version if the project publishes one, then make one full build and test the whole app in it.
+  5. Run typecheck, lint, and tests after each slice. For mobile apps, make one development build and reuse it to test every ticket and polish pass (remake it only when native code or config changes). When all tickets pass and no blocker is open, set the release version if the project publishes one, then make one full build and test the whole app in it.
   6. Update `progress.md` and `docs/03-build/sprint-logs/`, and mark the ticket `done` once its acceptance checks pass (ask before closing a GitHub Issue).
   7. Commit each finished slice locally, staging files by name (never push without approval). Stage 04 reviews commits, so uncommitted work would go unverified. Then stop with a short summary, unless the user asked to keep going or this is `/kit:run`.
   8. Whenever UI feels rough or generic, invoke the **`polish UI`** loop (`/kit:polish`) to refine layout, motion, copy, and edge cases.
-- **Gate 03:** Typecheck, lint, and tests pass; the app runs locally; every ticket's acceptance criteria is satisfied; changes are clean, reviewable, and committed.
+- **Gate 03:** Typecheck, lint, and tests pass; the app runs locally; every ticket's acceptance criteria is satisfied; no blocker is open; changes are clean, reviewable, and committed.
 
 ### 04. Verify & Ship — Test & publish
 
@@ -147,9 +147,10 @@ Test the app on desktop and mobile, check speed, readability, accessibility, and
 **Waivers.** Only the user can waive a blocker or an unrun required check, one item at a time and never by implication. For each, log the item, the reason, and the reviewed commit in `docs/DECISIONS.md`. An "open" blocker is one that is neither fixed nor waived. Once nothing is open, set `verifiedCommit` to the reviewed HEAD, Gate 03 to `passed`, Gate 04 to `pending`, and `currentStage` to `4`; the verdict in the report stays as written. A waiver covers only that commit: after any code change, re-verify and ask again.
 
 - **Do (04b — Ship):**
-  1. Confirm the code still matches `verifiedCommit`; if any code changed since, re-run `/kit:verify`. Then run `/kit:sync` to ensure docs match the final code. If syncing shows the code is wrong, stop and return to `/kit:build`.
-  2. Update `docs/CHANGELOG.md`, `README.md`, and `docs/04-verify/release-checklist.md` (lite mode: the checklist in `qa-report.md`). A version stored in the code was set in Stage 03; changing it now means building and verifying again.
+  1. Confirm the code still matches `verifiedCommit`; if any code changed since, re-run `/kit:verify`. Then run `/kit:sync` to ensure docs match the final code. If syncing shows the code is wrong, stop, add a ticket for the fix, and return to `/kit:build`.
+  2. Update `docs/CHANGELOG.md`, `README.md`, and `docs/04-verify/release-checklist.md` (lite mode: the checklist in `qa-report.md`). A version stored in the code was set in Stage 03; to change it now, log the new one in `docs/DECISIONS.md`, then build and verify again.
   3. Verify clean, small git commits. Ask for explicit user approval before deploying or pushing to production. Repeat the `verifiedCommit` check on the exact commit being published. Approval passes Gate 04; publish only after that. A mobile store release gets one store-signed build at this point.
+  4. Once the release is live, note its version as published in `docs/DECISIONS.md`, then smoke test it. If publishing or this test fails, set Gate 04 to `failed` and follow the rollback plan. If the cause is in the code, add a ticket for it and return to Stage 03; if not, fix the cause and publish the same commit again.
 - **Gate 04:** Zero open blockers and no unwaived `NOT CHECKED` items for the code being shipped; desktop & mobile verified; speed/readability/contrast pass; docs synced; ready to publish.
 
 ---
@@ -205,6 +206,7 @@ your-project/
 ├── .shipkit/
 │   └── state.json
 ├── progress.md
+├── builds/                       # mobile apps: saved dev and full builds (ignored by Git)
 └── docs/
     ├── DECISIONS.md
     ├── CHANGELOG.md
@@ -268,7 +270,7 @@ Valid gate values: `pending`, `passed`, `waived`, `failed`. `version` is the ver
 
 | Commit field | Meaning | Set by |
 |---|---|---|
-| `baseCommit` | Where the current cycle started; Stage 04 reviews everything from there to HEAD | `/kit:setup`, then `/kit:spec` for each new cycle |
+| `baseCommit` | Where the review starts: the commit at setup, later the last verified one. Stage 04 reviews everything from there to HEAD | `/kit:setup`, then `/kit:spec` for each new cycle |
 | `verifiedCommit` | Last commit that passed Stage 04a; empty means nothing is verified | `/kit:verify` |
 | `lastSyncCommit` | Last commit the docs were reconciled with | `/kit:sync`, `/kit:ship` |
 
@@ -278,14 +280,17 @@ If the repository had no commits at setup, `baseCommit` is git's built-in empty 
 
 | Event | State change |
 |---|---|
-| New feature or release after Gate 04 passed | `/kit:spec` moves the old `spec.md`, `tickets.md`, and `docs/04-verify/` files to `docs/archive/sprint-NN/`, sets all four gates to `pending`, `currentStage` to `1`, `baseCommit` to the current HEAD, and clears `verifiedCommit` and `currentSprint` |
+| New feature or release after Gate 04 passed | `/kit:spec` moves the old `spec.md`, `tickets.md`, and `docs/04-verify/` files to `docs/archive/sprint-NN/`, sets all four gates to `pending`, `currentStage` to `1`, and `baseCommit` to `verifiedCommit` (or the current HEAD if that is blank), and clears `verifiedCommit` and `currentSprint` |
 | New cycle started before the current one shipped | Same reset, but `baseCommit` stays, nothing is archived, and tickets already built stay in the spec, so unshipped code still gets reviewed |
 | UI polished after Gate 03 or 04 passed | Gate 04 `pending`, `verifiedCommit` cleared. Mobile: Gate 03 also `pending`, so `/kit:build` makes one new full build |
 | Verification fails and the user does not waive every blocker | Gate 04 `failed`, Gate 03 `pending`, `currentStage` `3`, `verifiedCommit` cleared |
-| `/kit:amend` changes approved work | Each invalidated gate becomes `pending`; new or changed tickets always reset Gates 03 and 04; `currentStage` returns to the earliest reset gate; `verifiedCommit` is cleared |
+| `/kit:amend` changes approved work | Each invalidated gate becomes `pending`; new or changed tickets always reset Gates 03 and 04; `currentStage` returns to the earliest gate that is not `passed` or `waived`; `verifiedCommit` is cleared |
+| `/kit:sync` finds that a `done` ticket no longer meets its checks | Ticket back to `todo`, Gates 03 and 04 `pending`, `currentStage` `3`, `verifiedCommit` cleared |
+| `/kit:ship` finds that the code or its version must change | New ticket, or the new version logged in `docs/DECISIONS.md`. Gate 03 `pending`, `currentStage` `3`, `verifiedCommit` cleared |
+| Publishing or the live smoke test fails | Gate 04 `failed`. If the cause is in the code: Gate 03 also `pending`, `currentStage` `3`, `verifiedCommit` cleared, and a new ticket for the fix |
 | Code changes after verification | `verifiedCommit` no longer matches; re-run `/kit:verify` before shipping |
 
-When Gate 04 is `passed`, the cycle is finished. Start the next one with `/kit:spec`.
+When Gate 04 is `passed`, the cycle is finished. Start the next one with `/kit:spec`. Running `/kit:verify` again leaves Gate 04 `passed` if no code changed and nothing is found.
 
 ---
 

@@ -1,14 +1,21 @@
 # Progress Ledger
 
-- **Current Stage:** 01 Spec Planning
+- **Stage and gates:** see `.shipkit/state.json`
 - **Current Sprint:** —
-- **Status:** Initialized
 
 ## Completed Slices
 
 | Date | Ticket / Slice | Summary | Verification Commands |
 |---|---|---|---|
 | — | — | — | — |
+
+## App Builds
+
+Mobile apps only. Check this list before building anything. Files are saved in `builds/`, which Git ignores.
+
+| Build | Platform | File | Commit | Date | Result |
+|---|---|---|---|---|---|
+| — | — | — | — | — | — |
 
 ## Active / Next
 
