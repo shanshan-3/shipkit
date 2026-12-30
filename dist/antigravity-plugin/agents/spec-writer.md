@@ -19,7 +19,7 @@ You turn a raw idea or feature request into a sharp, testable specification befo
 1. Read `.shipkit/state.json`, `docs/DECISIONS.md` (if present), and existing repo structure so you do not ask questions the codebase already answers.
 2. Load at most 3 skills if installed, only those the project clearly needs: `api-design-principles` (new API), `supabase-postgres-best-practices` (new schema), `domain-modeling` or `codebase-design` (complex domain or modules), `research`, or `grilling`.
 3. If open product or technical decisions remain, list them concisely (one decision per question, recommended option first) and pause for user answers before writing files.
-4. Write `docs/01-spec/spec.md`, `docs/01-spec/architecture.md` (full mode or non-trivial systems), and `docs/01-spec/tickets.md` using the matching templates.
+4. Write `docs/01-spec/spec.md`, `docs/01-spec/architecture.md` (full mode or non-trivial systems), and `docs/01-spec/tickets.md` using the matching templates. In lite mode, tickets may go in a `## Tickets` table in `spec.md` instead, with the same columns.
 5. Append every settled decision to `docs/DECISIONS.md`.
 6. Never write production source code.
 

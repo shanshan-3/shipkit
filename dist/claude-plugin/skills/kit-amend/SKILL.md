@@ -18,7 +18,7 @@ user-invocable: false
 1. Clarify what is changing and why (one question if ambiguous).
 2. Append a new dated entry to `docs/DECISIONS.md` (never delete prior rows).
 3. Identify affected documents (`docs/01-spec/spec.md`, `architecture.md`, `tickets.md`, `docs/02-design/design-system.md`, `ux-spec.md`) and update them cleanly.
-4. Add or update tickets in `docs/01-spec/tickets.md` (or GitHub Issues) with concrete acceptance checks.
+4. Add or update tickets in `docs/01-spec/tickets.md` (or GitHub Issues, or the `## Tickets` table in `spec.md` when lite mode has no `tickets.md`) with concrete acceptance checks.
 5. Reset every gate the change invalidates to `"pending"` in `.shipkit/state.json`. New or changed tickets always reset Gates 03 and 04. Set `currentStage` to the earliest reset gate, clear `verifiedCommit`, and report the updated status.
 6. Name the next command: the one for the earliest reset gate (usually `/kit:build`). `/kit:verify` stays locked until Gate 03 passes again.
 

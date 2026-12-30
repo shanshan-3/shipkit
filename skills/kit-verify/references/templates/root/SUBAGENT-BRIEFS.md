@@ -39,33 +39,39 @@ Report back:
 
 ## 1. Builder Brief (`kit-sprint-builder`)
 
+Use for a ticket or a QA fix. Keep the lines that fit and delete the others.
+
 ```text
 Role: kit-sprint-builder
-Task: Implement ticket <T-NN> (<ticket title>)
+Task: <Implement ticket T-NN (title) | Fix QA blocker (finding title)>
+Sprint: <currentSprint>
 
 Read first:
 - .shipkit/state.json
 - docs/DECISIONS.md
-- docs/01-spec/tickets.md (only <T-NN>)
+- Ticket: docs/01-spec/tickets.md, or the Tickets table in spec.md (only <T-NN>)
+- QA fix: <docs/04-verify/qa-report.md or design-qa.md> (only <finding title>)
 - docs/01-spec/spec.md (only <AC-NN, ...>; the full spec if the ticket is unclear)
 - docs/01-spec/architecture.md (only <sections>, if present)
 - docs/02-design/design-system.md and docs/02-design/ux-spec.md (only <screens / components>, if UI)
 
 Load these skills if installed:
 - ponytail, tdd (take test boundaries from the acceptance checks below; if unclear, stop and report the question)
-- <at most one that matches this ticket: e.g. supabase-postgres-best-practices, mobile-native, figma-design-to-code>
+- <at most one that matches this ticket: e.g. supabase-postgres-best-practices, mobile-native, figma-design-to-code, or diagnosing-bugs for a QA fix>
 
 This brief wins over any skill: skip a skill's own setup, questions, and verdicts, and never let a skill download or install its own tools.
 
 Scope:
-- Touch only files required for <T-NN>. No unrelated refactors.
+- Touch only files required for <T-NN or the blocker>. No unrelated refactors.
+- QA fix: reproduce it and fix the root cause. Do not edit the QA reports.
 
 Acceptance checks:
-- <paste exact acceptance checks from ticket>
+- <paste exact acceptance checks from the ticket, or the failed check that must now pass>
 
 Before reporting back:
 - Run: <typecheck command>, <lint command>, <test command>, <build command; mobile app: "test in the existing development build, no APK">
-- Update progress.md, and mark <T-NN> `done` in docs/01-spec/tickets.md if its acceptance checks pass (GitHub Issues: progress.md only)
+- Update progress.md and docs/03-build/sprint-logs/sprint-<currentSprint>.md (full mode)
+- Ticket: mark <T-NN> `done` where it is listed if its acceptance checks pass (GitHub Issues: progress.md only)
 - Commit the slice locally as one small commit; stage files by name, never `git add -A`, and never commit .env files or keys (never push)
 - Report files changed, commit SHA, exact command results, and anything left out of scope.
 ```
@@ -87,7 +93,7 @@ Read ONLY:
 - docs/DECISIONS.md
 - docs/01-spec/spec.md
 - docs/01-spec/architecture.md (if present)
-- docs/01-spec/tickets.md
+- docs/01-spec/tickets.md (if present; lite mode may keep tickets in spec.md)
 - README.md and the code under review
 - git diff <baseCommit SHA> <HEAD SHA>
 - docs/02-design/design-system.md and ux-spec.md (lite mode with UI only, if present)

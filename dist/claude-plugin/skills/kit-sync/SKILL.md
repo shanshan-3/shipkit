@@ -17,7 +17,7 @@ user-invocable: false
 
 1. Read `lastSyncCommit` from `.shipkit/state.json` and inspect `git diff` (or current tree if first sync).
 2. Compare actual implementation against `docs/01-spec/`, `docs/02-design/`, `progress.md`, and `README.md`.
-3. **Technical docs follow the build:** update `architecture.md`, `tickets.md`, `progress.md`, and `README.md` directly to match reality.
+3. **Technical docs follow the build:** update `architecture.md`, `tickets.md` (or ticket statuses in `spec.md` in lite mode), `progress.md`, and `README.md` directly to match reality.
 4. **Product & design docs capture intent:** if code diverged from `spec.md`, `design-system.md`, or `ux-spec.md`, list the exact discrepancy and ask the user whether to update the doc or fix the code.
 5. Log any intentional divergence in `docs/DECISIONS.md` (append-only).
 6. Update `lastSyncCommit` in `.shipkit/state.json` to the current HEAD commit SHA.

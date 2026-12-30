@@ -28,8 +28,9 @@ Candidates, not a checklist: load at most 3 in total, counting stage and track s
 ### 1. Select the next slice
 
 1. Read `.shipkit/state.json`, `progress.md`, and `docs/01-spec/tickets.md` (or open GitHub Issues). Gates 01 and 02 must be `passed` or `waived`; if not, stop and name the missing gate. If Gate 04 is already `passed`, that cycle has shipped: start a new one with `/kit:spec`.
-2. **A ticket the user names goes first.** If blockers are open, say so; if it depends on an unfinished ticket, ask before building it. Otherwise, if returning from Stage 04 via **`fix & refine`**, prioritize open blockers from `docs/04-verify/qa-report.md` and `design-qa.md` first.
-3. With no ticket named and no open blockers, take the next ticket that is not `done` and whose dependencies are `done`. Build **one ticket or coherent vertical slice** at a time. Never try to build an entire app in one giant unreviewable pass.
+2. If `currentSprint` in `.shipkit/state.json` is blank, set it before the first ticket: `01`, or one higher than the last sprint in `progress.md` or `docs/03-build/sprint-logs/`. Put the same number in `progress.md`. One sprint covers every ticket in the current cycle, including blocker fixes and amended tickets.
+3. **A ticket the user names goes first.** If blockers are open, say so; if it depends on an unfinished ticket, ask before building it. Otherwise, if returning from Stage 04 via **`fix & refine`**, prioritize open blockers from `docs/04-verify/qa-report.md` and `design-qa.md` first.
+4. With no ticket named and no open blockers, take the next ticket that is not `done` and whose dependencies are `done`. Build **one ticket or coherent vertical slice** at a time. Never try to build an entire app in one giant unreviewable pass.
 
 ### 2. Implement cleanly (small diffs, lean code, real states)
 
@@ -57,8 +58,8 @@ Do NOT mark the sprint or feature as verified — Stage 04's independent verifie
 
 ### 4. Log progress, commit, and trigger loops when needed
 
-1. Update `progress.md` with what was completed, commands run, and next ticket. Mark the ticket `done` in `docs/01-spec/tickets.md` only when its acceptance checks pass. With GitHub Issues, record it as done in `progress.md` and ask before closing the issue.
-2. Write or append to `docs/03-build/sprint-logs/sprint-NN.md`.
+1. Update `progress.md` with what was completed, commands run, and next ticket. Mark the ticket `done` where it is listed (`docs/01-spec/tickets.md`, or `spec.md` in lite mode) only when its acceptance checks pass. With GitHub Issues, record it as done in `progress.md` and ask before closing the issue.
+2. Write or append to `docs/03-build/sprint-logs/sprint-NN.md`, where `NN` is `currentSprint`.
 3. **Commit the slice locally** as one small commit, including its doc updates. Stage files by name, never with `git add -A` or `git add .`, and check `git diff --cached --name-only` for `.env` files, keys, or build output before committing. If `.env` is not ignored, fix `.gitignore` first. Never push without approval. If the user prefers to commit themselves, pause for them to do it.
 4. **Need UI polish?** Run `/kit:polish` (`polish UI` loop → Stage 02).
 5. **Scope changed mid-build?** Run `/kit:amend` before coding the change so docs never silently drift.
@@ -69,7 +70,8 @@ Do NOT mark the sprint or feature as verified — Stage 04's independent verifie
 
 For well-scoped tickets, dispatch `agents/sprint-builder.md` with a complete brief naming:
 - Files to read (`spec.md`, `architecture.md`, `design-system.md`, `DECISIONS.md`)
-- Exact ticket ID and acceptance checks
+- Exact ticket ID and acceptance checks, or the QA blocker, its report, and the check that must now pass
+- The current sprint number
 - Skills to load
 - Test/lint commands that must pass before reporting back
 
@@ -81,6 +83,7 @@ For well-scoped tickets, dispatch `agents/sprint-builder.md` with a complete bri
 
 ## Lite mode differences
 
+- If there is no `tickets.md`, tickets are in the `## Tickets` table of `docs/01-spec/spec.md`. Read and update them there.
 - Updates `progress.md` directly; skips separate `docs/03-build/sprint-logs/` files unless the project spans multiple sprints.
 
 ## Gate 03

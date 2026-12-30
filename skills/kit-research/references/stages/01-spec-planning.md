@@ -25,7 +25,7 @@ These are candidates, not a checklist: load at most 3 that the task clearly need
 
 ### 1. Check context and size the discovery pass
 
-1. Read `.shipkit/state.json` and `docs/DECISIONS.md`. If Gate 04 is already `passed`, start a new cycle: set all four gates to `pending`, `currentStage` to `1`, `baseCommit` to the current HEAD, and clear `verifiedCommit`. If Gate 01 is passed but the cycle has not shipped, ask whether this is a change to the current cycle (use `/kit:amend`) or a new one.
+1. Read `.shipkit/state.json` and `docs/DECISIONS.md`. If Gate 04 is already `passed`, start a new cycle: set all four gates to `pending`, `currentStage` to `1`, `baseCommit` to the current HEAD, and clear `verifiedCommit` and `currentSprint`. If Gate 01 is passed but the cycle has not shipped, ask whether this is a change to the current cycle (use `/kit:amend`) or a new one.
 2. If this is an existing codebase, inspect its structure, tech stack, and conventions first so you do not ask questions the code already answers.
 3. If the idea is too large or foggy for one session, offer to chart a decision map first (the user can start `wayfinder`, a manual-only skill).
 4. If key unknowns exist (APIs, libraries, competitors, platform limits), run `/kit:research` (`kit-research`) to dispatch one or more fresh-context background `kit-researcher` subagents across Technical/API, Product/Competitor, and UX lenses. Read the resulting `docs/01-spec/research-brief.md` (or `docs/01-spec/research/<slug>.md`) before interviewing, and mark unverified items as unknown.
@@ -70,7 +70,7 @@ Create `docs/01-spec/` from `templates/01-spec/`:
 
 - Skips `docs/01-spec/architecture.md` unless explicitly needed.
 - Keeps the interview to 4–6 targeted questions.
-- Combines lightweight task list inside `spec.md` or a short `tickets.md`.
+- Puts tickets in a short `tickets.md`, or in a `## Tickets` table at the end of `spec.md` with the same columns (ID, Slice, Dependencies, Status, Acceptance Checks). Use one place, never both.
 
 ## Gate 01
 

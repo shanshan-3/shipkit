@@ -93,7 +93,7 @@ Write down the goal, who will use it, and what features actually matter before t
   2. Run a live interview (`grilling`) — one decision per question, asked one at a time, with a recommended default.
   3. Write `docs/01-spec/spec.md` (goal, users, scope, non-goals, acceptance criteria).
   4. In full mode (when the app has data models, APIs, or non-trivial state), write `docs/01-spec/architecture.md`.
-  5. Break the spec into small vertical slices in `docs/01-spec/tickets.md` (or GitHub Issues if `tracker: "github"`).
+  5. Break the spec into small vertical slices in `docs/01-spec/tickets.md` (or GitHub Issues if `tracker: "github"`). Lite mode may use a `## Tickets` table in `spec.md` instead, with columns ID, Slice, Dependencies, Status, and Acceptance Checks; later steps then read and update tickets there.
   6. Log every key decision in `docs/DECISIONS.md`.
 - **Gate 01:** The user explicitly approves goal, users, scope, non-goals, and acceptance criteria. No production code is written before Gate 01 passes.
 
@@ -114,7 +114,7 @@ Use AI to move quickly through setup and repetitive code while reviewing and ref
 
 - **Before starting:** Gates 01 and 02 must be `passed` or `waived`.
 - **Do:**
-  1. Build the ticket the user names; otherwise pick the next unblocked ticket from `docs/01-spec/tickets.md` (or GitHub Issues).
+  1. If `currentSprint` is blank, set it to `01` or the next number. One sprint covers the whole cycle. Build the ticket the user names; otherwise pick the next unblocked ticket from `docs/01-spec/tickets.md` (or GitHub Issues).
   2. Keep code lean (`ponytail` + `karpathy-guidelines`): YAGNI first, reuse existing helpers and standard library before adding dependencies, write the smallest complete diff, and mark deliberate deferrals with `shortcut:`.
   3. Write tests alongside the implementation (`tdd` where appropriate, with test boundaries taken from the ticket's acceptance checks).
   4. Implement every state specified in `ux-spec.md` — never ship happy-path-only UI.
@@ -275,7 +275,7 @@ If the repository had no commits at setup, `baseCommit` is git's built-in empty 
 
 | Event | State change |
 |---|---|
-| New feature or release after Gate 04 passed | `/kit:spec` sets all four gates to `pending`, `currentStage` to `1`, `baseCommit` to the current HEAD, and clears `verifiedCommit` |
+| New feature or release after Gate 04 passed | `/kit:spec` sets all four gates to `pending`, `currentStage` to `1`, `baseCommit` to the current HEAD, and clears `verifiedCommit` and `currentSprint` |
 | Verification fails and the user does not waive every blocker | Gate 04 `failed`, Gate 03 `pending`, `currentStage` `3`, `verifiedCommit` cleared |
 | `/kit:amend` changes approved work | Each invalidated gate becomes `pending`; new or changed tickets always reset Gates 03 and 04; `currentStage` returns to the earliest reset gate; `verifiedCommit` is cleared |
 | Code changes after verification | `verifiedCommit` no longer matches; re-run `/kit:verify` before shipping |

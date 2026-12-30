@@ -23,12 +23,12 @@ user-invocable: false
 
 1. Read `references/stages/01-spec-planning.md` (in lite mode, apply its "Lite mode differences") plus any active track files.
 2. Check the cycle in `.shipkit/state.json`:
-   - Gate 04 already `passed`: start a new cycle. Set all four gates to `pending`, `currentStage` to `1`, `baseCommit` to the current HEAD, and clear `verifiedCommit`.
+   - Gate 04 already `passed`: start a new cycle. Set all four gates to `pending`, `currentStage` to `1`, `baseCommit` to the current HEAD, and clear `verifiedCommit` and `currentSprint` (`/kit:build` sets the next sprint number).
    - Gate 01 passed but not shipped yet: ask whether this changes the current cycle (use `/kit:amend`) or starts a new one.
 3. Inspect the workspace if brownfield so you never ask what the codebase already answers.
 4. Run a live spec interview (**one decision per question**, leading with a recommended option): goal, target users, MVP scope, explicit non-goals, constraints, and technical boundaries.
 5. Confirm the bulleted summary with the user before creating files.
-6. Write `docs/01-spec/spec.md`, `docs/01-spec/architecture.md` (full mode / non-trivial), and `docs/01-spec/tickets.md` (or sync GitHub Issues if `tracker: "github"`). Append decisions to `docs/DECISIONS.md`.
+6. Write `docs/01-spec/spec.md`, `docs/01-spec/architecture.md` (full mode / non-trivial), and `docs/01-spec/tickets.md` (or sync GitHub Issues if `tracker: "github"`; lite mode may use a `## Tickets` table in `spec.md` instead). Append decisions to `docs/DECISIONS.md`.
 7. **Gate 01:** Present the spec summary and pause for explicit user approval. Do not write production code until Gate 01 passes or is waived. Update `.shipkit/state.json` (`"1": "passed"`, `"currentStage": 2`).
 
 ## Bundled references

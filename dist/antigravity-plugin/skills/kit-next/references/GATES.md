@@ -18,7 +18,7 @@ Record `"1": "passed"` (or `"waived"`) and advance `"currentStage": 2` in `.ship
 
 - Skips `docs/01-spec/architecture.md` unless explicitly needed.
 - Keeps the interview to 4–6 targeted questions.
-- Combines lightweight task list inside `spec.md` or a short `tickets.md`.
+- Puts tickets in a short `tickets.md`, or in a `## Tickets` table at the end of `spec.md` with the same columns (ID, Slice, Dependencies, Status, Acceptance Checks). Use one place, never both.
 
 ## Gate 02
 
@@ -51,6 +51,7 @@ Record `"3": "passed"` and advance `"currentStage": 4` in `.shipkit/state.json`.
 
 **Lite mode:**
 
+- If there is no `tickets.md`, tickets are in the `## Tickets` table of `docs/01-spec/spec.md`. Read and update them there.
 - Updates `progress.md` directly; skips separate `docs/03-build/sprint-logs/` files unless the project spans multiple sprints.
 
 ## Gate 04
