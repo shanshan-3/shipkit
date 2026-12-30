@@ -3,6 +3,7 @@
 Small, ordered vertical slices derived from `docs/01-spec/spec.md`. Each ticket fits one focused build pass.
 
 - **Issue Tracker Mode:** `local` *(or link to GitHub Milestone / Wayfinder Map)*
+- **Status values:** `todo` or `done`. `/kit:build` marks a ticket `done` when its acceptance checks pass.
 
 | ID | Slice | Dependencies | Status | Acceptance Checks |
 |---|---|---|---|---|

@@ -114,13 +114,13 @@ Use AI to move quickly through setup and repetitive code while reviewing and ref
 
 - **Before starting:** Gates 01 and 02 must be `passed` or `waived`.
 - **Do:**
-  1. Pick the next unblocked ticket from `docs/01-spec/tickets.md` (or GitHub Issues).
+  1. Build the ticket the user names; otherwise pick the next unblocked ticket from `docs/01-spec/tickets.md` (or GitHub Issues).
   2. Keep code lean (`ponytail` + `karpathy-guidelines`): YAGNI first, reuse existing helpers and standard library before adding dependencies, write the smallest complete diff, and mark deliberate deferrals with `shortcut:`.
   3. Write tests alongside the implementation (`tdd` where appropriate, with test boundaries taken from the ticket's acceptance checks).
   4. Implement every state specified in `ux-spec.md` — never ship happy-path-only UI.
   5. Run typecheck, lint, and tests after each slice. For mobile apps, make one development build and reuse it to test every ticket (remake it only when native code or config changes). When all tickets pass, make one full build and test the whole app in it.
-  6. Update `progress.md` and `docs/03-build/sprint-logs/`.
-  7. Commit each finished slice locally, staging files by name (never push without approval). Stage 04 reviews commits, so uncommitted work would go unverified.
+  6. Update `progress.md` and `docs/03-build/sprint-logs/`, and mark the ticket `done` once its acceptance checks pass (ask before closing a GitHub Issue).
+  7. Commit each finished slice locally, staging files by name (never push without approval). Stage 04 reviews commits, so uncommitted work would go unverified. Then stop with a short summary, unless the user asked to keep going or this is `/kit:run`.
   8. Whenever UI feels rough or generic, invoke the **`polish UI`** loop (`/kit:polish`) to refine layout, motion, copy, and edge cases.
 - **Gate 03:** Typecheck, lint, and tests pass; the app runs locally; every ticket's acceptance criteria is satisfied; changes are clean, reviewable, and committed.
 

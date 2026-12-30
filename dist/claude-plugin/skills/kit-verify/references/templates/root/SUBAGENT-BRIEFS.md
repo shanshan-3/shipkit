@@ -65,7 +65,7 @@ Acceptance checks:
 
 Before reporting back:
 - Run: <typecheck command>, <lint command>, <test command>, <build command; mobile app: "test in the existing development build, no APK">
-- Update progress.md
+- Update progress.md, and mark <T-NN> `done` in docs/01-spec/tickets.md if its acceptance checks pass (GitHub Issues: progress.md only)
 - Commit the slice locally as one small commit; stage files by name, never `git add -A`, and never commit .env files or keys (never push)
 - Report files changed, commit SHA, exact command results, and anything left out of scope.
 ```
