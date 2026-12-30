@@ -261,6 +261,7 @@ your-project/
 └── docs/
     ├── DECISIONS.md        # Your decisions, so the AI doesn't ask twice
     ├── CHANGELOG.md        # Release notes
+    ├── archive/            # Plans and reports from finished releases
     ├── 01-spec/            # Research, plan, technical notes, task list
     ├── 02-design/          # Colors, fonts, layout rules, screen states
     ├── 03-build/           # Build logs

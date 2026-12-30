@@ -55,6 +55,8 @@ Read first:
 - docs/01-spec/architecture.md (only <sections>, if present)
 - docs/02-design/design-system.md and docs/02-design/ux-spec.md (only <screens / components>, if UI)
 
+Track rules: <Stage 03 rules copied from each active track file; for mobile include the build policy>
+
 Load these skills if installed:
 - ponytail, tdd (take test boundaries from the acceptance checks below; if unclear, stop and report the question)
 - <at most one that matches this ticket: e.g. supabase-postgres-best-practices, mobile-native, figma-design-to-code, or diagnosing-bugs for a QA fix>
@@ -71,6 +73,7 @@ Acceptance checks:
 Before reporting back:
 - Run: <typecheck command>, <lint command>, <test command>, <build command; mobile app: "test in the existing development build, no APK">
 - Update progress.md and docs/03-build/sprint-logs/sprint-<currentSprint>.md (full mode)
+- QA fix: add the blocker title under "## Fixed Blockers" in progress.md
 - Ticket: mark <T-NN> `done` where it is listed if its acceptance checks pass (GitHub Issues: progress.md only)
 - Commit the slice locally as one small commit; stage files by name, never `git add -A`, and never commit .env files or keys (never push)
 - Report files changed, commit SHA, exact command results, and anything left out of scope.
@@ -85,6 +88,9 @@ Role: kit-independent-verifier (REPORT ONLY — DO NOT EDIT PRODUCTION CODE)
 Commit range: <baseCommit SHA> to <HEAD SHA>
 Mode: <full | lite>   UI: <yes | no>
 Local URL (lite mode with UI): <http://localhost:PORT>
+Target sizes (lite mode with UI): <from docs/02-design/>
+Track checks (required): <Stage 04 checks copied from each active track file, without the Release items>
+Ticket checks (GitHub Issues only): <issue number + acceptance checks>
 Full build (mobile app): <file path + commit from progress.md; reuse it, do not rebuild>
 Scope: Verify that commit range against spec and acceptance checks.
 
@@ -117,7 +123,9 @@ Report back:
 
 ```text
 Role: kit-design-verifier (REPORT ONLY — DO NOT EDIT CODE)
-Scope: Audit built UI for <screens / routes> at 360px, 768px, and 1280px.
+Scope: Audit built UI for <screens / routes>.
+Target sizes: <from docs/02-design/; web default 360px, 768px, 1280px; native app: the device sizes in the mobile track>
+Track checks (required): <screen-related Stage 04 checks copied from each active track file>
 
 Read ONLY:
 - .shipkit/state.json

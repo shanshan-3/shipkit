@@ -25,7 +25,7 @@ Record `"1": "passed"` (or `"waived"`) and advance `"currentStage": 2` in `.ship
 Stage 02 passes only when ALL of the following are true:
 
 - [ ] Color, typography, and spacing tokens are defined and pass WCAG 2.2 AA contrast.
-- [ ] Desktop (1280px) and mobile (360px) layouts are explicitly specified with no horizontal overflow.
+- [ ] Layouts are explicitly specified for every target size with no horizontal overflow (web: 360px, 768px, and 1280px; native app: the phone sizes, and tablet if supported, recorded in the design docs).
 - [ ] Loading, empty, and error states are defined for every key view.
 - [ ] The user explicitly approves the design (or waives Gate 02).
 
@@ -60,7 +60,7 @@ Stage 04 passes only when ALL of the following are true:
 
 - [ ] Every verifier verdict is `PASS`, or each blocker and `NOT CHECKED` item was explicitly waived and logged in `docs/DECISIONS.md`.
 - [ ] `verifiedCommit` covers the code being shipped.
-- [ ] App is tested on desktop and mobile viewports (or simulator/device for mobile).
+- [ ] App is tested at every target size (web: mobile, tablet, and desktop; native app: simulator or device).
 - [ ] Performance, readability, and WCAG 2.2 AA contrast checks pass.
 - [ ] Docs and `CHANGELOG.md` match what was built.
 - [ ] User approves the final release / publish action.
@@ -70,4 +70,4 @@ Record `"4": "passed"` and update `"lastSyncCommit"` in `.shipkit/state.json` be
 **Lite mode:**
 
 - `independent-verifier` runs both the functional and the browser checks and records them in a single `docs/04-verify/qa-report.md`. The browser checks are still required: if no browser is available, the verdict is `INCOMPLETE`.
-- Uses a short checklist in `qa-report.md` instead of a separate `release-checklist.md`.
+- Uses the short release checklist at the end of `qa-report.md` instead of a separate `release-checklist.md`. `/kit:ship` fills it in.

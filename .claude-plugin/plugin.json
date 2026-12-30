@@ -1,6 +1,6 @@
 {
   "name": "kit",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "ShipKit: a personal multi-tool agent kit of skills, commands, and subagents built around a 4-stage gated workflow (Spec Planning -> Design -> Build & Iterate -> Verify & Ship).",
   "author": {
     "name": "Christian Orzales",

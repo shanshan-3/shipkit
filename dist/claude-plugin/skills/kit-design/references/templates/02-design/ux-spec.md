@@ -11,6 +11,8 @@
 | Tablet | `768px–1023px` | `<compact top nav / collapsible rail>` | 2-column where appropriate |
 | Desktop | `1280px+` | `<top nav / persistent sidebar>` | Multi-column, max content width |
 
+**Native app:** replace these rows with the device sizes from the mobile track (small phone, large phone, and tablet only if supported). Stage 04 tests exactly the sizes listed here.
+
 ## 2. Screen Inventory & State Matrix
 
 Every screen MUST define all four core data states before Stage 03 build begins:

@@ -8,7 +8,9 @@
 - **Open Blockers:** `<count>`
 - **Required Checks Not Run:** `<count>`
 
-## 1. Viewport & Responsive Checks
+## 1. Target Size & Responsive Checks
+
+For a native app, replace these rows with the target sizes from the brief.
 
 | Viewport | Status | Horizontal Overflow? | Screenshot | Notes |
 |---|---|---|---|---|
@@ -26,10 +28,20 @@
 
 - **WCAG 2.2 AA (contrast, focus, keyboard, labels, reduced motion):** PASS / FAIL / NOT CHECKED
 - **Worst-Case Data (`break-ui`, report-only):** PASS / FAIL / NOT CHECKED — `<long text, 0 items, huge counts, emoji>`
-- **Core Web Vitals / Console Errors:** PASS / FAIL / NOT CHECKED — `<LCP/CLS/INP notes, 0 console errors>`
+- **Core Web Vitals (web):** PASS / FAIL / NOT CHECKED / N/A — `<LCP/CLS/INP notes>`
+- **Cold Start, Scrolling & Animation (native app):** PASS / FAIL / NOT CHECKED / N/A — `<notes>`
+- **Console / Runtime Errors:** PASS / FAIL / NOT CHECKED — `<0 errors>`
 - **SEO / AEO Metadata (if public web):** PASS / FAIL / NOT CHECKED / N/A
 
-## 4. Findings
+## 4. Track Checks
+
+One row for each track check in the brief. Write "None" if no track is active.
+
+| Track | Check | Result | Evidence |
+|---|---|---|---|
+| `<track>` | `<check from the brief>` | PASS / FAIL / NOT CHECKED / N/A | `<evidence>` |
+
+## 5. Findings
 
 ### Blockers (must fix before shipping)
 - `<finding with evidence>` — or "None" after completing every check

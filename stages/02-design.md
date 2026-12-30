@@ -47,7 +47,7 @@ Create `docs/02-design/` from `templates/02-design/`:
 
 - **`docs/02-design/design-system.md`** — Color palette (light/dark if supported) with WCAG 2.2 AA contrast verification (4.5:1 normal text, 3:1 large text & UI controls), typography scale, spacing rhythm, border/radius/shadow tokens, and component primitives.
 - **`docs/02-design/ux-spec.md`** — Screen-by-screen breakdown covering:
-  - Layout at **360px** (mobile), **768px** (tablet), and **1280px** (desktop).
+  - Layout at each **target size**, recorded in the document: **360px** (mobile), **768px** (tablet), and **1280px** (desktop) on the web, or the device sizes in `tracks/mobile-expo.md` for a native app. Later stages test exactly these sizes.
   - Tap targets (`>= 44x44px` on touch devices) and keyboard focus order.
   - Explicit **default, loading, empty, error, hover, active, focus-visible, and disabled** states for every interactive view.
   - Motion timing/easing rules and `prefers-reduced-motion` fallback.
@@ -82,7 +82,7 @@ When invoked during Stage 03 (`Build & Iterate`), do NOT rewrite the spec or add
 Stage 02 passes only when ALL of the following are true:
 
 - [ ] Color, typography, and spacing tokens are defined and pass WCAG 2.2 AA contrast.
-- [ ] Desktop (1280px) and mobile (360px) layouts are explicitly specified with no horizontal overflow.
+- [ ] Layouts are explicitly specified for every target size with no horizontal overflow (web: 360px, 768px, and 1280px; native app: the phone sizes, and tablet if supported, recorded in the design docs).
 - [ ] Loading, empty, and error states are defined for every key view.
 - [ ] The user explicitly approves the design (or waives Gate 02).
 

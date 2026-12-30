@@ -25,7 +25,7 @@ These are candidates, not a checklist: load at most 3 that the task clearly need
 
 ### 1. Check context and size the discovery pass
 
-1. Read `.shipkit/state.json` and `docs/DECISIONS.md`. If Gate 04 is already `passed`, start a new cycle: set all four gates to `pending`, `currentStage` to `1`, `baseCommit` to the current HEAD, and clear `verifiedCommit` and `currentSprint`. If Gate 01 is passed but the cycle has not shipped, ask whether this is a change to the current cycle (use `/kit:amend`) or a new one.
+1. Read `.shipkit/state.json` and `docs/DECISIONS.md`. If Gate 04 is already `passed`, start a new cycle: first move the finished cycle's `spec.md`, `tickets.md`, and everything in `docs/04-verify/` to `docs/archive/sprint-<currentSprint>/` (use the next free number if it is blank), and clear `## Fixed Blockers` in `progress.md`. Architecture, design docs, `DECISIONS.md`, and `CHANGELOG.md` stay and get updated. Continue ticket and acceptance criteria numbers from the last cycle; never reuse an ID. Then set all four gates to `pending`, `currentStage` to `1`, `baseCommit` to the current HEAD, and clear `verifiedCommit` and `currentSprint`. If Gate 01 is passed but the cycle has not shipped, recommend `/kit:amend` or finishing it first. If the user still wants a new cycle, reset the gates the same way but keep `baseCommit`, so unshipped code still gets reviewed. Do not archive: keep every ticket already built, with its acceptance criteria, and ask which unbuilt ones to keep.
 2. If this is an existing codebase, inspect its structure, tech stack, and conventions first so you do not ask questions the code already answers.
 3. If the idea is too large or foggy for one session, offer to chart a decision map first (the user can start `wayfinder`, a manual-only skill).
 4. If key unknowns exist (APIs, libraries, competitors, platform limits), run `/kit:research` (`kit-research`) to dispatch one or more fresh-context background `kit-researcher` subagents across Technical/API, Product/Competitor, and UX lenses. Read the resulting `docs/01-spec/research-brief.md` (or `docs/01-spec/research/<slug>.md`) before interviewing, and mark unverified items as unknown.
@@ -49,7 +49,7 @@ Create `docs/01-spec/` from `templates/01-spec/`:
 
 - **`docs/01-spec/spec.md`** — Goal, users, user flows, functional requirements, explicit non-goals, and concrete, testable acceptance criteria. Keep product intent separate from low-level implementation details.
 - **`docs/01-spec/architecture.md`** *(full mode, or whenever non-trivial)* — System components, data model, API contracts, state management, and key technical trade-offs.
-- **`docs/01-spec/tickets.md`** *(or GitHub Issues if `tracker: "github"`)* — Ordered, small vertical slices. Every ticket must fit a single focused build pass and include explicit acceptance checks.
+- **`docs/01-spec/tickets.md`** *(or GitHub Issues if `tracker: "github"`)* — Ordered, small vertical slices. Every ticket must fit a single focused build pass and include explicit acceptance checks. For GitHub, ask before creating the issues and list their numbers under `## Tickets` in `spec.md`, so later steps know which issues belong to this cycle.
 - **`docs/DECISIONS.md`** — Append every decision made during the interview with date, choice, and short rationale.
 
 ### 4. Apply active tracks

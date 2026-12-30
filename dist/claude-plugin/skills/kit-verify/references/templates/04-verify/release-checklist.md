@@ -12,6 +12,8 @@
 - [ ] `/kit:sync` completed — `architecture.md`, `tickets.md`, `README.md` match the code.
 - [ ] `docs/CHANGELOG.md` updated with clear release notes.
 - [ ] `git status` is clean; no secrets, debug logs, or temporary files remain.
+- [ ] Version in the code matches the version above (set in Stage 03).
+- [ ] Release items of each active track are done: `<items, e.g. icons, store signing, migration backup>`
 - [ ] User approved publishing; `.shipkit/state.json` updated (`"4": "passed"`, `"lastSyncCommit"` recorded).
 
 ## Deployment & Rollback

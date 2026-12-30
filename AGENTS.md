@@ -17,6 +17,8 @@ python scripts/check.py          # verify freshness, links, manifests, frontmatt
 python scripts/install.py        # update global installs across your machine
 ```
 
+**Releases:** when a change should reach plugin users, raise `version` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and `gemini-extension.json` together. Claude Code only updates an installed plugin when its version changes. `check.py` fails if the three differ.
+
 CI runs `build.py --check` and `check.py` and fails if generated files are stale.
 
 ## Writing standards

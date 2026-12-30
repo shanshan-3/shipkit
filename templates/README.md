@@ -8,7 +8,7 @@ Every ShipKit document starts from a template in this directory. Folder names mi
 |---|---|---|
 | `templates/root/state.json` | `.shipkit/state.json` | Setup |
 | `templates/root/DECISIONS.md` | `docs/DECISIONS.md` | Setup / All |
-| `templates/root/progress.md` | `progress.md` | Stage 03 |
+| `templates/root/progress.md` | `progress.md` | Setup / Stage 03 |
 | `templates/root/CHANGELOG.md` | `docs/CHANGELOG.md` | Stage 04b |
 | `templates/root/AGENTS.md` | `AGENTS.md` (or merged into `GEMINI.md`) | Setup |
 | `templates/root/SUBAGENT-BRIEFS.md` | Reference for dispatching subagents | All |

@@ -27,5 +27,5 @@ Candidates, not a checklist: load at most 3 in total, counting stage and track s
 
 ### Stage 04 — Verify & Ship
 - Run an OWASP security review (`owasp-security`): verify RLS/tenant isolation, auth checks on every mutating route, CORS/CSRF settings, secret scanning, and dependency vulnerabilities.
-- Verify database migrations have a documented backup and rollback strategy in `docs/04-verify/release-checklist.md`.
+- **Release:** verify database migrations have a documented backup and rollback strategy in `docs/04-verify/release-checklist.md`.
 - Keep staging and production databases strictly separated.

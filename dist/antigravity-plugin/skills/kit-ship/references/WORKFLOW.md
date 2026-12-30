@@ -32,7 +32,7 @@ These apply at every stage, in every coding tool.
 5. **Gates are real.** A stage ends only when its gate passes or the user explicitly waives it. Record every gate result in `.shipkit/state.json`. Before starting a stage, confirm the earlier gates are `passed` or `waived`; if not, stop and name the missing gate.
 6. **Build is never self-approved.** Stage 04 verification runs in a fresh, independent context (subagent or separate session) that did not write the code.
 7. **Small, reviewable changes.** Implement one ticket or vertical slice at a time. Never mix unrelated refactors into feature work.
-8. **Documents match the build.** Do not ship while docs (`spec.md`, `architecture.md`, `design-system.md`, `README.md`) disagree with the code.
+8. **Documents match the build.** Commit ShipKit documents, `progress.md`, and `.shipkit/state.json` locally when a step finishes, staged by name. Do not ship while docs (`spec.md`, `architecture.md`, `design-system.md`, `README.md`) disagree with the code.
 9. **ShipKit wins over skills.** Use a skill for its know-how. Where it conflicts with ShipKit, follow ShipKit: one question at a time, documents at ShipKit's `docs/` paths, ShipKit's commit and approval rules, and verifiers that never edit code. Skip a skill's own setup, mode questions, trackers, and verdicts, and ask before one downloads or installs anything. A manual-only skill (`disable-model-invocation: true`) is the user's to start: suggest it once if it would really help, then continue without it.
 10. **Chat is concise; documents are complete.** Conversation follows the configured chat style (`focus`, `adhd`, `caveman`, or `standard`). Written documents are always complete, structured, and formal.
 
@@ -104,7 +104,7 @@ Shape the layout, spacing, responsive behavior on phones and computers, and ever
 - **Do:**
   1. Run a live design interview (visual direction, reference/Figma links, breakpoints, key screens, brand constraints).
   2. Define tokens (color, typography, spacing, radius, elevation) and component rules in `docs/02-design/design-system.md`.
-  3. Document screens, responsive rules (360px mobile, 768px tablet, 1280px desktop), and explicit **loading, empty, error, hover, focus, and disabled** states in `docs/02-design/ux-spec.md`.
+  3. Document screens, responsive rules (web: 360px mobile, 768px tablet, 1280px desktop; native app: small phone, large phone, and tablet only if supported), and explicit **loading, empty, error, hover, focus, and disabled** states in `docs/02-design/ux-spec.md`.
   4. Optionally build a quick throwaway `html-prototype` or sync with Figma (`tracks/figma.md`).
 - **Gate 02:** User approves layout, desktop + mobile behavior, loading/empty/error states, and WCAG 2.2 AA contrast (4.5:1 normal text, 3:1 large text & UI controls).
 
@@ -118,7 +118,7 @@ Use AI to move quickly through setup and repetitive code while reviewing and ref
   2. Keep code lean (`ponytail` + `karpathy-guidelines`): YAGNI first, reuse existing helpers and standard library before adding dependencies, write the smallest complete diff, and mark deliberate deferrals with `shortcut:`.
   3. Write tests alongside the implementation (`tdd` where appropriate, with test boundaries taken from the ticket's acceptance checks).
   4. Implement every state specified in `ux-spec.md` — never ship happy-path-only UI.
-  5. Run typecheck, lint, and tests after each slice. For mobile apps, make one development build and reuse it to test every ticket (remake it only when native code or config changes). When all tickets pass, make one full build and test the whole app in it.
+  5. Run typecheck, lint, and tests after each slice. For mobile apps, make one development build and reuse it to test every ticket and polish pass (remake it only when native code or config changes). When all tickets pass, set the release version if the project publishes one, then make one full build and test the whole app in it.
   6. Update `progress.md` and `docs/03-build/sprint-logs/`, and mark the ticket `done` once its acceptance checks pass (ask before closing a GitHub Issue).
   7. Commit each finished slice locally, staging files by name (never push without approval). Stage 04 reviews commits, so uncommitted work would go unverified. Then stop with a short summary, unless the user asked to keep going or this is `/kit:run`.
   8. Whenever UI feels rough or generic, invoke the **`polish UI`** loop (`/kit:polish`) to refine layout, motion, copy, and edge cases.
@@ -131,13 +131,14 @@ Test the app on desktop and mobile, check speed, readability, accessibility, and
 - **Before starting:** Gate 03 must be `passed` or `waived`, all code committed, and the review range known (`baseCommit` to HEAD).
 - **Do (04a — Verify):**
   1. Dispatch `independent-verifier` in a fresh context (never the builder session) to verify every acceptance check, review the code (`ponytail-review`), check security, and verify docs match code. Write `docs/04-verify/qa-report.md`.
-  2. If the project has UI, someone must open it in a real browser or simulator. In **lite mode**, `independent-verifier` does this itself (360px, 768px, and 1280px; loading/empty/error states; keyboard and contrast; console errors) and records it in the UI section of `qa-report.md`. In **full mode**, dispatch `design-verifier` in a fresh context to test in a real browser/simulator at 360px, 768px, and 1280px, audit Core Web Vitals, contrast, keyboard navigation, and worst-case data (`break-ui`, without editing code). Write `docs/04-verify/design-qa.md`.
-  3. If any blocker exists, run the **`fix & refine`** loop back to Stage 03 (`diagnosing-bugs`), fix cleanly, and re-verify until blockers = 0.
-  4. On `PASS`, or once every open item is waived, record the reviewed commit as `verifiedCommit`.
+  2. If the project has UI, someone must open it in a real browser or simulator. In **lite mode**, `independent-verifier` does this itself (every target size; loading/empty/error states; keyboard and contrast; console errors) and records it in the UI section of `qa-report.md`. In **full mode**, dispatch `design-verifier` in a fresh context to test in a real browser/simulator at every target size, audit Core Web Vitals (web only), contrast, keyboard navigation, and worst-case data (`break-ui`, without editing code). Write `docs/04-verify/design-qa.md`.
+  3. Give the verifiers the Stage 04 checks of every active track (except items marked **Release**, which belong to 04b) and, with GitHub Issues, the acceptance checks of this cycle's issues.
+  4. If any blocker exists, run the **`fix & refine`** loop back to Stage 03 (`diagnosing-bugs`), fix cleanly, list the fix under `## Fixed Blockers` in `progress.md`, and re-verify until blockers = 0. If the same blocker survives 3 fixes logged in `progress.md`, stop and ask the user.
+  5. On `PASS`, or once every open item is waived, record the reviewed commit as `verifiedCommit`.
 
 **Verdict rules** (both reports):
 
-- **Blocker:** an acceptance criterion fails; typecheck, lint, tests, or build fail; a core flow is broken or loses data; a secret is exposed or an auth/access check is missing; or a UI screen is unusable at a required viewport, by keyboard, or because of failing WCAG 2.2 AA contrast, or lacks a required loading, empty, or error state. Everything else is `Major` or `Minor`.
+- **Blocker:** an acceptance criterion fails; typecheck, lint, tests, or build fail; a core flow is broken or loses data; a secret is exposed or an auth/access check is missing; or a UI screen is unusable at a target size, by keyboard or screen reader, or because of failing WCAG 2.2 AA contrast, or lacks a required loading, empty, or error state. Everything else is `Major` or `Minor`.
 - **`PASS`:** 0 blockers and every required check was actually run.
 - **`FAIL`:** 1 or more blockers.
 - **`INCOMPLETE`:** 0 blockers, but a required check is `NOT CHECKED`. This does not pass Gate 04. Run the missing check, or have the user explicitly waive it and log the waiver in `docs/DECISIONS.md`.
@@ -147,8 +148,8 @@ Test the app on desktop and mobile, check speed, readability, accessibility, and
 
 - **Do (04b — Ship):**
   1. Confirm the code still matches `verifiedCommit`; if any code changed since, re-run `/kit:verify`. Then run `/kit:sync` to ensure docs match the final code. If syncing shows the code is wrong, stop and return to `/kit:build`.
-  2. Update `docs/CHANGELOG.md`, `README.md`, and `docs/04-verify/release-checklist.md`.
-  3. Verify clean, small git commits. Ask for explicit user approval before deploying or pushing to production. Repeat the `verifiedCommit` check on the exact commit being published. Approval passes Gate 04; publish only after that.
+  2. Update `docs/CHANGELOG.md`, `README.md`, and `docs/04-verify/release-checklist.md` (lite mode: the checklist in `qa-report.md`). A version stored in the code was set in Stage 03; changing it now means building and verifying again.
+  3. Verify clean, small git commits. Ask for explicit user approval before deploying or pushing to production. Repeat the `verifiedCommit` check on the exact commit being published. Approval passes Gate 04; publish only after that. A mobile store release gets one store-signed build at this point.
 - **Gate 04:** Zero open blockers and no unwaived `NOT CHECKED` items for the code being shipped; desktop & mobile verified; speed/readability/contrast pass; docs synced; ready to publish.
 
 ---
@@ -159,10 +160,10 @@ Active tracks are stored in `.shipkit/state.json` and add stack-specific checks 
 
 | Track | Key | Turn on when | File |
 |---|---|---|---|
-| Web | `web` | Building a website, landing page, or web app | [tracks/web.md](https://github.com/shanshan-3/shipkit/blob/main/tracks/web.md) |
-| Mobile (Expo / RN) | `mobile` | Building an iOS/Android app with Expo or React Native | [tracks/mobile-expo.md](https://github.com/shanshan-3/shipkit/blob/main/tracks/mobile-expo.md) |
-| Figma | `figma` | Reading from or writing to Figma designs/libraries | [tracks/figma.md](https://github.com/shanshan-3/shipkit/blob/main/tracks/figma.md) |
-| Backend & DB | `backend` | Building APIs, auth, or Postgres/Supabase schemas | [tracks/backend-db.md](https://github.com/shanshan-3/shipkit/blob/main/tracks/backend-db.md) |
+| Web | `web` | Building a website, landing page, or web app | [tracks/web.md](tracks/web.md) |
+| Mobile (Expo / RN) | `mobile` | Building an iOS/Android app with Expo or React Native | [tracks/mobile-expo.md](tracks/mobile-expo.md) |
+| Figma | `figma` | Reading from or writing to Figma designs/libraries | [tracks/figma.md](tracks/figma.md) |
+| Backend & DB | `backend` | Building APIs, auth, or Postgres/Supabase schemas | [tracks/backend-db.md](tracks/backend-db.md) |
 
 ---
 
@@ -190,7 +191,7 @@ The agent that wrote the code has confirmation bias. ShipKit enforces independen
 
 ## Keeping documents true: amend and sync
 
-- **`/kit:amend`** (before coding a change): Records why the change is happening in `docs/DECISIONS.md`, updates the affected spec/design/ticket docs, and prevents silent drift.
+- **`/kit:amend`** (before coding a change): Records why the change is happening in `docs/DECISIONS.md`, updates the affected spec/design/ticket docs, sets changed tickets that were `done` back to `todo`, and prevents silent drift. After Gate 04 has passed, use `/kit:spec` instead.
 - **`/kit:sync`** (after iteration): Compares `git diff` since `lastSyncCommit` against `docs/`. Technical docs (`architecture.md`, `tickets.md`, `README.md`) are updated to match reality; product & design intent (`spec.md`, `design-system.md`) always asks the user before altering intent. `docs/DECISIONS.md` is append-only.
 
 ---
@@ -207,6 +208,8 @@ your-project/
 └── docs/
     ├── DECISIONS.md
     ├── CHANGELOG.md
+    ├── archive/                  # spec, tickets, and QA reports of shipped cycles
+    │   └── sprint-01/
     ├── 01-spec/
     │   ├── research-brief.md     # optional / from /kit:research
     │   ├── competitors.md        # optional / from /kit:research (full mode)
@@ -261,7 +264,7 @@ your-project/
 }
 ```
 
-Valid gate values: `pending`, `passed`, `waived`, `failed`.
+Valid gate values: `pending`, `passed`, `waived`, `failed`. `version` is the version of this file's format, not of the installed kit.
 
 | Commit field | Meaning | Set by |
 |---|---|---|
@@ -275,7 +278,9 @@ If the repository had no commits at setup, `baseCommit` is git's built-in empty 
 
 | Event | State change |
 |---|---|
-| New feature or release after Gate 04 passed | `/kit:spec` sets all four gates to `pending`, `currentStage` to `1`, `baseCommit` to the current HEAD, and clears `verifiedCommit` and `currentSprint` |
+| New feature or release after Gate 04 passed | `/kit:spec` moves the old `spec.md`, `tickets.md`, and `docs/04-verify/` files to `docs/archive/sprint-NN/`, sets all four gates to `pending`, `currentStage` to `1`, `baseCommit` to the current HEAD, and clears `verifiedCommit` and `currentSprint` |
+| New cycle started before the current one shipped | Same reset, but `baseCommit` stays, nothing is archived, and tickets already built stay in the spec, so unshipped code still gets reviewed |
+| UI polished after Gate 03 or 04 passed | Gate 04 `pending`, `verifiedCommit` cleared. Mobile: Gate 03 also `pending`, so `/kit:build` makes one new full build |
 | Verification fails and the user does not waive every blocker | Gate 04 `failed`, Gate 03 `pending`, `currentStage` `3`, `verifiedCommit` cleared |
 | `/kit:amend` changes approved work | Each invalidated gate becomes `pending`; new or changed tickets always reset Gates 03 and 04; `currentStage` returns to the earliest reset gate; `verifiedCommit` is cleared |
 | Code changes after verification | `verifiedCommit` no longer matches; re-run `/kit:verify` before shipping |

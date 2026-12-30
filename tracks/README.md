@@ -1,6 +1,6 @@
 # Tracks
 
-Tracks add stack-specific guidance and skill mappings across all four ShipKit stages. Enable one or more tracks in `.shipkit/state.json` during `/kit:setup`.
+Tracks add stack-specific guidance and skill mappings across all four ShipKit stages. Enable one or more tracks in `.shipkit/state.json` during `/kit:setup`. The Stage 04 checks of each active track are copied into the verifier briefs, so they are required. Items marked **Release** are for `/kit:ship`.
 
 | Track | State key | Use when | File |
 |---|---|---|---|

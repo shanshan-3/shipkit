@@ -7,6 +7,7 @@ Checks:
   3. All SKILL.md and agent definition files have valid frontmatter (name, description).
   4. All relative Markdown links resolve to existing files.
   5. No machine-specific local home paths or secrets leak into repository files.
+  6. The kit version is the same in every manifest.
 
 Standard library only.
 """
@@ -65,6 +66,28 @@ def check_json_manifests(errors: list[str]) -> None:
             json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             errors.append(f"Invalid JSON in {path.relative_to(ROOT)}: {exc}")
+
+
+def check_versions(errors: list[str]) -> None:
+    """Plugin users only get an update when the version changes, so keep every manifest in step."""
+    try:
+        versions = {
+            ".claude-plugin/plugin.json": json.loads(
+                (ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
+            )["version"],
+            ".claude-plugin/marketplace.json": json.loads(
+                (ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8")
+            )["metadata"]["version"],
+            "gemini-extension.json": json.loads(
+                (ROOT / "gemini-extension.json").read_text(encoding="utf-8")
+            )["version"],
+        }
+    except (OSError, KeyError, json.JSONDecodeError) as exc:
+        errors.append(f"Could not read manifest versions: {exc!r}")
+        return
+    if len(set(versions.values())) != 1:
+        found = ", ".join(f"{path} {version}" for path, version in versions.items())
+        errors.append(f"Manifest versions differ: {found}")
 
 
 def check_toml_commands(errors: list[str]) -> None:
@@ -163,6 +186,7 @@ def main() -> int:
     errors: list[str] = []
     check_freshness(errors)
     check_json_manifests(errors)
+    check_versions(errors)
     check_toml_commands(errors)
     check_frontmatter(errors)
     check_links(errors)

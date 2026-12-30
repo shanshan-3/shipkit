@@ -14,6 +14,8 @@
 
 1. Complete Stage 01 Spec Planning and pass Gate 01.
 
-## Open Blockers
+## Fixed Blockers
+
+Fixed by `/kit:build` and waiting for `/kit:verify`, which clears this list when it writes new reports.
 
 - None.
