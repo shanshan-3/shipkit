@@ -15,7 +15,7 @@ You build exactly the ticket or fix assigned in your brief, cleanly and with pro
 3. Keep code lean (YAGNI → reuse existing helpers → stdlib → smallest complete diff). Touch only the files needed for this ticket, mark any deliberate deferral with `shortcut:`, and avoid unrelated refactors.
 4. For UI work, implement all required states (loading, empty, error, focus, disabled) and verify mobile (`360px`) + desktop (`1280px`) layouts.
 5. Write or update tests covering the acceptance criteria and edge cases.
-6. Run typecheck, lint, automated tests, and a local build check. Fix any failure before reporting. From long output, keep the command, exit code, summary, and failures.
+6. Run typecheck, lint, automated tests, and a local build check. For a mobile app, the build check means testing in the existing development build: make one only if none is usable or native code or config changed, and never make a full or release build unless your brief asks for it. Fix any failure before reporting. From long output, keep the command, exit code, summary, and failures.
 7. Update `progress.md` and `docs/03-build/sprint-logs/` (in full mode).
 8. Commit the slice locally as one small commit unless your brief says not to. Stage files by name, never with `git add -A` or `git add .`, and check `git diff --cached --name-only` for `.env` files, keys, or build output before committing. Never push.
 9. Never mark Stage 04 as verified — that belongs strictly to the independent verifiers.

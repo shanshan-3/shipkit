@@ -25,11 +25,11 @@ description: "Run ShipKit Stage 03 (Build & Iterate): implement tickets one vert
 3. If `docs/04-verify/qa-report.md` or `design-qa.md` has open blockers (`fix & refine` loop), diagnose root causes (`diagnosing-bugs`) and resolve blockers first.
 4. Otherwise pick the next unblocked ticket and implement one small, reviewable vertical slice (or dispatch `kit-sprint-builder` using only brief 1 of `references/templates/root/SUBAGENT-BRIEFS.md`; do not read the agent file yourself).
 5. Write tests with the code, implement all loading/empty/error/focus states, and keep diffs tightly scoped.
-6. Run typecheck, lint, automated tests, and a local build/boot check. Fix any failure before pausing.
+6. Run typecheck, lint, automated tests, and a local build/boot check. Fix any failure before pausing. **Mobile track:** follow the build policy in `references/tracks/mobile-expo.md`: make one development build, reuse it to test every ticket, and never build an APK per ticket.
 7. Update `progress.md` and `docs/03-build/sprint-logs/` (full mode).
 8. Commit the slice locally as one small commit (never push without approval). Stage files by name, never with `git add -A` or `git add .`, and check `git diff --cached --name-only` for `.env` files, keys, or build output before committing. If `.env` is not ignored, fix `.gitignore` first. Stage 04 reviews commits, so uncommitted work would go unverified.
 9. Remind the user: run `/kit:polish` if UI needs refinement, `/kit:amend` if scope changed, or `/kit:verify` when ready for independent Stage 04 QA.
-10. **Gate 03:** When sprint tickets are complete, all checks pass, and no code is left uncommitted or untracked, update `.shipkit/state.json` (`"3": "passed"`, `"currentStage": 4`). Never mark Stage 04 as verified here.
+10. **Gate 03:** When sprint tickets are complete, all checks pass, and no code is left uncommitted or untracked (mobile track: now make the one full build and test the whole app in it), update `.shipkit/state.json` (`"3": "passed"`, `"currentStage": 4`). Never mark Stage 04 as verified here.
 
 ## Bundled references
 

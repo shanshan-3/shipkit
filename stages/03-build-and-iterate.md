@@ -51,7 +51,7 @@ Run the project's actual verification commands:
 - Typecheck (e.g., `tsc --noEmit`)
 - Lint / format check
 - Unit / integration tests (from long output, keep the command, exit code, summary, and failures)
-- Local dev server or build check to confirm the app boots cleanly
+- Local dev server or build check to confirm the app boots cleanly. **Mobile track:** test in the existing development build and do not build an APK per ticket; follow the build policy in `tracks/mobile-expo.md`
 
 Do NOT mark the sprint or feature as verified — Stage 04's independent verifier owns that verdict.
 
@@ -88,7 +88,7 @@ Stage 03 passes only when ALL of the following are true:
 
 - [ ] All planned tickets for the current sprint/release are implemented.
 - [ ] Typecheck, lint, and automated tests pass with real command output.
-- [ ] The app builds and runs locally without runtime errors.
+- [ ] The app builds and runs locally without runtime errors (mobile track: one full build, made after all tickets pass, is installed and tested).
 - [ ] Every UI screen implements its loading, empty, and error states.
 - [ ] `progress.md` is updated.
 - [ ] All code changes are committed (`git status` shows no uncommitted or untracked code).

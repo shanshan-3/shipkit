@@ -42,7 +42,7 @@ Stage 03 passes only when ALL of the following are true:
 
 - [ ] All planned tickets for the current sprint/release are implemented.
 - [ ] Typecheck, lint, and automated tests pass with real command output.
-- [ ] The app builds and runs locally without runtime errors.
+- [ ] The app builds and runs locally without runtime errors (mobile track: one full build, made after all tickets pass, is installed and tested).
 - [ ] Every UI screen implements its loading, empty, and error states.
 - [ ] `progress.md` is updated.
 - [ ] All code changes are committed (`git status` shows no uncommitted or untracked code).

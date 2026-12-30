@@ -288,11 +288,11 @@ Dispatch `kit-researcher` by name when your tool has it; it carries its own inst
 3. If `docs/04-verify/qa-report.md` or `design-qa.md` has open blockers (`fix & refine` loop), diagnose root causes (`diagnosing-bugs`) and resolve blockers first.
 4. Otherwise pick the next unblocked ticket and implement one small, reviewable vertical slice (or dispatch `kit-sprint-builder` using only brief 1 of `references/templates/root/SUBAGENT-BRIEFS.md`; do not read the agent file yourself).
 5. Write tests with the code, implement all loading/empty/error/focus states, and keep diffs tightly scoped.
-6. Run typecheck, lint, automated tests, and a local build/boot check. Fix any failure before pausing.
+6. Run typecheck, lint, automated tests, and a local build/boot check. Fix any failure before pausing. **Mobile track:** follow the build policy in `references/tracks/mobile-expo.md`: make one development build, reuse it to test every ticket, and never build an APK per ticket.
 7. Update `progress.md` and `docs/03-build/sprint-logs/` (full mode).
 8. Commit the slice locally as one small commit (never push without approval). Stage files by name, never with `git add -A` or `git add .`, and check `git diff --cached --name-only` for `.env` files, keys, or build output before committing. If `.env` is not ignored, fix `.gitignore` first. Stage 04 reviews commits, so uncommitted work would go unverified.
 9. Remind the user: run `/kit:polish` if UI needs refinement, `/kit:amend` if scope changed, or `/kit:verify` when ready for independent Stage 04 QA.
-10. **Gate 03:** When sprint tickets are complete, all checks pass, and no code is left uncommitted or untracked, update `.shipkit/state.json` (`"3": "passed"`, `"currentStage": 4`). Never mark Stage 04 as verified here.
+10. **Gate 03:** When sprint tickets are complete, all checks pass, and no code is left uncommitted or untracked (mobile track: now make the one full build and test the whole app in it), update `.shipkit/state.json` (`"3": "passed"`, `"currentStage": 4`). Never mark Stage 04 as verified here.
 """,
         "refs": [
             "WORKFLOW.md",
@@ -360,7 +360,7 @@ The verifiers load their own skills. **Load none in this session**; it only disp
    - All code must be committed (`git status`); if not, stop and get it committed first.
    - Review `git diff <baseCommit> <HEAD SHA>` (a space, not `..`) and put both SHAs in every brief. If `baseCommit` is blank, use git's empty tree `4b825dc642cb6eb9a060e54bf8d69288fbee4904` so the diff covers every file. If the field is missing or its commit no longer exists, ask the user for the starting commit and record it. An empty diff is never a `PASS`.
 3. **Never self-verify in the builder context.** Dispatch fresh-context subagents (or instruct a clean session / different model family). Dispatch by agent name when your tool has these agents; they already carry their own instructions. Otherwise put the agent file's path in the brief so the fresh context reads it. Either way, do not read agent files in this session.
-   - **`kit-independent-verifier`** (`references/agents/independent-verifier.md`): checks every acceptance criterion, runs tests/lint/build, audits security, checks doc sync -> writes `docs/04-verify/qa-report.md`. **In lite mode with UI it also runs the browser checks**, so give it the mode and the local URL.
+   - **`kit-independent-verifier`** (`references/agents/independent-verifier.md`): checks every acceptance criterion, runs tests/lint/build (mobile track: reuses the full build recorded in `progress.md`, so put its path and commit in both briefs), audits security, checks doc sync -> writes `docs/04-verify/qa-report.md`. **In lite mode with UI it also runs the browser checks**, so give it the mode and the local URL.
    - **`kit-design-verifier`** (`references/agents/design-verifier.md`, full mode with UI): tests in real browser/simulator at 360px, 768px, and 1280px, checks loading/empty/error states, WCAG 2.2 AA, Core Web Vitals, `break-ui` worst-case data, and SEO/AEO -> writes `docs/04-verify/design-qa.md` and screenshots.
 4. Confirm `git status` shows no code edits made by the verifiers, then review every verdict:
    - If **any blocker > 0**: list the blockers and recommend fixing them. Unless the user explicitly waives every one, trigger the **`fix & refine`** loop -> set `"4": "failed"`, `"3": "pending"`, `"currentStage": 3`, and clear `verifiedCommit` in `.shipkit/state.json`, summarize blockers, and route back to `/kit:build`.

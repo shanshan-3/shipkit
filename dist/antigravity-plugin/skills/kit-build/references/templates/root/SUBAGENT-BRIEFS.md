@@ -64,7 +64,7 @@ Acceptance checks:
 - <paste exact acceptance checks from ticket>
 
 Before reporting back:
-- Run: <typecheck command>, <lint command>, <test command>, <build command>
+- Run: <typecheck command>, <lint command>, <test command>, <build command; mobile app: "test in the existing development build, no APK">
 - Update progress.md
 - Commit the slice locally as one small commit; stage files by name, never `git add -A`, and never commit .env files or keys (never push)
 - Report files changed, commit SHA, exact command results, and anything left out of scope.
@@ -79,6 +79,7 @@ Role: kit-independent-verifier (REPORT ONLY — DO NOT EDIT PRODUCTION CODE)
 Commit range: <baseCommit SHA> to <HEAD SHA>
 Mode: <full | lite>   UI: <yes | no>
 Local URL (lite mode with UI): <http://localhost:PORT>
+Full build (mobile app): <file path + commit from progress.md; reuse it, do not rebuild>
 Scope: Verify that commit range against spec and acceptance checks.
 
 Read ONLY:
@@ -125,7 +126,7 @@ Load these skills if installed:
 This brief wins over any skill: skip a skill's own setup, questions, and verdicts, and never let a skill download or install its own tools.
 
 Run against:
-- Local URL / Simulator: <http://localhost:PORT or simulator target>
+- Local URL / Simulator: <http://localhost:PORT, or simulator target + full build path (mobile app; do not rebuild)>
 
 Write:
 - docs/04-verify/design-qa.md (PASS/FAIL/INCOMPLETE verdict, blockers, screenshots in docs/04-verify/screenshots/; a required check that did not run means INCOMPLETE)
