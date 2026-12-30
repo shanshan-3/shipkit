@@ -8,13 +8,19 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Check generated files are fresh
-        run: python3 scripts/build.py --check
+        run: python scripts/build.py --check
       - name: Run integrity checks
-        run: python3 scripts/check.py
+        run: python scripts/check.py
+      - name: Test the installer
+        run: python -m unittest discover -s tests

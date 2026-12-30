@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -46,17 +47,43 @@ def ensure_built() -> None:
         )
 
 
-def load_manifest() -> dict:
-    if MANIFEST_PATH.exists():
-        return json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    return {"installed_paths": []}
+def find_installed_paths() -> list[str]:
+    """List ShipKit's own files found on disk, matched by exact name so other kit-* files are left alone."""
+    ensure_built()
+    claude, claude_src = HOME / ".claude", ROOT / "dist" / "claude-plugin"
+    opencode_src = ROOT / "dist" / "opencode" / "commands"
+    skills = [path.name for path in (ROOT / "skills").glob("kit-*")]
+    candidates = [HOME / ".gemini" / "config" / "plugins" / "shipkit"]
+    for base in (HOME / ".agents", claude, OPENCODE_DIR):
+        candidates += [base / "skills" / name for name in skills]
+    candidates += [claude / "commands" / "kit" / p.name for p in (claude_src / "commands").glob("*.md")]
+    candidates += [claude / "agents" / f"kit-{p.name}" for p in (claude_src / "agents").glob("*.md")]
+    candidates += [OPENCODE_DIR / "commands" / p.name for p in opencode_src.glob("kit-*.md")]
+    return [str(path) for path in candidates if path.exists()]
+
+
+def load_installed_paths() -> list[str]:
+    """Read the install record. If it is damaged, rebuild the list from what is on disk."""
+    if not MANIFEST_PATH.exists():
+        return []
+    try:
+        paths = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))["installed_paths"]
+        if isinstance(paths, list) and all(isinstance(raw, str) for raw in paths):
+            return paths
+    except (ValueError, KeyError, TypeError):  # not UTF-8, not JSON, or not the expected shape
+        pass
+    print(f"[warn] {MANIFEST_PATH} is damaged; looking for ShipKit's files on disk instead.")
+    return find_installed_paths()
 
 
 def save_manifest(paths: list[str], dry_run: bool) -> None:
     if dry_run:
         return
     data = {"kit": "shipkit", "installed_paths": sorted(set(paths))}
-    MANIFEST_PATH.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    # Replace the file in one step, so an interrupted run cannot leave a half-written record.
+    tmp = MANIFEST_PATH.with_name(MANIFEST_PATH.name + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, MANIFEST_PATH)
 
 
 def owner_target(path: Path) -> str | None:
@@ -233,7 +260,7 @@ def uninstall(dry_run: bool, target: str = "all") -> int:
         return 0
     selected: list[str] = []
     remaining: list[str] = []
-    for raw in load_manifest().get("installed_paths", []):
+    for raw in load_installed_paths():
         owner = owner_target(Path(raw))
         if owner is None:
             print(f"  [skip] {raw} (not a ShipKit install location)")
@@ -297,7 +324,7 @@ def main() -> int:
         return uninstall(args.dry_run, args.target)
 
     ensure_built()
-    previous: list[str] = load_manifest().get("installed_paths", [])
+    previous = load_installed_paths()
     recorded: list[str] = []
 
     if args.dry_run:
